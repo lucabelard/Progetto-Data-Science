@@ -1,0 +1,29 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\ttl@starttoc {sna@1}
+\contentsline {figure}{\numberline {1}{\ignorespaces Impatto dei codeshare sui pesi degli archi, distribuzione delle distanze di volo e classifica delle prime dieci compagnie aeree.}}{4}{figure.caption.5}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Rappresentazione geografica della rete aerea globale OpenFlights con nodi colorati per grado.}}{6}{figure.caption.26}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Confronto sinottico delle tre scale geografiche di analisi: globale, europea e italiana.}}{6}{figure.caption.27}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Distribuzione dei gradi con verifica del paradosso dell'amicizia e curva CCDF in scala log-log.}}{11}{figure.caption.33}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Curva di concentrazione di Pareto delle connessioni aeree rispetto alla quota cumulata di aeroporti.}}{12}{figure.caption.34}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Confronto tra modello operativo hub-and-spoke (Lufthansa) e point-to-point (Ryanair) in Europa.}}{13}{figure.caption.36}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Confronto tra proiezione geografica reale e layout topologico spring sul sottografo domestico italiano.}}{14}{figure.caption.37}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Distribuzione delle eccentricità con evidenziazione di centro (raggio) e periferia (diametro) su scala globale e italiana.}}{15}{figure.caption.38}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Distribuzione geografica della degree centrality e della betweenness centrality sulla rete globale.}}{17}{figure.caption.41}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Distribuzioni empiriche delle sei misure di centralità sulla componente gigante globale.}}{18}{figure.caption.43}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Classifica dei primi quindici aeroporti mondiali secondo Degree, Betweenness, PageRank pesato e GPG.}}{19}{figure.caption.45}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Sensibilità del Geometric Potential Gain al parametro di decadimento e stabilità delle prime dodici posizioni.}}{22}{figure.caption.60}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Relazione grado--betweenness con identificazione dei bridge anomali e matrice di correlazione di Spearman.}}{22}{figure.caption.61}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Confronto visivo di Degree, Closeness, Betweenness e GPG sul sottografo domestico italiano.}}{24}{figure.caption.63}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Triad census delle configurazioni connesse e andamento gerarchico del clustering locale con verifica small-world.}}{25}{figure.caption.66}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Distribuzione delle k-shell e mappa geografica del Main Core globale (31-core di 93 super-hub).}}{26}{figure.caption.68}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Distribuzione delle clique massimali globali e grafo della clique massima nel sottografo domestico italiano.}}{27}{figure.caption.69}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Confronto tra le ego-network di raggio 1 di Parigi CDG, Roma FCO e Ancona AOI.}}{29}{figure.caption.72}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Comunità globali rilevate da Louvain pesato e matrice di purezza rispetto alle macro-regioni geografiche.}}{30}{figure.caption.75}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Confronto tra Girvan-Newman esatto, Louvain e Greedy Modularity sul sottografo domestico italiano.}}{31}{figure.caption.76}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Collasso della componente gigante e calo dell'efficienza globale sotto attacchi mirati e guasti casuali.}}{32}{figure.caption.79}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Frammentazione geografica causata dalla rimozione del 2\% degli aeroporti a maggiore betweenness.}}{34}{figure.caption.81}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Dinamica epidemica SIR confrontando l'innesco da superdiffusore globale, hub nazionale e scalo periferico.}}{35}{figure.caption.94}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Efficacia comparativa delle strategie di quarantena preventiva sul 2\% degli aeroporti nella simulazione SIR.}}{36}{figure.caption.95}%
+\ttl@stoptoc {sna@1}
+\contentsfinish 

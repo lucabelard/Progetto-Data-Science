@@ -1,0 +1,180 @@
+{
+  "nodes_total": 3214,
+  "countries_total": 225,
+  "macro_region_airports": {
+    "Nord America": 776,
+    "Europa": 659,
+    "Asia": 641,
+    "America Latina": 466,
+    "Africa": 292,
+    "Oceania": 281,
+    "Medio Oriente": 99
+  },
+  "top10_countries": {
+    "United States": 549,
+    "Canada": 206,
+    "China": 173,
+    "Brazil": 122,
+    "Australia": 113,
+    "Russia": 103,
+    "India": 68,
+    "Indonesia": 63,
+    "Japan": 62,
+    "Mexico": 56
+  },
+  "top10_airlines_all": {
+    "FR": 2484,
+    "AA": 2352,
+    "UA": 2178,
+    "DL": 1981,
+    "US": 1960,
+    "CZ": 1446,
+    "MU": 1251,
+    "CA": 1244,
+    "WN": 1143,
+    "U2": 1130
+  },
+  "top10_airlines_direct": {
+    "FR": 2484,
+    "US": 1446,
+    "AA": 1265,
+    "CZ": 1232,
+    "DL": 1146,
+    "U2": 1130,
+    "WN": 1095,
+    "MU": 1042,
+    "UA": 905,
+    "CA": 778
+  },
+  "edge_audit": {
+    "raw_edges": 66771,
+    "removed_self_loops": 1,
+    "self_loop_nodes": [
+      1931
+    ],
+    "removed_stops_gt0": 11,
+    "clean_multiedges": 66759,
+    "clean_direct_rows": 52285,
+    "clean_codeshare_rows": 14474,
+    "codeshare_pct": 21.68,
+    "unique_directed_pairs": 36906,
+    "direct_only_pairs": 33854,
+    "codeshare_only_pairs": 3052,
+    "unique_airlines_clean": 566,
+    "equipment_missing": 18
+  },
+  "self_loop_details": [
+    {
+      "index": 1931,
+      "IATA/FAA": "PKN",
+      "name": "Iskandar Airport",
+      "city": "Pangkalan Bun",
+      "country": "Indonesia"
+    }
+  ],
+  "graphs_summary": {
+    "global_dir": {
+      "nodes": 3214,
+      "edges": 36906
+    },
+    "global_undir": {
+      "nodes": 3214,
+      "edges": 18858
+    },
+    "global_gcc_undir": {
+      "nodes": 3188,
+      "edges": 18833
+    },
+    "global_scc_dir": {
+      "nodes": 3147,
+      "edges": 36815
+    },
+    "europe_dir": {
+      "nodes": 503,
+      "edges": 9689
+    },
+    "europe_undir": {
+      "nodes": 503,
+      "edges": 4903
+    },
+    "europe_gcc": {
+      "nodes": 492,
+      "edges": 4900
+    },
+    "italy_dir": {
+      "nodes": 36,
+      "edges": 302
+    },
+    "italy_undir": {
+      "nodes": 36,
+      "edges": 152
+    },
+    "italy_gcc": {
+      "nodes": 34,
+      "edges": 152
+    }
+  },
+  "weight_stats_directed": {
+    "weight_direct_mean": 1.499,
+    "weight_direct_median": 1.0,
+    "weight_direct_max": 10,
+    "weight_total_mean": 1.809,
+    "weight_total_median": 1.0,
+    "weight_total_max": 20,
+    "top5_busiest_directed_corridors": [
+      {
+        "src": "SIN",
+        "src_city": "Singapore",
+        "dst": "DPS",
+        "dst_city": "Denpasar",
+        "weight_direct": 10,
+        "weight_total": 10,
+        "distance_km": 1672.0
+      },
+      {
+        "src": "SIN",
+        "src_city": "Singapore",
+        "dst": "CGK",
+        "dst_city": "Jakarta",
+        "weight_direct": 10,
+        "weight_total": 10,
+        "distance_km": 882.5
+      },
+      {
+        "src": "CGK",
+        "src_city": "Jakarta",
+        "dst": "SIN",
+        "dst_city": "Singapore",
+        "weight_direct": 10,
+        "weight_total": 10,
+        "distance_km": 882.5
+      },
+      {
+        "src": "HKG",
+        "src_city": "Hong Kong",
+        "dst": "ICN",
+        "dst_city": "Seoul",
+        "weight_direct": 10,
+        "weight_total": 10,
+        "distance_km": 2070.4
+      },
+      {
+        "src": "DPS",
+        "src_city": "Denpasar",
+        "dst": "SIN",
+        "dst_city": "Singapore",
+        "weight_direct": 10,
+        "weight_total": 10,
+        "distance_km": 1672.0
+      }
+    ]
+  },
+  "distance_stats_km": {
+    "mean": 1760.8,
+    "median": 1156.3,
+    "std": 1945.3,
+    "min": 2.8,
+    "max": 16087.3,
+    "p95": 6309.6
+  }
+}

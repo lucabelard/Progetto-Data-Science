@@ -1,0 +1,89 @@
+\section{Analisi esplorativa e proprietà globali della rete}
+
+\subsection{Metriche globali di base}
+
+L'analisi esplorativa delle proprietà macroscopiche del grafo, condotta tramite lo script \texttt{02\_eda\_global\_and\_powerlaw.py}, permette di inquadrare l'organizzazione del traffico aereo lungo le tre scale spaziali definite nel capitolo precedente. La Tabella~\ref{tab:ch2_metriche_globali} raccoglie tutti gli indicatori di base, di connettività e di distanza geodesica calcolati sulle rispettive componenti giganti.
+
+\begin{table}[H]
+\centering
+\caption{Confronto delle metriche strutturali globali sulle tre scale di analisi.}
+\label{tab:ch2_metriche_globali}
+\rowcolors{2}{TableRowEven}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}X r r r}
+\toprule
+\rowcolor{TableHeaderBg}
+\textcolor{TableHeaderFg}{Metrica topologica} & \textcolor{TableHeaderFg}{Rete globale} & \textcolor{TableHeaderFg}{Sottografo europeo} & \textcolor{TableHeaderFg}{Sottografo italiano} \\
+\midrule
+Numero di nodi ($|V|$) & 3.214 & 503 & 36 \\
+Archi diretti / non diretti & 36.906 / 18.858 & 9.689 / 4.903 & 302 / 152 \\
+Densità semplice (diretta / non diretta) & 0,0036 / 0,0037 & 0,0384 / 0,0388 & 0,2397 / 0,2413 \\
+Densità pesata (diretta / non diretta) & 0,0054 / 0,0107 & 0,0518 / 0,1036 & 0,3111 / 0,6222 \\
+Reciprocità degli archi diretti & 97,81\% & 98,79\% & 99,34\% \\
+Componenti deboli (WCC) / forti (SCC) & 7 / 48 & 9 / 10 & 3 / 3 \\
+Dimensione componente gigante (WCC) & 3.188 (99,19\%) & 492 (97,81\%) & 34 (94,44\%) \\
+Grado medio / mediano (non diretto) & 11,73 / 3,0 & 19,50 / 6,0 & 8,44 / 8,5 \\
+Grado massimo ($k_{\max}$) & 248 (\texttt{AMS}) & 146 (\texttt{LGW}) & 22 (\texttt{FCO}) \\
+Coefficiente di clustering medio & 0,4918 & 0,4411 & 0,3525 \\
+Transitività globale & 0,2497 & 0,3273 & 0,3141 \\
+Assortatività per grado & $-0,0167$ & $-0,1385$ & $-0,3422$ \\
+Cammino minimo medio su GCC ($L$) & 3,96 & 2,72 & 1,86 \\
+Raggio / diametro su GCC & 6 / 12 & 3 / 6 & 2 / 4 \\
+Eccentricità media su GCC & 8,54 & 4,67 & 2,97 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sul piano mondiale la rete si presenta estremamente sparsa: la densità non diretta è pari allo 0,37\% (valore coerente con le reti complesse reali trattate nel corso), mentre la densità pesata sale all'1,07\% grazie alla presenza di più vettori sulle direttrici principali. Nonostante la bassa densità, la coesione globale è notevolissima: la componente debolmente connessa gigante ingloba 3.188 aeroporti (99,19\%), lasciando fuori soltanto sei piccole isole topologiche regionali di taglia compresa tra 2 e 10 nodi, mentre la componente fortemente connessa principale copre 3.147 scali (97,92\%) a conferma della quasi totale simmetria operativa dei voli (reciprocità al 97,81\%). Ancora più significativo è il dato sui cammini minimi: la distanza geodesica media tra una qualsiasi coppia di aeroporti sulla Terra è pari a 3,96 tratti di volo (meno di tre scali intermedi), con un raggio pari a 6 e un diametro pari a 12.
+
+Osservando il passaggio dalla scala globale a quella europea e italiana emerge un'interessante inversione dell'assortatività per grado: la rete mondiale è pressoché neutrale ($-0,0167$), poiché l'effetto disassortativo locale (piccoli scali collegati ai grandi hub nazionali) viene bilanciato dalla fitta interconnessione intercontinentale tra mega-hub; al contrario, su scala europea ($-0,1385$) e soprattutto italiana ($-0,3422$) la disassortatività diventa marcata, riflettendo una topologia a stella in cui gli aeroporti periferici si appoggiano prevalentemente ai principali scali nazionali senza collegarsi tra loro. Nel sottografo italiano, in particolare, la densità sale al 24,13\%, il cammino minimo medio scende a 1,86 e i parametri di connettività per nodi e archi (\texttt{node\_connectivity} e \texttt{edge\_connectivity}) valgono entrambi 1, segnalando la presenza di scali terminali connessi tramite un singolo collegamento domestico (come Bolzano \texttt{BZO} e Lampedusa \texttt{LMP}). Risultano inoltre isolati sul solo piano domestico due aeroporti su 36: Rimini (\texttt{RMI}, 2 rotte internazionali nel dataset) e Marina di Campo (\texttt{EBA}, 5 rotte internazionali), confermando che nel dataset \textit{OpenFlights} la loro operatività è rivolta verso destinazioni estere.
+
+\subsection{Distribuzione dei gradi e verifica power-law}
+
+Il forte divario nella rete globale tra grado medio (11,73), grado mediano (3,0), deviazione standard (25,03) e grado massimo (248 destinazioni dirette per Amsterdam Schiphol \texttt{AMS}) è la firma tipica di una distribuzione a coda pesante (\textit{heavy-tailed}). Per verificare l'aderenza a una legge di potenza evitando il rumore statistico delle code negli istogrammi tradizionali, la Figura~\ref{fig:ch2_powerlaw} affianca la distribuzione dei gradi alla funzione di sopravvivenza cumulativa complementare (CCDF, $P(K \ge k)$) in scala doppiamente logaritmica.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{capitolo2/img/fig04_distribuzione_gradi_powerlaw_ccdf.png}
+    \caption{Distribuzione dei gradi con verifica del paradosso dell'amicizia e curva CCDF in scala log-log.}
+    \label{fig:ch2_powerlaw}
+\end{figure}
+
+Sulla coda superiore della distribuzione ($k \ge x_{\min} = 10$, composta da 741 scali), la stima di massima verosimiglianza discreta fornisce un esponente $\gamma_{\text{MLE}} = 1,90$, mentre la regressione log-log sulla CCDF produce una pendenza $-\alpha = -1,61$ con coefficiente di determinazione $R^2 = 0,872$. Come ben noto nella letteratura sulle reti aeroportuali, l'andamento della CCDF evidenzia una legge di potenza con taglio esponenziale nella coda estrema (\textit{truncated power-law}): a differenza delle reti puramente virtuali come il Web, uno scalo fisico non può accrescere il proprio grado all'infinito a causa di vincoli infrastrutturali rigidi legati a piste, slot orari e capacità dei terminal, che impongono un tetto naturale attorno a 240--250 destinazioni. Ciononostante, l'eterogeneità rimane estrema e produce una conferma eclatante del \textit{paradosso dell'amicizia} discusso a lezione: a fronte di un grado medio pari a 11,74, il grado atteso dei vicini di un arco scelto a caso sale a 65,12 (oltre cinque volte e mezzo superiore), e ben il 92,91\% degli aeroporti mondiali possiede un numero di connessioni inferiore alla media dei propri vicini diretti.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{capitolo2/img/fig05_curva_pareto_concentrazione.png}
+    \caption{Curva di concentrazione di Pareto delle connessioni aeree rispetto alla quota cumulata di aeroporti.}
+    \label{fig:ch2_pareto}
+\end{figure}
+
+La curva di concentrazione riportata nella Figura~\ref{fig:ch2_pareto} quantifica la validità empirica della regola di Pareto 80/20: il primo 1\% degli aeroporti (32 mega-hub) concentra da solo il 14,80\% delle connessioni complessive, il primo 5\% raggiunge il 43,92\%, il primo 10\% il 61,39\% e il primo 20\% detiene il 77,71\% di tutti gli archi; per coprire esattamente l'80\% della connettività mondiale è sufficiente il 22,53\% degli scali.
+
+\subsection{Visualizzazione topologica della rete}
+
+Per tradurre gli indicatori numerici in una lettura immediata della geografia e della topologia del trasporto aereo, sono state confrontate architetture di rete diverse sia sul piano continentale europeo sia su quello domestico italiano. La Figura~\ref{fig:ch2_europa_compagnie} mette a confronto, all'interno dello stesso spazio europeo, i sottografi operativi diretti di una compagnia di bandiera tradizionale come Lufthansa (\texttt{LH}) e del primo vettore low-cost del dataset, Ryanair (\texttt{FR}). La differenza strutturale è netta: Lufthansa collega 85 aeroporti con 140 rotte (densità 0,0392, grado medio 3,29) secondo un'architettura \textit{hub-and-spoke} purissima in cui esattamente il 90,0\% di tutti gli archi transita dai soli due hub di Francoforte (\texttt{FRA}, grado 75) e Monaco (\texttt{MUC}, grado 52), mantenendo così un diametro di appena 3 passi; un profilo analogo, sebbene meno estremo, si osserva per Air France (\texttt{AF}, 76 scali e 118 rotte, con il 69,49\% degli archi appoggiati ai primi due hub parigini \texttt{CDG} e \texttt{ORY}). All'opposto, Ryanair disegna una maglia \textit{point-to-point} policentrica su 168 aeroporti e 1.189 collegamenti (densità 0,0848, grado medio 14,15) in cui le prime due basi (Londra Stansted \texttt{STN} con grado 121 e Dublino \texttt{DUB} con grado 75, seguite da Charleroi \texttt{CRL} e Bergamo \texttt{BGY}) intercettano appena il 16,4\% delle rotte complessive.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{capitolo2/img/fig06_mappa_europa_legacy_vs_lowcost.png}
+    \caption{Confronto tra modello operativo hub-and-spoke (Lufthansa) e point-to-point (Ryanair) in Europa.}
+    \label{fig:ch2_europa_compagnie}
+\end{figure}
+
+Sul sottografo domestico italiano, la Figura~\ref{fig:ch2_italia_layout} accosta la proiezione geografica reale dei 36 scali al \textit{layout} topologico \texttt{spring\_layout} applicato alla componente connessa principale di 34 aeroporti. Il confronto visivo chiarisce il valore aggiunto dei layout basati su forze: mentre la mappa geografica separa rigidamente il Nord, il Centro e le isole, lo \texttt{spring\_layout} trascina al centro geometrico della figura gli scali topologicamente più integrati, ovvero Roma Fiumicino (\texttt{FCO}, grado domestico 22), Cagliari (\texttt{CAG}, 19), Catania (\texttt{CTA}, 18), Bari (\texttt{BRI}, 17) e Palermo (\texttt{PMO}, 17), spingendo invece lungo il bordo esterno i nodi terminali di grado unitario o ridotto come Bolzano (\texttt{BZO}), Lampedusa (\texttt{LMP}), Parma (\texttt{PMF}), Cuneo (\texttt{CUF}) e Perugia (\texttt{PEG}), nonché evidenziando la posizione intermedia di Ancona (\texttt{AOI}) nella fascia medio-bassa della connettività domestica.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{capitolo2/img/fig07_sottografo_italia_geo_vs_spring.png}
+    \caption{Confronto tra proiezione geografica reale e layout topologico spring sul sottografo domestico italiano.}
+    \label{fig:ch2_italia_layout}
+\end{figure}
+
+Infine, la Figura~\ref{fig:ch2_eccentricita} descrive la distribuzione delle eccentricità sulla componente gigante globale e su quella italiana, identificando centro e periferia del grafo. A livello mondiale emerge un dato tanto rigoroso quanto sorprendente: il centro del grafo (eccentricità minima pari al raggio 6) è costituito da un unico aeroporto sull'intero pianeta, Toronto Pearson (\texttt{YYZ}), capace di raggiungere qualsiasi altro scalo della componente gigante in al massimo sei tratte grazie alla sua posizione simultaneamente connessa sia ai mega-hub intercontinentali sia alla rete capillare dell'Artico canadese e dell'Alaska. La maggioranza assoluta degli scali mondiali si concentra su eccentricità pari a 8 (1.507 nodi) o 9 (1.235 nodi), mentre la periferia (eccentricità pari al diametro 12) comprende 9 aeroporti estremi in Groenlandia, Artico canadese, Australia interna e Amazzonia (tra cui \texttt{THU}, \texttt{YPO}, \texttt{BVI} e \texttt{CMP}). Nel sottografo italiano, analogamente, cinque scali condividono l'eccentricità minima pari al raggio 2 (\texttt{FCO}, \texttt{LIN}, \texttt{NAP}, \texttt{BRI} e \texttt{PSA}), venticinque presentano eccentricità 3 e quattro compongono la periferia a distanza massima 4 (\texttt{LMP}, \texttt{PMF}, \texttt{CUF} e \texttt{PEG}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{capitolo2/img/fig08_eccentricita_centro_periferia.png}
+    \caption{Distribuzione delle eccentricità con evidenziazione di centro (raggio) e periferia (diametro) su scala globale e italiana.}
+    \label{fig:ch2_eccentricita}
+\end{figure}

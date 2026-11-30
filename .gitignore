@@ -20,4 +20,5 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 *.pdf
+regole_tesi.md
 

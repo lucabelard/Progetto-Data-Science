@@ -1,0 +1,30 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\ttl@starttoc {sna@1}
+\contentsline {section}{\numberline {1}Introduzione, dataset e modellazione della rete}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Obiettivi del progetto}{2}{subsection.2}%
+\contentsline {subsection}{\numberline {1.2}Descrizione del dataset e preprocessing}{2}{subsection.3}%
+\contentsline {subsection}{\numberline {1.3}Modellazione del grafo}{4}{subsection.6}%
+\contentsline {section}{\numberline {2}Analisi esplorativa e proprietà globali della rete}{8}{section.29}%
+\contentsline {subsection}{\numberline {2.1}Metriche globali di base}{8}{subsection.30}%
+\contentsline {subsection}{\numberline {2.2}Distribuzione dei gradi e verifica power-law}{10}{subsection.32}%
+\contentsline {subsection}{\numberline {2.3}Visualizzazione topologica della rete}{12}{subsection.35}%
+\contentsline {section}{\numberline {3}Analisi delle misure di centralità}{16}{section.39}%
+\contentsline {subsection}{\numberline {3.1}Degree centrality}{16}{subsection.40}%
+\contentsline {subsection}{\numberline {3.2}Closeness centrality}{17}{subsection.42}%
+\contentsline {subsection}{\numberline {3.3}Betweenness centrality}{18}{subsection.44}%
+\contentsline {subsection}{\numberline {3.4}Eigenvector centrality e PageRank}{19}{subsection.46}%
+\contentsline {subsection}{\numberline {3.5}Geometric Potential Gain e confronto comparativo}{20}{subsection.47}%
+\contentsline {section}{\numberline {4}Analisi strutturale: micro e mesoscala}{25}{section.64}%
+\contentsline {subsection}{\numberline {4.1}Triadi, triad census e coefficiente di clustering}{25}{subsection.65}%
+\contentsline {subsection}{\numberline {4.2}Clique e k-core}{26}{subsection.67}%
+\contentsline {subsection}{\numberline {4.3}Analisi delle ego-network}{27}{subsection.70}%
+\contentsline {subsection}{\numberline {4.4}Community detection e validazione}{29}{subsection.73}%
+\contentsline {section}{\numberline {5}Analisi avanzate e conclusioni}{32}{section.77}%
+\contentsline {subsection}{\numberline {5.1}Resilienza agli attacchi mirati e guasti casuali}{32}{subsection.78}%
+\contentsline {subsection}{\numberline {5.2}Simulazione epidemica SIR sulle rotte aeree}{34}{subsection.82}%
+\contentsline {subsection}{\numberline {5.3}Conclusioni e sintesi dei risultati}{36}{subsection.97}%
+\contentsline {section}{Elenco delle figure}{38}{section*.98}%
+\contentsline {section}{Elenco delle tabelle}{39}{section*.99}%
+\ttl@stoptoc {sna@1}
+\contentsfinish 

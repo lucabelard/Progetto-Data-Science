@@ -1,0 +1,348 @@
+{
+  "global": {
+    "n_nodes": 3214,
+    "n_edges_directed": 36906,
+    "n_edges_undirected": 18858,
+    "density_directed": 0.0035738834011098735,
+    "density_undirected": 0.0036523217459562126,
+    "weighted_density_directed": 0.005358694677483799,
+    "weighted_density_undirected": 0.010717389354967598,
+    "reciprocity": 0.9780523492115103,
+    "n_wcc": 7,
+    "wcc_sizes": [
+      3188,
+      10,
+      4,
+      4,
+      4,
+      2,
+      2
+    ],
+    "gcc_size": 3188,
+    "gcc_pct": 99.19,
+    "n_scc": 48,
+    "scc_max_size": 3147,
+    "scc_pct": 97.92,
+    "is_connected_undir": false,
+    "degree_mean": 11.734909769757312,
+    "degree_median": 3.0,
+    "degree_std": 25.03036204285137,
+    "degree_max": 248,
+    "degree_min": 1,
+    "weighted_degree_mean": 34.43497199751089,
+    "avg_clustering": 0.4917731731380365,
+    "transitivity": 0.24971656102310927,
+    "degree_assortativity": -0.016672620469133415,
+    "avg_shortest_path_gcc": 3.9585303611479983,
+    "diameter_gcc": 12,
+    "radius_gcc": 6,
+    "eccentricity_mean_gcc": 8.54422835633626,
+    "center_count": 1,
+    "center_iata": [
+      "YYZ"
+    ],
+    "periphery_count": 9,
+    "periphery_iata": [
+      "THU",
+      "FMI",
+      "YPO",
+      "YZG",
+      "BVI",
+      "PTJ",
+      "XTG",
+      "CMP",
+      "STZ"
+    ],
+    "eccentricity_dist": {
+      "6": 1,
+      "7": 149,
+      "8": 1507,
+      "9": 1235,
+      "10": 246,
+      "11": 41,
+      "12": 9
+    }
+  },
+  "europe": {
+    "n_nodes": 503,
+    "n_edges_directed": 9689,
+    "n_edges_undirected": 4903,
+    "density_directed": 0.0383713654329006,
+    "density_undirected": 0.03883472075911067,
+    "weighted_density_directed": 0.0518007492891258,
+    "weighted_density_undirected": 0.1036014985782516,
+    "reciprocity": 0.9879244504076788,
+    "n_wcc": 9,
+    "wcc_sizes": [
+      492,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "gcc_size": 492,
+    "gcc_pct": 97.81,
+    "n_scc": 10,
+    "scc_max_size": 491,
+    "scc_pct": 97.61,
+    "is_connected_undir": false,
+    "degree_mean": 19.495029821073558,
+    "degree_median": 6.0,
+    "degree_std": 27.871893021920005,
+    "degree_max": 146,
+    "degree_min": 0,
+    "weighted_degree_mean": 52.007952286282304,
+    "avg_clustering": 0.44106801759982645,
+    "transitivity": 0.3272704391082896,
+    "degree_assortativity": -0.13851029442790022,
+    "avg_shortest_path_gcc": 2.7217392744192206,
+    "diameter_gcc": 6,
+    "radius_gcc": 3,
+    "eccentricity_mean_gcc": 4.670731707317073,
+    "center_count": 1,
+    "center_iata": [
+      "LGW"
+    ],
+    "periphery_count": 26,
+    "periphery_iata": [
+      "HVG",
+      "MEH",
+      "NVK",
+      "BVG",
+      "BJF",
+      "THN",
+      "AJR",
+      "CVU",
+      "ANG",
+      "KSJ",
+      "GRW",
+      "OZH",
+      "UDJ",
+      "EOI",
+      "NRL"
+    ],
+    "eccentricity_dist": {
+      "3": 1,
+      "4": 186,
+      "5": 279,
+      "6": 26
+    }
+  },
+  "italy": {
+    "n_nodes": 36,
+    "n_edges_directed": 302,
+    "n_edges_undirected": 152,
+    "density_directed": 0.2396825396825397,
+    "density_undirected": 0.24126984126984127,
+    "weighted_density_directed": 0.3111111111111111,
+    "weighted_density_undirected": 0.6222222222222222,
+    "reciprocity": 0.9933774834437086,
+    "n_wcc": 3,
+    "wcc_sizes": [
+      34,
+      1,
+      1
+    ],
+    "gcc_size": 34,
+    "gcc_pct": 94.44,
+    "n_scc": 3,
+    "scc_max_size": 34,
+    "scc_pct": 94.44,
+    "is_connected_undir": false,
+    "degree_mean": 8.444444444444445,
+    "degree_median": 8.5,
+    "degree_std": 5.619630496178575,
+    "degree_max": 22,
+    "degree_min": 0,
+    "weighted_degree_mean": 21.77777777777778,
+    "avg_clustering": 0.35246223910439595,
+    "transitivity": 0.31411764705882356,
+    "degree_assortativity": -0.3422343190623325,
+    "avg_shortest_path_gcc": 1.8591800356506238,
+    "diameter_gcc": 4,
+    "radius_gcc": 2,
+    "eccentricity_mean_gcc": 2.9705882352941178,
+    "center_count": 5,
+    "center_iata": [
+      "BRI",
+      "LIN",
+      "FCO",
+      "NAP",
+      "PSA"
+    ],
+    "periphery_count": 4,
+    "periphery_iata": [
+      "LMP",
+      "PMF",
+      "CUF",
+      "PEG"
+    ],
+    "eccentricity_dist": {
+      "2": 5,
+      "3": 25,
+      "4": 4
+    },
+    "node_connectivity_gcc": 1,
+    "edge_connectivity_gcc": 1
+  },
+  "italy_domestic_isolates": [
+    {
+      "iata": "RMI",
+      "name": "Federico Fellini International Airport",
+      "city": "Rimini",
+      "global_degree": 2
+    },
+    {
+      "iata": "EBA",
+      "name": "Marina Di Campo Airport",
+      "city": "Marina Di Campo",
+      "global_degree": 5
+    }
+  ],
+  "airlines_eu_comparison": {
+    "FR": {
+      "name": "EU_Ryanair",
+      "nodes": 168,
+      "edges": 1189,
+      "density": 0.0848,
+      "degree_mean": 14.15,
+      "degree_max": 121,
+      "avg_clustering": 0.3756,
+      "diameter_gcc": 4,
+      "avg_path_gcc": 2.156,
+      "pct_edges_touching_top2_hubs": 16.4,
+      "top5_hubs": [
+        {
+          "iata": "STN",
+          "city": "London",
+          "degree": 121
+        },
+        {
+          "iata": "DUB",
+          "city": "Dublin",
+          "degree": 75
+        },
+        {
+          "iata": "CRL",
+          "city": "Charleroi",
+          "degree": 68
+        },
+        {
+          "iata": "BGY",
+          "city": "Bergamo",
+          "degree": 61
+        },
+        {
+          "iata": "AGP",
+          "city": "Malaga",
+          "degree": 50
+        }
+      ]
+    },
+    "LH": {
+      "name": "EU_Lufthansa",
+      "nodes": 85,
+      "edges": 140,
+      "density": 0.0392,
+      "degree_mean": 3.29,
+      "degree_max": 75,
+      "avg_clustering": 0.4828,
+      "diameter_gcc": 3,
+      "avg_path_gcc": 2.041,
+      "pct_edges_touching_top2_hubs": 90.0,
+      "top5_hubs": [
+        {
+          "iata": "FRA",
+          "city": "Frankfurt",
+          "degree": 75
+        },
+        {
+          "iata": "MUC",
+          "city": "Munich",
+          "degree": 52
+        },
+        {
+          "iata": "DUS",
+          "city": "Duesseldorf",
+          "degree": 13
+        },
+        {
+          "iata": "TXL",
+          "city": "Berlin",
+          "degree": 6
+        },
+        {
+          "iata": "CDG",
+          "city": "Paris",
+          "degree": 4
+        }
+      ]
+    },
+    "AF": {
+      "name": "EU_Air_France",
+      "nodes": 76,
+      "edges": 118,
+      "density": 0.0414,
+      "degree_mean": 3.11,
+      "degree_max": 64,
+      "avg_clustering": 0.1667,
+      "diameter_gcc": 5,
+      "avg_path_gcc": 2.268,
+      "pct_edges_touching_top2_hubs": 69.49,
+      "top5_hubs": [
+        {
+          "iata": "CDG",
+          "city": "Paris",
+          "degree": 64
+        },
+        {
+          "iata": "ORY",
+          "city": "Paris",
+          "degree": 18
+        },
+        {
+          "iata": "MRS",
+          "city": "Marseille",
+          "degree": 14
+        },
+        {
+          "iata": "TLS",
+          "city": "Toulouse",
+          "degree": 10
+        },
+        {
+          "iata": "LYS",
+          "city": "Lyon",
+          "degree": 9
+        }
+      ]
+    }
+  },
+  "powerlaw_and_pareto": {
+    "xmin": 10,
+    "n_tail": 741,
+    "gamma_mle": 1.8953,
+    "alpha_ccdf_slope": 1.6071,
+    "gamma_from_ccdf": 2.6071,
+    "r2_ccdf_loglog": 0.8718,
+    "pareto_shares_pct": {
+      "top_1pct": 14.8,
+      "top_5pct": 43.92,
+      "top_10pct": 61.39,
+      "top_20pct": 77.71
+    },
+    "pct_nodes_for_80pct_edges": 22.53,
+    "friendship_paradox": {
+      "mean_degree": 11.735,
+      "expected_neighbor_degree_edge_weighted": 65.124,
+      "mean_of_node_avg_neighbor_degree": 57.316,
+      "pct_nodes_experiencing_paradox": 92.91
+    },
+    "ccdf_fit_intercept": 1.396975746539766,
+    "ccdf_fit_slope": -1.607128600692554
+  }
+}
