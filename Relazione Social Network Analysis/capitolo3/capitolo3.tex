@@ -1,6 +1,6 @@
 \section{Analisi delle misure di centralità}
 
-Le misure di centralità servono a capire quali nodi sono più importanti all'interno della rete. Poiché l'importanza di un nodo può dipendere da aspetti diversi (numero di collegamenti diretti, vicinanza agli altri nodi, ruolo di ponte o qualità dei vicini), in questo capitolo sono state calcolate le cinque centralità presentate nelle esercitazioni \texttt{Networkx.pdf} e nelle tesine di esempio: \textit{degree centrality}, \textit{closeness centrality}, \textit{betweenness centrality}, \textit{eigenvector centrality} e \textit{PageRank}. Le misure sono state applicate sia alla componente principale globale (3.188 aeroporti) sia al sottografo connesso italiano (34 aeroporti).
+Le misure di centralità servono a capire quali nodi sono più importanti all'interno della rete. Poiché l'importanza di un nodo può dipendere da aspetti diversi (numero di collegamenti diretti, vicinanza agli altri nodi, ruolo di ponte o qualità dei vicini), in questo capitolo sono state calcolate cinque misure di centralità: \textit{degree centrality}, \textit{closeness centrality}, \textit{betweenness centrality}, \textit{eigenvector centrality} e \textit{PageRank}. Le misure sono state applicate sia alla componente principale globale (3.188 aeroporti) sia al sottografo connesso italiano (34 aeroporti).
 
 \subsection{Degree centrality}
 
@@ -78,7 +78,7 @@ La \textit{eigenvector centrality} valuta l'importanza di un nodo tenendo conto 
     \label{fig:ch3_dist_eig}
 \end{figure}
 
-Il \textit{PageRank} (calcolato sul grafo diretto con fattore di smorzamento $\alpha = 0,85$ come in \texttt{Networkx.pdf}, Figura~\ref{fig:ch3_dist_pr} e Figura~\ref{fig:ch3_top_pr}) segue un principio simile ma distribuisce il peso di ogni nodo in base ai suoi collegamenti in uscita, premiando gli scali che raccolgono flussi da moltissimi aeroporti regionali. Di conseguenza, ai vertici del \textit{PageRank} pesato compaiono soprattutto i grandi hub statunitensi e russi: Dallas (\texttt{DFW}, 0,0055), Chicago (\texttt{ORD}, 0,0053), Atlanta (\texttt{ATL}, 0,0050), Denver (\texttt{DEN}, 0,0049), Los Angeles (\texttt{LAX}, 0,0048) e Mosca Domodedovo (\texttt{DME}, 0,0046). La Tabella~\ref{tab:ch3_riepilogo} riassume i primi cinque aeroporti mondiali per ciascuna delle cinque misure.
+Il \textit{PageRank} (calcolato sul grafo diretto con fattore di smorzamento $\alpha = 0,85$, Figura~\ref{fig:ch3_dist_pr} e Figura~\ref{fig:ch3_top_pr}) segue un principio simile ma distribuisce il peso di ogni nodo in base ai suoi collegamenti in uscita, premiando gli scali che raccolgono flussi da moltissimi aeroporti regionali. Di conseguenza, ai vertici del \textit{PageRank} pesato compaiono soprattutto i grandi hub statunitensi e russi: Dallas (\texttt{DFW}, 0,0055), Chicago (\texttt{ORD}, 0,0053), Atlanta (\texttt{ATL}, 0,0050), Denver (\texttt{DEN}, 0,0049), Los Angeles (\texttt{LAX}, 0,0048) e Mosca Domodedovo (\texttt{DME}, 0,0046). La Tabella~\ref{tab:ch3_riepilogo} riassume i primi cinque aeroporti mondiali per ciascuna delle cinque misure.
 
 \begin{figure}[H]
     \centering
