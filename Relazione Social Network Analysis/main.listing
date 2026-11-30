@@ -1,9 +1,7 @@
-for u in active_infected:
-    for v, p_uv in adj[u]:
-        if state[v] == 0 and rng.random() < p_uv:
-            state[v] = 1
-            new_infected.append(v)
-    if rng.random() < gamma:
-        state[u] = 2
-    else:
-        still_infected.append(u)
+G_dir = nx.DiGraph(name="OpenFlights_Global_Directed")
+for _, r in agg.iterrows():
+    G_dir.add_edge(
+        int(r["source"]), int(r["target"]),
+        weight=int(r["weight"]),
+        distance=float(r["distance"]),
+    )

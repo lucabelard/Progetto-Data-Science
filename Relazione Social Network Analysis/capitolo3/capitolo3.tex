@@ -1,121 +1,148 @@
 \section{Analisi delle misure di centralità}
 
-In una rete complessa non esiste un'unica nozione di importanza: un aeroporto può contare perché serve il maggior numero di destinazioni dirette, perché riduce il numero medio di scali verso l'intero pianeta, perché funge da passaggio obbligato tra bacini geografici altrimenti separati oppure perché è inserito nel circolo ristretto degli hub più influenti. In questo capitolo, utilizzando lo script \texttt{03\_centrality\_and\_gpg.py}, si confrontano le cinque centralità classiche presentate in \texttt{Networkx.pdf} insieme al \textit{Geometric Potential Gain} (GPG) introdotto nel programma del corso, applicandole alla componente gigante globale (3.188 aeroporti) e al sottografo connesso italiano (34 aeroporti).
+Le misure di centralità servono a capire quali nodi sono più importanti all'interno della rete. Poiché l'importanza di un nodo può dipendere da aspetti diversi (numero di collegamenti diretti, vicinanza agli altri nodi, ruolo di ponte o qualità dei vicini), in questo capitolo sono state calcolate le cinque centralità presentate nelle esercitazioni \texttt{Networkx.pdf} e nelle tesine di esempio: \textit{degree centrality}, \textit{closeness centrality}, \textit{betweenness centrality}, \textit{eigenvector centrality} e \textit{PageRank}. Le misure sono state applicate sia alla componente principale globale (3.188 aeroporti) sia al sottografo connesso italiano (34 aeroporti).
 
 \subsection{Degree centrality}
 
-La \textit{degree centrality} normalizzata misura la frazione di nodi a cui un aeroporto è collegato direttamente e corrisponde alla metafora delle ``celebrità'' o hub immediati della rete. Sulla componente gigante globale la distribuzione è fortemente asimmetrica (media 0,00371, mediana 0,00094, deviazione standard 0,00788) ed è dominata dai grandi scali continentali europei e nordamericani: al vertice figurano Amsterdam Schiphol (\texttt{AMS}, 248 destinazioni dirette, centralità 0,0778), Francoforte (\texttt{FRA}, 244, 0,0766), Parigi Charles de Gaulle (\texttt{CDG}, 240, 0,0753), Istanbul Atatürk (\texttt{ISL}, 233, 0,0731), Atlanta (\texttt{ATL}, 217, 0,0681), Chicago O'Hare (\texttt{ORD}, 206, 0,0646) e Pechino (\texttt{PEK}, 205, 0,0643). Quando invece si considera il grado pesato operativo (\textit{strength}, somma delle compagnie operanti su ciascun arco), Pechino balza al primo posto assoluto con valore 813, davanti a \texttt{CDG} (737), \texttt{FRA} (721), \texttt{ORD} (713) e Shanghai Pudong (\texttt{PVG}, 693): tale scarto rivela che i grandi scali asiatici e statunitensi servono talvolta meno destinazioni uniche dei mega-hub europei, ma concentrano una concorrenza molto più intensa di compagnie sui corridoi principali.
-
-La Figura~\ref{fig:ch3_mappe_deg_btw} mette a confronto sul planisfero geografico la \textit{degree centrality} e la \textit{betweenness centrality}, impiegando la normalizzazione \texttt{SymLogNorm} per preservare leggibilità sia sugli hub maggiori sia sulla fascia intermedia.
+La \textit{degree centrality} misura l'importanza di un nodo in base al numero di collegamenti diretti che possiede: un aeroporto con grado elevato è uno scalo molto attivo che permette di raggiungere direttamente un gran numero di destinazioni. Nella rete globale i valori più alti appartengono ai grandi hub europei e statunitensi: Amsterdam (\texttt{AMS}, 248 destinazioni, centralità 0,0778), Francoforte (\texttt{FRA}, 244, 0,0766), Parigi Charles de Gaulle (\texttt{CDG}, 240, 0,0753), Istanbul (\texttt{ISL}, 233, 0,0731), Atlanta (\texttt{ATL}, 217, 0,0681), Chicago (\texttt{ORD}, 206, 0,0646) e Pechino (\texttt{PEK}, 205, 0,0643). La distribuzione, riportata nella Figura~\ref{fig:ch3_dist_deg}, è fortemente sbilanciata verso valori piccoli (media 0,0037, mediana 0,0009), a conferma che pochissimi aeroporti concentrano la maggior parte dei voli diretti. La Figura~\ref{fig:ch3_mappa_deg} visualizza la \textit{degree centrality} sul planisfero e la Figura~\ref{fig:ch3_top_deg} riporta i primi quindici scali mondiali.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig09_mappa_degree_e_betweenness_globale.png}
-    \caption{Distribuzione geografica della degree centrality e della betweenness centrality sulla rete globale.}
-    \label{fig:ch3_mappe_deg_btw}
+    \includegraphics[width=\textwidth]{capitolo3/img/fig09a_mappa_degree_globale.png}
+    \caption{Visualizzazione geografica della degree centrality sulla rete globale.}
+    \label{fig:ch3_mappa_deg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{capitolo3/img/fig10a_dist_degree.png}
+    \caption{Distribuzione dei valori di degree centrality sulla rete globale.}
+    \label{fig:ch3_dist_deg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{capitolo3/img/fig11a_top15_degree.png}
+    \caption{Primi quindici aeroporti mondiali per degree centrality.}
+    \label{fig:ch3_top_deg}
 \end{figure}
 
 \subsection{Closeness centrality}
 
-La \textit{closeness centrality} valuta la rapidità con cui un nodo raggiunge l'intera rete, definita come reciproco della distanza geodesica media verso tutti gli altri aeroporti. A differenza delle altre metriche di centralità, la Figura~\ref{fig:ch3_distribuzioni} conferma quanto previsto dalla teoria del corso: la distribuzione della \textit{closeness} è pressoché simmetrica e unimodale (media 0,2596, mediana 0,2608, deviazione standard 0,0412, intervallo compreso tra 0,1174 e 0,4143), priva delle code pesanti tipiche di \textit{degree} e \textit{betweenness}.
+La \textit{closeness centrality} misura quanto un nodo è vicino, in media, a tutti gli altri nodi della rete: più è alta, meno scali servono per raggiungere qualsiasi altro aeroporto. A differenza delle altre metriche, la distribuzione della \textit{closeness} (Figura~\ref{fig:ch3_dist_clo}) è molto più equilibrata e centrata attorno alla media (0,2596, con mediana 0,2608 e massimo 0,4143).
 
-Al vertice mondiale della \textit{closeness} basata sul numero di tratte si collocano Francoforte (\texttt{FRA}, 0,4143, corrispondente a una distanza media di appena 2,41 voli verso ogni altro aeroporto della Terra) e Parigi (\texttt{CDG}, 0,4117), seguite da un risultato molto istruttivo: Londra Heathrow (\texttt{LHR}, 0,4091) conquista il terzo posto globale scavalcando Amsterdam (\texttt{AMS}, 0,4052) e Dubai (\texttt{DXB}, 0,4037) pur disponendo di 171 destinazioni dirette contro le 248 di \texttt{AMS}. La ragione è puramente strutturale: \texttt{LHR} privilegia rotte di lungo raggio verso altri mega-hub intercontinentali piuttosto che destinazioni turistiche regionali, accorciando così di un intero salto la distanza verso Americhe, Asia e Oceania. Quando si calcola la variante pesata sulla distanza chilometrica (\texttt{distance}), la classifica premia gli scali situati nel baricentro geografico dell'Eurasia e del Nord Europa (\texttt{AMS}, \texttt{CPH}, \texttt{DUS}, \texttt{BRU}), minimizzando i chilometri medi di volo verso il resto della rete.
+I primi posti della classifica sono occupati da Francoforte (\texttt{FRA}, 0,4143), Parigi (\texttt{CDG}, 0,4117), Londra Heathrow (\texttt{LHR}, 0,4091), Amsterdam (\texttt{AMS}, 0,4052) e Dubai (\texttt{DXB}, 0,4037). È interessante notare che Londra Heathrow sale al terzo posto pur avendo meno destinazioni dirette di Amsterdam (171 contro 248), perché è collegata direttamente a molti altri grandi hub intercontinentali e riduce quindi il numero medio di scali verso il resto del mondo.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig10_distribuzioni_centralita.png}
-    \caption{Distribuzioni empiriche delle sei misure di centralità sulla componente gigante globale.}
-    \label{fig:ch3_distribuzioni}
+    \includegraphics[width=0.88\textwidth]{capitolo3/img/fig10b_dist_closeness.png}
+    \caption{Distribuzione dei valori di closeness centrality sulla rete globale.}
+    \label{fig:ch3_dist_clo}
 \end{figure}
 
 \subsection{Betweenness centrality}
 
-La \textit{betweenness centrality} quantifica la frazione di cammini minimi tra tutte le coppie di aeroporti che transitano per un dato nodo, individuando i veri \textit{bridge} e i colli di bottiglia della rete mondiale. La sua distribuzione (Figura~\ref{fig:ch3_distribuzioni}) presenta la massima diseguaglianza tra tutte le metriche studiate: ben il 45,77\% degli aeroporti della componente gigante ha \textit{betweenness} esattamente nulla (mediana 0,0000, media 0,00093), poiché si tratta di scali terminali o periferici attraverso cui non passa alcun cammino minimo tra terzi.
+La \textit{betweenness centrality} indica quanto spesso un nodo si trova lungo i percorsi più brevi (\textit{shortest path}) tra tutte le altre coppie di nodi. Permette quindi di individuare gli aeroporti che fungono da ponte o collo di bottiglia tra aree diverse della rete. Nella rete globale (Figura~\ref{fig:ch3_dist_btw}) quasi metà degli aeroporti (il 45,77\%) ha \textit{betweenness} uguale a zero, poiché si tratta di scali periferici che non collegano altri aeroporti tra loro.
 
-Al vertice della graduatoria (Figura~\ref{fig:ch3_mappe_deg_btw} e Figura~\ref{fig:ch3_top15}) emergono dinamiche radicalmente diverse rispetto al semplice grado: Parigi \texttt{CDG} è prima (0,0646), seguita da Los Angeles \texttt{LAX} (0,0615, porta principale del Pacifico) e, soprattutto, da \textbf{Anchorage} (\texttt{ANC}, Alaska), che raggiunge la \textbf{terza posizione mondiale assoluta} (0,0594) con sole 34 destinazioni dirette, superando mega-hub come Dubai (\texttt{DXB}, 0,0563), Francoforte (\texttt{FRA}, 0,0533) e Amsterdam (\texttt{AMS}, 0,0519). Questo fenomeno costituisce un caso emblematico di \textit{bridge anomalo}: Anchorage rappresenta il punto di strozzatura obbligato che connette decine di piccoli scali remoti dell'Alaska al resto del sistema aereo mondiale. Profili analoghi di intermediazione sproporzionata rispetto al grado si riscontrano per i principali gate continentali dell'emisfero australe e periferico, tra cui San Paolo (\texttt{GRU}, grado 92, \textit{betweenness} 0,0424), Sydney (\texttt{SYD}, 85, 0,0353), Brisbane (\texttt{BNE}, 60, 0,0328), Bogotà (\texttt{BOG}, 74, 0,0244) e Johannesburg (\texttt{JNB}, 81, 0,0231).
+Ai primi posti della graduatoria (Figura~\ref{fig:ch3_mappa_btw} e Figura~\ref{fig:ch3_top_btw}) si collocano Parigi (\texttt{CDG}, 0,0646), Los Angeles (\texttt{LAX}, 0,0615), Anchorage (\texttt{ANC}, 0,0594), Dubai (\texttt{DXB}, 0,0563) e Francoforte (\texttt{FRA}, 0,0533). Spicca in particolare il caso di Anchorage in Alaska: pur avendo solo 34 collegamenti diretti, è terza al mondo per \textit{betweenness} perché rappresenta il passaggio obbligato che collega decine di piccoli scali dell'Alaska al resto della rete mondiale.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig11_top15_centralita_confronto.png}
-    \caption{Classifica dei primi quindici aeroporti mondiali secondo Degree, Betweenness, PageRank pesato e GPG.}
-    \label{fig:ch3_top15}
+    \includegraphics[width=\textwidth]{capitolo3/img/fig09b_mappa_betweenness_globale.png}
+    \caption{Visualizzazione geografica della betweenness centrality sulla rete globale.}
+    \label{fig:ch3_mappa_btw}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{capitolo3/img/fig10c_dist_betweenness.png}
+    \caption{Distribuzione dei valori di betweenness centrality sulla rete globale.}
+    \label{fig:ch3_dist_btw}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{capitolo3/img/fig11b_top15_betweenness.png}
+    \caption{Primi quindici aeroporti mondiali per betweenness centrality.}
+    \label{fig:ch3_top_btw}
 \end{figure}
 
 \subsection{Eigenvector centrality e PageRank}
 
-Il confronto congiunto tra \textit{eigenvector centrality} e \textit{PageRank} ($\alpha = 0,85$, pesato sul flusso operativo diretto) rivela una delle divergenze strutturali più nette dell'intero studio. La \textit{eigenvector centrality}, che interpreta il prestigio di un nodo in funzione del prestigio dei suoi vicini (le ``eminenze grigie'' della rete), concentra l'intera fascia di vertice sul blocco policentrico europeo: i primi sei posti mondiali sono occupati da Amsterdam (\texttt{AMS}, 0,1679), Francoforte (\texttt{FRA}, 0,1664), Parigi (\texttt{CDG}, 0,1595), Monaco (\texttt{MUC}, 0,1486), \textbf{Roma Fiumicino} (\texttt{FCO}, 0,1364, quinto aeroporto al mondo per centralità di autovettore) e Londra Heathrow (\texttt{LHR}, 0,1360). Questa supremazia deriva dal fatto che gli hub europei formano un nucleo densissimo e mutualmente interconnesso, amplificandosi reciprocamente nel vettore proprio dominante della matrice di adiacenza.
-
-All'estremo opposto, il \textit{PageRank} pesato ribalta la geografia del potere aereo a favore dei mega-hub domestici nordamericani e russi: ai primi sei posti compaiono Dallas--Fort Worth (\texttt{DFW}, 0,00550), Chicago O'Hare (\texttt{ORD}, 0,00530), Atlanta (\texttt{ATL}, 0,00500), Denver (\texttt{DEN}, 0,00490), Los Angeles (\texttt{LAX}, 0,00480) e Mosca Domodedovo (\texttt{DME}, 0,00460), con risultati del tutto coerenti anche nella variante non pesata guidata da \texttt{ATL} (0,00500). La spiegazione discende direttamente dal meccanismo di navigazione casuale del \textit{PageRank}: a differenza della \textit{eigenvector centrality}, il \textit{PageRank} penalizza i vicini con grado di uscita molto elevato e premia enormemente gli hub che fungono da collettori esclusivi per vaste costellazioni di scali regionali a basso grado, esattamente il profilo del sistema domestico statunitense (549 aeroporti) e di quello russo (103 aeroporti).
-
-\subsection{Geometric Potential Gain e confronto comparativo}
-
-Il \textit{Geometric Potential Gain} (GPG) combina accessibilità locale ed estesa attenuando il contributo dei nodi lontani mediante una progressione geometrica di ragione $\delta \in (0, 1)$:
-\[
-\text{GPG}(i) = \sum_{k=1}^{D} g_i(k)\,\delta^{k-1},
-\]
-dove $g_i(k)$ indica il numero di aeroporti raggiungibili dal nodo $i$ esattamente in $k$ tratte di volo ($k = 1$ corrisponde ai voli diretti con peso $1$, $k = 2$ ai viaggi con uno scalo pesati $\delta$, $k = 3$ a due scali pesati $\delta^2$ e così via). La formula è stata implementata in modo esatto tramite calcolo vettorializzato della matrice delle distanze minime in \texttt{metrics.py} (Listato~\ref{lst:ch3_gpg}) e valutata per tre regimi di decadimento ($\delta \in \{0,25;\, 0,50;\, 0,75\}$), verificando su tutti i 3.188 nodi la proprietà di monotonia $\text{GPG}(i; 0,25) \le \text{GPG}(i; 0,50) \le \text{GPG}(i; 0,75)$.
-
-\begin{carbonwindow}{Parte\_3\_SNA/src/metrics.py — Calcolo esatto del Geometric Potential Gain}
-def compute_gpg(G, deltas, dist_mat=None, nodes=None):
-    if dist_mat is None or nodes is None:
-        nodes, dist_mat = fast_all_pairs_distances(G, weight=None)
-    valid = (dist_mat >= 1) & np.isfinite(dist_mat)
-    results = {}
-    for delta in deltas:
-        contrib = np.where(valid, np.power(delta, np.where(valid, dist_mat - 1.0, 0.0)), 0.0)
-        vals = contrib.sum(axis=1)
-        results[delta] = {nodes[i]: float(vals[i]) for i in range(len(nodes))}
-    return results
-\end{carbonwindow}
-\vspace{-0.35cm}
-\captionof{lstlisting}{Implementazione vettorializzata del Geometric Potential Gain sulle distanze geodesiche.}
-\label{lst:ch3_gpg}
-\vspace{0.3cm}
-
-La Figura~\ref{fig:ch3_gpg_sens} illustra la sensibilità del GPG al parametro $\delta$. Francoforte (\texttt{FRA}, da 738,5 a 2.177,2) e Parigi (\texttt{CDG}, da 730,4 a 2.169,1) mantengono stabilmente le prime due posizioni in tutti e tre i regimi, confermandosi gli aeroporti con il massimo potenziale di raggiungimento combinato a zero, uno e due scali. Tuttavia, al crescere di $\delta$ da 0,25 a 0,75 (attribuendo maggior peso all'accessibilità multi-scalo), il pannello (b) documenta sorpassi significativi: Londra Heathrow (\texttt{LHR}) supera Amsterdam (\texttt{AMS}) per il terzo posto mondiale, New York \texttt{JFK} risale dall'ottavo al sesto posto, Los Angeles \texttt{LAX} dall'undicesimo al settimo e Toronto \texttt{YYZ} dal tredicesimo al nono, mentre hub con forte copertura regionale ma minore proiezione globale indiretta come \texttt{ISL}, \texttt{PEK} e \texttt{ORD} cedono posizioni. In termini di correlazione di rango di Spearman, il GPG funge da ponte continuo tra struttura locale e globale: la correlazione con il grado scende gradualmente da $\rho = 0,741$ ($\delta = 0,25$) a $\rho = 0,718$ ($\delta = 0,75$), mentre quella con la \textit{closeness} converge da $\rho = 0,994$ fino a $\rho = 1,000$.
+La \textit{eigenvector centrality} valuta l'importanza di un nodo tenendo conto dell'importanza dei suoi vicini: un aeroporto ha un valore alto se è collegato ad altri aeroporti a loro volta molto connessi (Figura~\ref{fig:ch3_dist_eig}). Nella rete globale questa misura premia i grandi hub europei, che sono fittamente collegati tra loro: i primi sei posti sono occupati da Amsterdam (\texttt{AMS}, 0,1679), Francoforte (\texttt{FRA}, 0,1664), Parigi (\texttt{CDG}, 0,1595), Monaco (\texttt{MUC}, 0,1486), Roma Fiumicino (\texttt{FCO}, 0,1364) e Londra Heathrow (\texttt{LHR}, 0,1360).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig12_gpg_sensibilita_delta.png}
-    \caption{Sensibilità del Geometric Potential Gain al parametro di decadimento e stabilità delle prime dodici posizioni.}
-    \label{fig:ch3_gpg_sens}
+    \includegraphics[width=0.88\textwidth]{capitolo3/img/fig10d_dist_eigenvector.png}
+    \caption{Distribuzione dei valori di eigenvector centrality sulla rete globale.}
+    \label{fig:ch3_dist_eig}
 \end{figure}
 
-La sintesi comparativa tra tutte e sei le misure è presentata nella Tabella~\ref{tab:ch3_confronto_top5} e nella Figura~\ref{fig:ch3_anomalie_corr}. Il diagramma di dispersione log-log tra grado e \textit{betweenness} nel pannello (a) isola visivamente la fascia superiore dei \textit{bridge anomali} (\texttt{ANC}, \texttt{BNE}, \texttt{LAX}, \texttt{DXB}), mentre la matrice di correlazione di Spearman nel pannello (b) suddivide chiaramente le centralità in due famiglie complementari: una famiglia ``di prossimità e nucleo'' (\textit{closeness}, \textit{eigenvector} e GPG, reciprocamente correlate con $\rho \in [0,966;\, 0,999]$) e una famiglia ``di flusso e intermediazione'' (\textit{degree}, \textit{betweenness} e \textit{PageRank}, correlate con $\rho \in [0,812;\, 0,849]$, ma solo moderatamente associate alla prima famiglia con $\rho \in [0,408;\, 0,545]$).
+Il \textit{PageRank} (calcolato sul grafo diretto con fattore di smorzamento $\alpha = 0,85$ come in \texttt{Networkx.pdf}, Figura~\ref{fig:ch3_dist_pr} e Figura~\ref{fig:ch3_top_pr}) segue un principio simile ma distribuisce il peso di ogni nodo in base ai suoi collegamenti in uscita, premiando gli scali che raccolgono flussi da moltissimi aeroporti regionali. Di conseguenza, ai vertici del \textit{PageRank} pesato compaiono soprattutto i grandi hub statunitensi e russi: Dallas (\texttt{DFW}, 0,0055), Chicago (\texttt{ORD}, 0,0053), Atlanta (\texttt{ATL}, 0,0050), Denver (\texttt{DEN}, 0,0049), Los Angeles (\texttt{LAX}, 0,0048) e Mosca Domodedovo (\texttt{DME}, 0,0046). La Tabella~\ref{tab:ch3_riepilogo} riassume i primi cinque aeroporti mondiali per ciascuna delle cinque misure.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig13_scatter_degree_vs_betweenness_anomalie.png}
-    \caption{Relazione grado--betweenness con identificazione dei bridge anomali e matrice di correlazione di Spearman.}
-    \label{fig:ch3_anomalie_corr}
+    \includegraphics[width=0.88\textwidth]{capitolo3/img/fig10e_dist_pagerank.png}
+    \caption{Distribuzione dei valori di PageRank pesato sulla rete globale.}
+    \label{fig:ch3_dist_pr}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{capitolo3/img/fig11c_top15_pagerank.png}
+    \caption{Primi quindici aeroporti mondiali per PageRank pesato.}
+    \label{fig:ch3_top_pr}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\footnotesize
+\small
 \setlength{\tabcolsep}{4pt}
-\caption{Primi cinque aeroporti mondiali per ciascuna misura di centralità sulla componente gigante.}
-\label{tab:ch3_confronto_top5}
+\caption{Primi cinque aeroporti mondiali per ciascuna misura di centralità.}
+\label{tab:ch3_riepilogo}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries}c >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\bfseries}c >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
 \toprule
 \rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{Pos.} & \textcolor{TableHeaderFg}{Degree} & \textcolor{TableHeaderFg}{Closeness} & \textcolor{TableHeaderFg}{Betweenness} & \textcolor{TableHeaderFg}{Eigenvector} & \textcolor{TableHeaderFg}{PageRank (w)} & \textcolor{TableHeaderFg}{GPG ($\delta=0,5$)} \\
+\textcolor{TableHeaderFg}{Pos.} & \textcolor{TableHeaderFg}{Degree} & \textcolor{TableHeaderFg}{Closeness} & \textcolor{TableHeaderFg}{Betweenness} & \textcolor{TableHeaderFg}{Eigenvector} & \textcolor{TableHeaderFg}{PageRank (w)} \\
 \midrule
-1 & \texttt{AMS} (248) & \texttt{FRA} (0,414) & \texttt{CDG} (0,065) & \texttt{AMS} (0,168) & \texttt{DFW} (0,0055) & \texttt{FRA} (1373,0) \\
-2 & \texttt{FRA} (244) & \texttt{CDG} (0,412) & \texttt{LAX} (0,062) & \texttt{FRA} (0,166) & \texttt{ORD} (0,0053) & \texttt{CDG} (1363,0) \\
-3 & \texttt{CDG} (240) & \texttt{LHR} (0,409) & \texttt{ANC} (0,059) & \texttt{CDG} (0,160) & \texttt{ATL} (0,0050) & \texttt{AMS} (1335,7) \\
-4 & \texttt{ISL} (233) & \texttt{AMS} (0,405) & \texttt{DXB} (0,056) & \texttt{MUC} (0,149) & \texttt{DEN} (0,0049) & \texttt{LHR} (1331,0) \\
-5 & \texttt{ATL} (217) & \texttt{DXB} (0,404) & \texttt{FRA} (0,053) & \texttt{FCO} (0,136) & \texttt{LAX} (0,0048) & \texttt{DXB} (1311,4) \\
+1 & \texttt{AMS} (248) & \texttt{FRA} (0,414) & \texttt{CDG} (0,065) & \texttt{AMS} (0,168) & \texttt{DFW} (0,0055) \\
+2 & \texttt{FRA} (244) & \texttt{CDG} (0,412) & \texttt{LAX} (0,062) & \texttt{FRA} (0,166) & \texttt{ORD} (0,0053) \\
+3 & \texttt{CDG} (240) & \texttt{LHR} (0,409) & \texttt{ANC} (0,059) & \texttt{CDG} (0,160) & \texttt{ATL} (0,0050) \\
+4 & \texttt{ISL} (233) & \texttt{AMS} (0,405) & \texttt{DXB} (0,056) & \texttt{MUC} (0,149) & \texttt{DEN} (0,0049) \\
+5 & \texttt{ATL} (217) & \texttt{DXB} (0,404) & \texttt{FRA} (0,053) & \texttt{FCO} (0,136) & \texttt{LAX} (0,0048) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Un riscontro di grande chiarezza si ottiene infine proiettando le centralità sul sottografo domestico italiano (Figura~\ref{fig:ch3_italia_cent}, rappresentata con \texttt{kamada\_kawai\_layout} nello stile diretto delle esercitazioni \texttt{Networkx.pdf}). Su scala nazionale Roma Fiumicino (\texttt{FCO}, 22 rotte domestiche) domina incontrastata tutte e sei le classifiche (\textit{degree} 0,6667, \textit{closeness} 0,7500, \textit{betweenness} 0,1573, \textit{eigenvector} 0,3350, \textit{PageRank} pesato 0,0899, GPG 27,50). Molto rivelatore è però il ruolo degli scali insulari e meridionali, in particolare Cagliari (\texttt{CAG}, secondo per grado, \textit{closeness}, \textit{betweenness} a 0,1503 e GPG a 25,75), Catania (\texttt{CTA}, secondo per \textit{eigenvector} e \textit{PageRank}), Bari (\texttt{BRI}), Palermo (\texttt{PMO}) e Trapani (\texttt{TPS}, terzo per \textit{betweenness} domestica a 0,0819): in un paese con collegamenti ferroviari ad alta velocità lungo la dorsale Milano--Roma--Napoli, il trasporto aereo domestico diventa insostituibile proprio per collegare Sicilia, Sardegna e Mezzogiorno agli scali del Nord, conferendo agli aeroporti insulari una centralità domestica superiore a quella di hub internazionali come Milano Malpensa (\texttt{MXP}) o Venezia (\texttt{VCE}).
+\subsection{Centralità sul sottografo italiano}
+
+Applicando le stesse misure al sottografo domestico italiano (Figura~\ref{fig:ch3_it_deg}, Figura~\ref{fig:ch3_it_clo}, Figura~\ref{fig:ch3_it_btw} e Figura~\ref{fig:ch3_it_eig}), Roma Fiumicino (\texttt{FCO}, 22 rotte interne) risulta prima in tutte le classifiche (\textit{degree} 0,6667, \textit{closeness} 0,7500, \textit{betweenness} 0,1573, \textit{eigenvector} 0,3350 e \textit{PageRank} 0,0899). Subito dietro emergono gli scali insulari e meridionali come Cagliari (\texttt{CAG}, secondo per grado, \textit{closeness} e \textit{betweenness} con 0,1503), Catania (\texttt{CTA}, secondo per \textit{eigenvector} e \textit{PageRank}), Bari (\texttt{BRI}), Palermo (\texttt{PMO}) e Trapani (\texttt{TPS}), a testimonianza del fatto che in Italia il trasporto aereo interno è particolarmente intenso proprio nei collegamenti tra il Nord, il Centro e le isole.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo3/img/fig14_centralita_sottografo_italia.png}
-    \caption{Confronto visivo di Degree, Closeness, Betweenness e GPG sul sottografo domestico italiano.}
-    \label{fig:ch3_italia_cent}
+    \includegraphics[width=0.86\textwidth]{capitolo3/img/fig14a_italia_degree.png}
+    \caption{Degree centrality sul sottografo italiano tramite layout Kamada-Kawai.}
+    \label{fig:ch3_it_deg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{capitolo3/img/fig14b_italia_closeness.png}
+    \caption{Closeness centrality sul sottografo italiano tramite layout Kamada-Kawai.}
+    \label{fig:ch3_it_clo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{capitolo3/img/fig14c_italia_betweenness.png}
+    \caption{Betweenness centrality sul sottografo italiano tramite layout Kamada-Kawai.}
+    \label{fig:ch3_it_btw}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{capitolo3/img/fig14d_italia_eigenvector.png}
+    \caption{Eigenvector centrality sul sottografo italiano tramite layout Kamada-Kawai.}
+    \label{fig:ch3_it_eig}
 \end{figure}

@@ -1,112 +1,129 @@
-\section{Analisi strutturale: micro e mesoscala}
+\section{Visualizzazione e analisi delle strutture della rete}
 
-Superata la caratterizzazione dei singoli nodi, lo script \texttt{04\_structures\_and\_communities.py} indaga i mattoni organizzativi intermedi della rete: le configurazioni triadiche, il comportamento \textit{small-world}, le sottostrutture coese (\textit{k-core} e clique), le \textit{ego-network} di tre scali archetipali e la partizione in community con validazione geografica esterna.
+Oltre alle proprietà globali e alle centralità dei singoli nodi, la Social Network Analysis studia le sottostrutture interne del grafo: le triadi, le clique, i k-core, le ego-network e le community. Questo capitolo applica tali tecniche alla rete \textit{OpenFlights} e al sottografo italiano.
 
-\subsection{Triadi, triad census e coefficiente di clustering}
+\subsection{Triadi e clique}
 
-Su un grafo diretto esistono 16 possibili configurazioni triadiche classificate secondo la codifica M-A-N (archi mutui, asimmetrici e nulli). Il calcolo esatto del \textit{triad census} sull'intera rete diretta \textit{OpenFlights} (3.214 nodi, pari a 5.528.163.564 terne totali) individua 1.007.941 triadi connesse (con almeno due archi tra i tre scali). Come documentato nella Figura~\ref{fig:ch4_triadi}(a), la simmetria operativa dei voli domina nettamente la micro-struttura: tra le triadi connesse, 852.124 appartengono alla configurazione aperta simmetrica \texttt{201} (due aeroporti collegati a un hub comune ma non tra loro, ovvero i \textit{buchi strutturali} su cui poggia il modello \textit{hub-and-spoke}), mentre 96.239 costituiscono triadi completamente chiuse e reciproche \texttt{300} (triangoli stabili di rotte bidirezionali). Nel complesso le triadi chiuse ammontano a 100.657, con un rapporto di chiusura triadica del 9,99\% — valore che si colloca esattamente nella fascia critica (7--10\%) indicata nel corso come soglia strutturale della chiusura triadica nelle reti reali.
+Le triadi sono gruppi di tre nodi collegati tra loro e rappresentano l'unità strutturale più semplice per osservare la coesione locale. Si distinguono triadi aperte (in cui due nodi sono collegati a un terzo nodo comune ma non tra loro) e triadi chiuse (in cui tutti e tre i nodi sono collegati a formare un triangolo). Nella rete globale \textit{OpenFlights} si contano 100.657 triadi chiuse contro 907.284 triadi aperte: la prevalenza delle triadi aperte rispecchia l'organizzazione basata sugli hub, dove molti aeroporti minori comunicano passando attraverso uno scalo centrale.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig15_triad_census_e_clustering.png}
-    \caption{Triad census delle configurazioni connesse e andamento gerarchico del clustering locale con verifica small-world.}
-    \label{fig:ch4_triadi}
-\end{figure}
-
-Il pannello (b) della Figura~\ref{fig:ch4_triadi} mette in luce due proprietà fondamentali della topologia aeroportuale. In primo luogo, il coefficiente di clustering medio condizionato al grado $C(k)$ decresce regolarmente al crescere di $k$ secondo un andamento gerarchico ($C(k) \sim k^{-\beta}$): gli aeroporti piccoli e regionali sono inseriti in triangoli locali molto coesi ($C \approx 0,6$--$0,8$), mentre i mega-hub globali ($k > 150$) presentano clustering basso ($C \approx 0,10$--$0,20$) perché collegano regioni intercontinentali distinte tra loro non connesse direttamente. In secondo luogo, il confronto diretto con cinque grafi casuali equivalenti di Erdős–Rényi $G(n, m)$ con lo stesso numero di nodi (3.188) e archi (18.833) dimostra in modo inequivocabile la natura \textit{small-world} della rete: il coefficiente di clustering medio reale ($C_{\text{real}} = 0,4928$) supera di ben 132,7 volte quello casuale ($C_{\text{ER}} = 0,00371$), mentre la lunghezza media dei cammini minimi resta quasi invariata ($L_{\text{real}} = 3,96$ contro $L_{\text{ER}} = 3,55$, rapporto $\lambda = 1,116$). Ne deriva un indice di \textit{small-worldness} di Humphries--Gurney pari a $\sigma = \gamma / \lambda = 118,87 \gg 1$.
-
-\subsection{Clique e k-core}
-
-La decomposizione \textit{k-core} stratifica il grafo in gusci concentrici rimuovendo iterativamente i nodi con grado inferiore a $k$, fino a isolare il \textit{Main Core} (il sottografo massimale con grado interno minimo massimo). Come evidenziato nella Figura~\ref{fig:ch4_kcore}, la rete globale raggiunge un indice massimo $k_{\max} = 31$, isolando un \textit{Main Core} di \textbf{93 super-hub} connessi da 2.257 archi interni (densità interna pari a 0,5276, cioè oltre 140 volte superiore alla densità globale del grafo). L'analisi geografica del \textit{Main Core} rivela un esito di estremo interesse: ben \textbf{86 dei 93 aeroporti (92,5\%) appartengono all'Europa} (guidata da Regno Unito e Spagna con 11 scali ciascuno, Germania e Francia con 9, e \textbf{Italia con 8 aeroporti}: \texttt{FCO}, \texttt{MXP}, \texttt{BGY}, \texttt{BLQ}, \texttt{VCE}, \texttt{NAP}, \texttt{CTA} e \texttt{PSA}), affiancati soltanto da tre scali mediorientali (\texttt{DXB}, \texttt{DOH}, \texttt{TLV}), tre nordafricani (\texttt{CMN}, \texttt{RAK}, \texttt{TUN}) e un unico scalo nordamericano, New York \texttt{JFK}. Ciò dipende dalla straordinaria densità della maglia internazionale a medio raggio europea (potenziata dalla capillarità low-cost), in cui decine di aeroporti mantengono collegamenti diretti incrociati tra loro.
+Una \textit{clique} estende il concetto di triade chiusa a un numero qualsiasi di nodi: è un sottografo completo in cui ogni nodo è collegato direttamente a tutti gli altri. Nella componente principale globale \texttt{NetworkX} individua 22.528 clique massimali, di cui 20.255 con almeno 4 nodi (Figura~\ref{fig:ch4_clq_dist}); la clique massima conta 24 aeroporti completamente interconnessi e riunisce 23 grandi scali statunitensi insieme a Toronto (\texttt{YYZ}). Nel sottografo italiano sono invece presenti 94 clique massimali (46 con almeno 4 nodi) e 15 clique massime di dimensione 5. Come mostrato nella Figura~\ref{fig:ch4_clq_it}, una di queste clique massime collega tutti contro tutti i cinque aeroporti di Roma Fiumicino (\texttt{FCO}), Napoli (\texttt{NAP}), Venezia (\texttt{VCE}), Catania (\texttt{CTA}) e Palermo (\texttt{PMO}); Roma Fiumicino è lo scalo presente nel maggior numero di clique domestiche (43 su 46 clique con almeno 4 nodi).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig16_kcore_e_main_core.png}
-    \caption{Distribuzione delle k-shell e mappa geografica del Main Core globale (31-core di 93 super-hub).}
-    \label{fig:ch4_kcore}
+    \includegraphics[width=0.88\textwidth]{capitolo4/img/fig17a_clique_distribuzione.png}
+    \caption{Distribuzione delle clique massimali globali per dimensione.}
+    \label{fig:ch4_clq_dist}
 \end{figure}
-
-Un risultato duale e complementare emerge dall'enumerazione delle \textbf{clique massimali} (sottografi completi in cui ogni aeroporto è collegato direttamente a tutti gli altri), riassunta nella Figura~\ref{fig:ch4_clique}. Sulla componente gigante globale esistono 22.528 clique massimali (di cui 20.255 con almeno 4 nodi) e la dimensione massima raggiunge \textbf{24 aeroporti completamente interconnessi} (2 clique di taglia 24). Sorprendentemente, laddove il \textit{Main Core} ($k = 31$) è quasi interamente europeo, la clique massima mondiale da 24 nodi è \textbf{esclusivamente nordamericana}: comprende 23 grandi hub statunitensi (tra cui \texttt{ATL}, \texttt{ORD}, \texttt{DFW}, \texttt{DEN}, \texttt{LAX}, \texttt{SFO}, \texttt{EWR}, \texttt{BOS}, \texttt{PHX}, \texttt{LAS}, \texttt{MCO}, \texttt{CLT}, \texttt{DTW}, \texttt{IAH}, \texttt{MSP}, \texttt{PHL}, \texttt{DCA}) insieme a Toronto \texttt{YYZ}. Nel sistema statunitense, infatti, la presenza di un mercato domestico unificato e di grandi vettori nazionali garantisce collegamenti diretti tutti-contro-tutti tra i 24 principali centri metropolitani, formando sottografi completi ancora più estesi di quelli europei pur senza la stessa ampiezza di guscio \textit{k-core}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig17_clique_distribuzione_e_massima.png}
-    \caption{Distribuzione delle clique massimali globali e grafo della clique massima nel sottografo domestico italiano.}
-    \label{fig:ch4_clique}
+    \includegraphics[width=0.76\textwidth]{capitolo4/img/fig17b_clique_massima_italia.png}
+    \caption{Esempio di clique massima nel sottografo italiano (5 aeroporti completamente interconnessi).}
+    \label{fig:ch4_clq_it}
 \end{figure}
 
-Nel sottografo domestico italiano (34 nodi) il \textit{Main Core} raggiunge $k_{\max} = 7$ con 21 aeroporti e densità interna 0,5095, mentre l'analisi delle clique individua 94 clique massimali (46 di dimensione almeno 4) e 15 clique massime di taglia 5. Il pannello (b) della Figura~\ref{fig:ch4_clique} rappresenta una di queste clique massime, composta dalla dorsale \texttt{FCO}--\texttt{NAP}--\texttt{VCE}--\texttt{CTA}--\texttt{PMO}; ancora una volta Roma Fiumicino funge da cerniera del sistema, partecipando a 43 delle 46 clique domestiche con almeno 4 nodi, seguita da Catania (24) e Bari (20).
+\subsection{Il k-core}
 
-\subsection{Analisi delle ego-network}
+Un \textit{k-core} è un sottografo massimale in cui ogni nodo ha almeno $k$ collegamenti verso gli altri nodi del sottografo stesso. Il \textit{Main Core} è il k-core corrispondente al valore massimo di $k$ e isola il nucleo più denso e interconnesso dell'intera rete. Nella rete globale (Figura~\ref{fig:ch4_kc_dist} e Figura~\ref{fig:ch4_kc_mappa}) il \textit{Main Core} corrisponde a $k = 31$ e raccoglie 93 aeroporti collegati da 2.257 archi interni (densità interna pari a 0,5276). Quasi tutti questi scali (86 su 93) si trovano in Europa — compresi 8 aeroporti italiani (\texttt{FCO}, \texttt{MXP}, \texttt{BGY}, \texttt{BLQ}, \texttt{VCE}, \texttt{NAP}, \texttt{CTA} e \texttt{PSA}) — a conferma dell'altissima densità di voli diretti incrociati tra le principali città europee. Nel sottografo italiano il \textit{Main Core} raggiunge $k = 7$ con 21 aeroporti e 107 archi interni.
 
-Per esaminare il contrasto tra ruoli strutturali diversi all'interno della stessa rete globale, sono state estratte e confrontate le \textit{ego-network} di raggio 1 di tre aeroporti archetipali: il primo \textit{bridge} mondiale per \textit{betweenness} (Parigi Charles de Gaulle \texttt{CDG}), il principale hub italiano (Roma Fiumicino \texttt{FCO}) e uno scalo regionale del territorio marchigiano (Ancona Falconara \texttt{AOI}). I risultati quantitativi sono sintetizzati nella Tabella~\ref{tab:ch4_ego} e visualizzati nella Figura~\ref{fig:ch4_ego}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{capitolo4/img/fig16a_kcore_distribuzione.png}
+    \caption{Distribuzione degli aeroporti globali per indice k-core.}
+    \label{fig:ch4_kc_dist}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{capitolo4/img/fig16b_main_core_mappa.png}
+    \caption{Mappa geografica del Main Core globale (31-core di 93 aeroporti).}
+    \label{fig:ch4_kc_mappa}
+\end{figure}
+
+\subsection{Le ego-network}
+
+Una \textit{ego-network} è la sottorete centrata su un singolo nodo scelto (detto \textit{ego}), formata da tutti i suoi vicini diretti (detti \textit{alter}) e dai collegamenti esistenti tra questi ultimi. Per confrontare aeroporti con ruoli molto diversi sono state estratte le ego-network di tre scali: Parigi Charles de Gaulle (\texttt{CDG}, primo per \textit{betweenness} globale), Roma Fiumicino (\texttt{FCO}, principale hub italiano) e Ancona Falconara (\texttt{AOI}, scalo regionale). I numeri principali sono riportati nella Tabella~\ref{tab:ch4_ego} e visualizzati singolarmente dalla Figura~\ref{fig:ch4_ego_cdg} alla Figura~\ref{fig:ch4_ego_aoi}.
 
 \begin{table}[H]
 \centering
-\caption{Confronto quantitativo delle ego-network di raggio 1 per i tre aeroporti archetipali.}
+\caption{Confronto tra le ego-network di Parigi CDG, Roma FCO e Ancona AOI.}
 \label{tab:ch4_ego}
 \rowcolors{2}{TableRowEven}{white}
 \begin{tabularx}{\textwidth}{>{\bfseries}X r r r}
 \toprule
 \rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{Indicatore dell'ego-network} & \textcolor{TableHeaderFg}{Parigi \texttt{CDG}} & \textcolor{TableHeaderFg}{Roma \texttt{FCO}} & \textcolor{TableHeaderFg}{Ancona \texttt{AOI}} \\
+\textcolor{TableHeaderFg}{Caratteristica} & \textcolor{TableHeaderFg}{Parigi \texttt{CDG}} & \textcolor{TableHeaderFg}{Roma \texttt{FCO}} & \textcolor{TableHeaderFg}{Ancona \texttt{AOI}} \\
 \midrule
-Numero di alter (destinazioni dirette) & 240 & 162 & 10 \\
+Numero di vicini diretti (alter) & 240 & 162 & 10 \\
 Archi totali nell'ego-network & 4.376 & 3.304 & 28 \\
-Densità tra gli alter (clustering dell'ego) & 0,1442 & 0,2409 & 0,4000 \\
-Dimensione effettiva di Burt (\textit{effective size}) & 205,53 & 123,21 & 6,40 \\
-Efficienza di intermediazione di Burt & 85,64\% & 76,06\% & 64,00\% \\
-Paesi / macro-regioni raggiunti direttamente & 106 / 6 & 73 / 6 & 4 / 1 (Europa) \\
-Componenti degli alter rimuovendo l'ego & 2 & 2 & 1 \\
+Densità dei collegamenti tra gli alter & 0,1442 & 0,2409 & 0,4000 \\
+Paesi raggiunti direttamente & 106 & 73 & 4 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Il gradiente strutturale tra i tre scali rispecchia in modo esemplare la teoria dei buchi strutturali di Burt. Parigi \texttt{CDG} serve 240 destinazioni in 106 paesi e sei macro-regioni (con una presenza storica massiccia in Africa, 47 scali, oltre a 119 in Europa, 23 in Asia, 22 in Nord America e 18 in America Latina): proprio perché mette in contatto aree geografiche lontane che non comunicano direttamente tra loro, la densità tra i suoi \textit{alter} scende a 0,1442 e l'efficienza di intermediazione raggiunge l'85,64\% (\textit{effective size} 205,53). Roma \texttt{FCO} presenta un profilo intermedio da grande hub mediterraneo (162 \textit{alter} in 73 paesi, di cui 110 europei), con maggiore ridondanza locale tra i propri vicini (densità tra alter 0,2409, efficienza 76,06\%). Infine, l'\textit{ego-network} di Ancona \texttt{AOI} (pannello destro della Figura~\ref{fig:ch4_ego}) conta 10 \textit{alter} in 4 paesi europei e una densità locale elevata (0,4000), ma mette a nudo con immediatezza la doppia natura operativa dello scalo: un sotto-blocco compatto legato agli hub tradizionali italiani e tedeschi (\texttt{FCO}, \texttt{MUC}, \texttt{DUS}, \texttt{TXL}, \texttt{CTA}) e un secondo polo a carattere low-cost imperniato sulle basi Ryanair e sui collegamenti insulari (\texttt{STN}, \texttt{CRL}, \texttt{NRN}, \texttt{AHO}, \texttt{TPS}).
+Il confronto mostra chiaramente come cambia la rete locale al variare della dimensione dello scalo: Parigi \texttt{CDG} (Figura~\ref{fig:ch4_ego_cdg}) collega 240 destinazioni in 106 paesi, ma la densità tra i suoi vicini è relativamente bassa (0,1442) perché molti degli aeroporti raggiunti si trovano in continenti diversi e non volano direttamente tra loro. Roma \texttt{FCO} (Figura~\ref{fig:ch4_ego_fco}) occupa una posizione intermedia (162 destinazioni in 73 paesi, densità tra alter 0,2409). Ancona \texttt{AOI} (Figura~\ref{fig:ch4_ego_aoi}), invece, ha una ego-network molto compatta di 10 destinazioni in 4 paesi europei con densità elevata (0,4000), nella quale si distinguono bene i collegamenti verso hub italiani e tedeschi (\texttt{FCO}, \texttt{MUC}, \texttt{DUS}, \texttt{TXL}, \texttt{CTA}) e quelli verso basi low-cost e destinazioni insulari (\texttt{STN}, \texttt{CRL}, \texttt{NRN}, \texttt{AHO}, \texttt{TPS}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig18_ego_network_tre_archetipi.png}
-    \caption{Confronto tra le ego-network di raggio 1 di Parigi CDG, Roma FCO e Ancona AOI.}
-    \label{fig:ch4_ego}
+    \includegraphics[width=0.95\textwidth]{capitolo4/img/fig18a_ego_cdg.png}
+    \caption{Ego-network di Parigi Charles de Gaulle (CDG, 240 destinazioni dirette).}
+    \label{fig:ch4_ego_cdg}
 \end{figure}
 
-\subsection{Community detection e validazione}
-
-L'individuazione delle community risponde a una domanda centrale della SNA: la sola topologia delle connessioni, priva di qualsiasi informazione geografica o politica, è in grado di riscoprire i confini continentali e le grandi aree di integrazione economica del pianeta? Sulla componente gigante globale (3.188 nodi) sono stati messi a confronto l'algoritmo di \textbf{Louvain} (\texttt{louvain\_communities}) e l'algoritmo gerarchico \textbf{Greedy Modularity} (\texttt{greedy\_modularity\_communities}, indicato come estensione bonus in \texttt{Networkx.pdf}), ciascuno sia in versione pesata sia non pesata. La Tabella~\ref{tab:ch4_comm_global} riporta le metriche interne (modularità $Q$) ed esterne calcolate rispetto alle sette macro-regioni geografiche (Informazione Mutua Normalizzata NMI, Indice di Rand Aggiustato ARI e purezza geografica).
-
-\begin{table}[H]
-\centering
-\caption{Confronto tra algoritmi di community detection sulla rete globale e validazione geografica esterna.}
-\label{tab:ch4_comm_global}
-\rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries}X r r r r r r}
-\toprule
-\rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{Algoritmo (rete globale)} & \textcolor{TableHeaderFg}{N. comm.} & \textcolor{TableHeaderFg}{$Q$ pes.} & \textcolor{TableHeaderFg}{$Q$ non pes.} & \textcolor{TableHeaderFg}{NMI} & \textcolor{TableHeaderFg}{ARI} & \textcolor{TableHeaderFg}{Purezza} \\
-\midrule
-Louvain (pesato) & 18 & 0,6618 & 0,6480 & 0,6444 & 0,4434 & 76,79\% \\
-Louvain (non pesato) & 19 & 0,6616 & 0,6573 & 0,7091 & 0,5503 & 84,79\% \\
-Greedy Modularity (pesato) & 36 & 0,6019 & 0,5978 & 0,6009 & 0,4090 & 72,40\% \\
-Greedy Modularity (non pesato) & 42 & 0,5959 & 0,5979 & 0,5979 & 0,4752 & 72,02\% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Louvain supera nettamente Greedy Modularity sotto ogni profilo: consegue una modularità superiore di oltre sei punti percentuali ($Q_w = 0,6618$ contro 0,6019), evita l'eccessiva frammentazione in micro-gruppi (18--19 community contro 36--42) e raggiunge una validazione esterna rimarchevole, fino a $\text{NMI} = 0,7091$ e purezza geografica dell'\textbf{84,79\%} nella versione non pesata. Ancora più affascinanti dei confini rispettati sono tuttavia le eccezioni geopolitiche e commerciali evidenziate dalla Figura~\ref{fig:ch4_comm_globale} per Louvain pesato: la community \texttt{C0} (717 nodi) fonde Stati Uniti, Messico e Caraibi (67\% Nord America, 33\% America Latina), riflettendo l'integrazione del bacino turistico nordamericano; \texttt{C1} (525 nodi) unisce l'Europa occidentale e centrale (89\%) al Maghreb nordafricano (10\%, Marocco, Tunisia e Algeria); \texttt{C2} (503 nodi) salda Sud-Est asiatico e Giappone (60\%) con Australia e Oceania (40\%); \texttt{C3} (326 nodi) cattura l'asse intercontinentale dei super-connettori del Golfo (Medio Oriente 29\%, Subcontinente Indiano 38\% e Africa Orientale 23\%); \texttt{C7} (155 nodi) ricompone lo spazio post-sovietico tra Russia (77\%) e Asia Centrale (22\%); mentre Sud America (\texttt{C4}, 225 nodi), Africa Sub-Sahariana (\texttt{C6}, 157), Alaska (\texttt{C8}, 131) e Canada settentrionale (\texttt{C9}, 101) emergono come blocchi puri al 100\% e la Cina continentale (\texttt{C5}, 184) raggiunge il 99\% di purezza.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig19_community_globale_louvain_vs_geografia.png}
-    \caption{Comunità globali rilevate da Louvain pesato e matrice di purezza rispetto alle macro-regioni geografiche.}
-    \label{fig:ch4_comm_globale}
+    \includegraphics[width=0.95\textwidth]{capitolo4/img/fig18b_ego_fco.png}
+    \caption{Ego-network di Roma Fiumicino (FCO, 162 destinazioni dirette).}
+    \label{fig:ch4_ego_fco}
 \end{figure}
 
-Sul sottografo domestico italiano (34 nodi) è stato possibile estendere il confronto all'algoritmo divisivo esatto di \textbf{Girvan-Newman} (rimozione iterativa degli archi a massima \textit{edge betweenness}), mettendolo a diretto paragone con Louvain e Greedy Modularity (Figura~\ref{fig:ch4_comm_italia}). L'esperimento evidenzia un limite classico di Girvan-Newman sulle reti relativamente dense (densità 24,1\%): poiché gli archi con massima \textit{edge betweenness} sono i ponti singoli verso gli aeroporti foglia, l'algoritmo si limita a staccare progressivamente un nodo periferico alla volta (a partire da Bolzano \texttt{BZO}), producendo una curva di modularità costantemente prossima o inferiore allo zero ($Q_{\max} \approx 0,000$). Al contrario, Louvain ($Q_u = 0,1468$, $Q_w = 0,1832$, 3 community) e Greedy Modularity ($Q_u = 0,1400$, $Q_w = 0,1870$, 4 community) individuano partizioni operativamente coerenti che separano il cluster a prevalenza low-cost e scali secondari/insulari (14 aeroporti, tra cui \texttt{BGY}, \texttt{PSA}, \texttt{CAG}, \texttt{TPS}, \texttt{AHO}, \texttt{CIA}, \texttt{BDS}, \texttt{PSR} e \texttt{AOI}, identico in entrambi gli algoritmi) dai principali corridoi tradizionali imperniati su \texttt{FCO}--\texttt{MXP}--\texttt{CTA}--\texttt{PMO}--\texttt{BRI} e sull'asse business \texttt{LIN}--\texttt{NAP}--\texttt{VCE}--\texttt{OLB}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{capitolo4/img/fig18c_ego_aoi.png}
+    \caption{Ego-network di Ancona Falconara (AOI, 10 destinazioni dirette).}
+    \label{fig:ch4_ego_aoi}
+\end{figure}
+
+\subsection{Le community}
+
+Le \textit{community} sono gruppi di nodi fortemente connessi al loro interno e più debolmente collegati con il resto del grafo. Per individuarle sono stati utilizzati gli algoritmi visti nelle esercitazioni e nelle tesine di esempio: \textbf{Louvain}, \textbf{Greedy Modularity} (proposto come bonus in \texttt{Networkx.pdf}) e \textbf{Girvan-Newman}. La qualità delle partizioni è stata valutata tramite la \textit{modularità} $Q$, che misura quanto i collegamenti siano concentrati all'interno delle community rispetto a una rete casuale.
+
+Sulla componente principale globale (3.188 nodi), l'algoritmo di Louvain pesato individua 18 community con modularità $Q = 0,6618$, superando Greedy Modularity ($Q = 0,6019$, 36 community). Come mostrano la Figura~\ref{fig:ch4_comm_mappa} e la Figura~\ref{fig:ch4_comm_purezza}, pur non usando alcuna informazione geografica in ingresso, Louvain ricostruisce con grande precisione le grandi aree del mondo: emergono blocchi ben definiti per Nord America e Caraibi (\texttt{C0}), Europa e Nord Africa (\texttt{C1}), Asia-Pacifico e Oceania (\texttt{C2}), Medio Oriente e India (\texttt{C3}), Sud America (\texttt{C4}), Cina (\texttt{C5}), Africa Sub-Sahariana (\texttt{C6}) e Russia (\texttt{C7}), con una corrispondenza media rispetto alle macro-regioni geografiche del 76,8\% (che sale all'84,8\% nella versione non pesata).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo4/img/fig20_community_italia_confronto_algoritmi.png}
-    \caption{Confronto tra Girvan-Newman esatto, Louvain e Greedy Modularity sul sottografo domestico italiano.}
-    \label{fig:ch4_comm_italia}
+    \includegraphics[width=\textwidth]{capitolo4/img/fig19a_community_louvain_mappa.png}
+    \caption{Community globali individuate dall'algoritmo di Louvain sulla rete mondiale.}
+    \label{fig:ch4_comm_mappa}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{capitolo4/img/fig19b_community_louvain_purezza.png}
+    \caption{Corrispondenza percentuale tra le prime dieci community Louvain e le macro-regioni geografiche.}
+    \label{fig:ch4_comm_purezza}
+\end{figure}
+
+Sul sottografo italiano (34 nodi) è stato possibile confrontare direttamente tutti e tre gli algoritmi: Girvan-Newman (Figura~\ref{fig:ch4_it_gn}), Louvain (Figura~\ref{fig:ch4_it_lv}) e Greedy Modularity (Figura~\ref{fig:ch4_it_gr}). Poiché il sottografo italiano è piuttosto denso, Girvan-Newman fatica a trovare una divisione equilibrata e tende a staccare un solo aeroporto periferico alla volta (a partire da Bolzano \texttt{BZO}), ottenendo una modularità vicina a zero ($Q \approx 0,000$). Louvain ($Q = 0,183$, 3 community) e Greedy Modularity ($Q = 0,187$, 4 community) ottengono risultati nettamente migliori, separando in modo coerente un gruppo di scali secondari e low-cost (tra cui \texttt{BGY}, \texttt{PSA}, \texttt{CAG}, \texttt{TPS}, \texttt{AHO}, \texttt{CIA} e \texttt{AOI}) dai principali collegamenti tradizionali centrati su \texttt{FCO}, \texttt{MXP}, \texttt{LIN}, \texttt{NAP}, \texttt{VCE}, \texttt{CTA} e \texttt{PMO}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{capitolo4/img/fig20a_italia_girvan_newman.png}
+    \caption{Community sul sottografo italiano individuate con l'algoritmo Girvan-Newman.}
+    \label{fig:ch4_it_gn}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{capitolo4/img/fig20b_italia_louvain.png}
+    \caption{Community sul sottografo italiano individuate con l'algoritmo di Louvain.}
+    \label{fig:ch4_it_lv}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{capitolo4/img/fig20c_italia_greedy.png}
+    \caption{Community sul sottografo italiano individuate con l'algoritmo Greedy Modularity.}
+    \label{fig:ch4_it_gr}
 \end{figure}

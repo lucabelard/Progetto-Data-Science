@@ -1,107 +1,107 @@
 \section{Introduzione, dataset e modellazione della rete}
 
-\subsection{Obiettivi del progetto}
+\subsection{Social Network Analysis e NetworkX}
 
-La Social Network Analysis (SNA) studia i sistemi complessi attraverso la teoria dei grafi, spostando l'attenzione dalle caratteristiche isolate delle singole entità alla struttura globale e locale delle relazioni che le collegano. Sebbene il metodo sia nato nella sociologia per analizzare reti di amicizia, scambio informativo e potere informale nelle organizzazioni, la sua formulazione matematica si applica con grande efficacia anche alle reti infrastrutturali e di trasporto, dove la posizione topologica di ciascun nodo determina accessibilità, vulnerabilità e capacità di propagazione dei flussi.
+La Social Network Analysis (SNA) è un metodo di analisi che studia le relazioni tra entità tramite la teoria dei grafi. In un grafo gli elementi sono rappresentati dai nodi (o vertici) e i legami che li uniscono dagli archi (o collegamenti). Anche se questo approccio è nato in sociologia per studiare le reti di persone, oggi viene usato con successo in molti altri ambiti, tra cui le reti di trasporto, dove i nodi corrispondono a luoghi o infrastrutture e gli archi ai collegamenti che li uniscono.
 
-In questo progetto la metodologia SNA viene applicata alla rete mondiale del traffico aereo commerciale descritta dal dataset \textit{OpenFlights}, avvalendosi della libreria Python \texttt{NetworkX} (versione 3.5) e di un flusso di elaborazione modulare collocato nella cartella \texttt{Parte\_3\_SNA}. L'obiettivo principale consiste nel caratterizzare in modo quantitativo l'architettura del trasporto aereo globale su tre scale complementari: la rete mondiale nella sua interezza, il contesto continentale europeo (con un confronto diretto tra modelli operativi \textit{hub-and-spoke} e \textit{point-to-point}) e il sottografo domestico italiano, che consente un'ispezione leggibile con etichette complete e l'applicazione di algoritmi computazionalmente onerosi come Girvan-Newman. Accanto alle metriche topologiche, alle misure di centralità classiche e al \textit{Geometric Potential Gain} (GPG), lo studio si conclude con due esperimenti di simulazione applicati alla rete reale: l'analisi di resilienza rispetto ad attacchi mirati e guasti casuali e la simulazione della diffusione epidemica tramite modello compartimentale SIR.
+Per svolgere tutte le analisi di questo progetto è stata utilizzata la libreria Python \texttt{NetworkX}, uno strumento open source pensato per creare, manipolare, analizzare e visualizzare grafi in modo rapido e intuitivo. In particolare, \texttt{NetworkX} permette di lavorare sia con grafi non diretti (\texttt{nx.Graph}) sia con grafi diretti (\texttt{nx.DiGraph}), associando attributi e pesi a nodi e archi.
 
-\subsection{Descrizione del dataset e preprocessing}
+\subsection{Descrizione del dataset e pulizia dei dati}
 
-I dati grezzi di partenza risiedono nella cartella \texttt{network.csv} e sono articolati in tre file in formato CSV estratti dal repository \textit{OpenFlights}: \texttt{gprops.csv} (metadati descrittivi del grafo), \texttt{nodes.csv} e \texttt{edges.csv}. La tabella \texttt{nodes.csv} censisce esattamente 3.214 aeroporti distribuiti in 225 paesi e territori, descritti da 13 attributi che comprendono l'indice interno del nodo (\texttt{index}), il nome dello scalo (\texttt{name}), la città (\texttt{city}), la nazione (\texttt{country}), i codici internazionali \texttt{IATA/FAA} e \texttt{ICAO}, le coordinate geografiche reali (\texttt{latitude} e \texttt{longitude}), l'altitudine (\texttt{altitude}), il fuso orario (\texttt{timezone}) e l'indicatore dell'ora legale (\texttt{DST}). Nessuno dei 3.214 record presenta valori mancanti su questi campi. A fini di validazione esterna delle community topologiche, ogni nazione è stata mappata in modo deterministico in una di sette macro-regioni geografiche: Nord America (776 aeroporti), Europa comprensiva di Russia, Turchia e Caucaso (659), Asia (641), America Latina e Caraibi (466), Africa (292), Oceania e Pacifico (281) e Medio Oriente (99). Gli Stati Uniti guidano la classifica nazionale con 549 scali, seguiti da Canada (206), Cina (173), Brasile (122), Australia (113) e Russia (103).
+Il dataset scelto per il progetto è \textit{OpenFlights}, disponibile nella cartella \texttt{network.csv} sotto forma di due file principali: \texttt{nodes.csv} e \texttt{edges.csv}. Il file \texttt{nodes.csv} contiene 3.214 aeroporti distribuiti in 225 paesi, ciascuno descritto da nome (\texttt{name}), città (\texttt{city}), nazione (\texttt{country}), codice \texttt{IATA/FAA}, coordinate geografiche (\texttt{latitude} e \texttt{longitude}) e fuso orario (\texttt{timezone}), senza valori mancanti. Gli Stati Uniti sono il paese con più aeroporti (549), seguiti da Canada (206), Cina (173), Brasile (122), Australia (113) e Russia (103).
 
-La tabella \texttt{edges.csv} raccoglie originariamente 66.771 tratte commerciali dirette operate da 566 compagnie aeree, ciascuna corredata da aeroporto di partenza (\texttt{source}), destinazione (\texttt{target}), distanza geodesica espressa in chilometri (\texttt{distance}), codice della compagnia (\texttt{airline}), indicatore binario di accordo commerciale (\texttt{codeshare}), tipologia di aeromobile (\texttt{equipment}, mancante in sole 18 righe) e numero di scali intermedi (\texttt{stops}). La fase di preparazione dei dati, implementata nel modulo \texttt{data\_loader.py} e orchestrata dallo script \texttt{01\_etl\_and\_graph\_build.py}, ha eseguito innanzitutto la normalizzazione delle intestazioni dei file CSV (rimuovendo il prefisso \texttt{\#} e gli spazi superflui) e ha sottoposto l'elenco delle tratte a un controllo sistematico di qualità riassunto nella Tabella~\ref{tab:ch1_etl_audit}.
+Il file \texttt{edges.csv} raccoglie invece 66.771 tratte commerciali operate da 566 compagnie aeree, indicando per ogni collegamento l'aeroporto di partenza (\texttt{source}), quello di arrivo (\texttt{target}), la distanza in chilometri (\texttt{distance}), la compagnia (\texttt{airline}), l'eventuale accordo di codeshare (\texttt{codeshare}) e il numero di scali (\texttt{stops}). Prima di costruire il grafo sono state svolte alcune semplici operazioni di pulizia, riassunte nella Tabella~\ref{tab:ch1_pulizia}.
 
 \begin{table}[H]
 \centering
-\caption{Riepilogo quantitativo delle operazioni di pulizia e aggregazione del dataset OpenFlights.}
-\label{tab:ch1_etl_audit}
+\caption{Riepilogo delle operazioni di pulizia svolte sul dataset OpenFlights.}
+\label{tab:ch1_pulizia}
 \rowcolors{2}{TableRowEven}{white}
 \begin{tabularx}{\textwidth}{>{\bfseries}l r X}
 \toprule
 \rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{Fase di preprocessing} & \textcolor{TableHeaderFg}{Conteggio} & \textcolor{TableHeaderFg}{Motivazione e impatto sul grafo} \\
+\textcolor{TableHeaderFg}{Operazione} & \textcolor{TableHeaderFg}{Conteggio} & \textcolor{TableHeaderFg}{Descrizione} \\
 \midrule
-Record grezzi in \texttt{edges.csv} & 66.771 & Multigrafo diretto comprensivo di tutti i vettori \\
-Rimozione self-loop & $-1$ & Eliminata anomalia su \texttt{PKN} (Iskandar, Indonesia, 0 km) \\
-Rimozione tratte con scalo (\texttt{stops} $> 0$) & $-11$ & Mantenuti solo collegamenti aerei non-stop diretti \\
-Record puliti validi & 66.759 & 52.285 operati direttamente + 14.474 in codeshare (21,68\%) \\
-Coppie dirette uniche $(u, v)$ & 36.906 & Di cui 3.052 presenti solo come record codeshare \\
-Collegamenti non diretti unici $\{u, v\}$ & 18.858 & Reciprocità globale pari al 97,81\% \\
+Tratte iniziali in \texttt{edges.csv} & 66.771 & Elenco completo delle rotte con tutte le compagnie \\
+Rimozione self-loop & $-1$ & Eliminato un collegamento anomalo di \texttt{PKN} verso se stesso \\
+Rimozione voli con scalo (\texttt{stops} $> 0$) & $-11$ & Mantenuti solo voli diretti senza scali intermedi \\
+Tratte pulite valide & 66.759 & Di cui 52.285 operate direttamente e 14.474 in codeshare \\
+Archi diretti unici $(u, v)$ & 36.906 & Coppie ordinate di aeroporti collegati da almeno un volo \\
+Archi non diretti unici $\{u, v\}$ & 18.858 & Collegamenti bidirezionali tra coppie di aeroporti \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Un risultato particolarmente rilevante dell'audit riguarda i record in \textit{codeshare}, che rappresentano il 21,68\% delle tratte pulite (14.474 righe). Nel trasporto aereo un accordo di codeshare non corrisponde a un aeromobile aggiuntivo, bensì alla commercializzazione dello stesso volo da parte di compagnie partner (tipicamente appartenenti alla medesima alleanza). Tuttavia, un'analisi incrociata ha evidenziato che ben 3.052 delle 36.906 coppie dirette $(u, v)$ figurano nel dataset esclusivamente come righe \texttt{codeshare = 1}: si tratta per lo più di rotte regionali \textit{feeder} vendute dalle grandi compagnie ma operate da vettori regionali non censiti separatamente. Scartare indiscriminatamente tutti i codeshare avrebbe comportato la perdita artificiale di oltre tremila collegamenti fisici reali. Per risolvere il compromesso in modo rigoroso, tutte le 36.906 tratte dirette fisiche sono state preservate, definendo il peso operativo primario come $\text{weight}(u, v) = \max(n_{\text{diretti}}(u, v),\, 1)$ e conservando il conteggio commerciale lordo \texttt{weight\_total} e la distanza \texttt{distance} come attributi secondari dell'arco.
+Poiché sulla stessa tratta possono operare più compagnie aeree, gli archi paralleli sono stati aggregati in un unico arco dotato dell'attributo \texttt{weight}. Per evitare di contare due volte lo stesso volo a causa degli accordi commerciali di codeshare (senza però eliminare le 3.052 rotte presenti nel dataset solo come codeshare), il peso di ciascun arco è stato definito come il numero di compagnie operanti direttamente sulla tratta, con valore minimo pari a 1. La Figura~\ref{fig:ch1_pesi} confronta la distribuzione dei pesi depurati con quella dei pesi totali, la Figura~\ref{fig:ch1_distanze} mostra la distribuzione delle distanze di volo (mediana 1.156 km, media 1.761 km) e la Figura~\ref{fig:ch1_compagnie} riporta le dieci compagnie con il maggior numero di tratte nel dataset.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo1/img/fig02_distribuzione_pesi_e_codeshare.png}
-    \caption{Impatto dei codeshare sui pesi degli archi, distribuzione delle distanze di volo e classifica delle prime dieci compagnie aeree.}
-    \label{fig:ch1_pesi_codeshare}
+    \includegraphics[width=0.88\textwidth]{capitolo1/img/fig02a_distribuzione_pesi.png}
+    \caption{Distribuzione dei pesi sugli archi diretti confrontando peso operativo e peso totale con codeshare.}
+    \label{fig:ch1_pesi}
 \end{figure}
 
-Come illustrato nella Figura~\ref{fig:ch1_pesi_codeshare}, la depurazione dai duplicati commerciali riduce il peso massimo su una singola direttrice orientata da 20 a 10 compagnie operanti (raggiunto sui corridoi asiatici ad altissima concorrenza come Singapore--Jakarta \texttt{SIN--CGK}, Singapore--Denpasar \texttt{SIN--DPS} e Hong Kong--Seul \texttt{HKG--ICN}) e sposta il peso medio da 1,809 a 1,499 vettori per tratta. Il pannello centrale della medesima figura mostra che le rotte commerciali presentano una forte asimmetria verso il corto e medio raggio, con distanza mediana pari a 1.156,3 km e media pari a 1.760,8 km, mentre il 95° percentile raggiunge 6.309,6 km e la tratta più lunga sfiora i 16.087,3 km. Nel pannello di destra emerge il diverso modello commerciale dei grandi vettori: la compagnia low-cost europea Ryanair (\texttt{FR}) guida la classifica per numero di rotte nel dataset (2.484, tutte operate direttamente senza alcun codeshare), laddove le grandi compagnie statunitensi come American Airlines (\texttt{AA}), United Airlines (\texttt{UA}) e Delta (\texttt{DL}) devono tra il 42\% e il 58\% dei propri record a collaborazioni in codeshare.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{capitolo1/img/fig02b_distribuzione_distanze.png}
+    \caption{Distribuzione delle distanze geografiche delle tratte aeree nel dataset OpenFlights.}
+    \label{fig:ch1_distanze}
+\end{figure}
 
-\subsection{Modellazione del grafo}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{capitolo1/img/fig02c_top10_compagnie.png}
+    \caption{Prime dieci compagnie aeree per numero di tratte dirette e in codeshare.}
+    \label{fig:ch1_compagnie}
+\end{figure}
 
-A partire dalle tabelle ripulite, la rete è stata modellata primariamente come grafo diretto pesato (\texttt{nx.DiGraph}), nel quale ogni arco $(u, v)$ rappresenta l'esistenza di almeno un volo commerciale diretto dall'aeroporto $u$ allo scalo $v$ e reca gli attributi \texttt{weight}, \texttt{weight\_total}, \texttt{n\_airlines}, \texttt{codeshare\_only} e \texttt{distance}. Considerata l'elevatissima reciprocità dei collegamenti aerei (97,81\%), per gli algoritmi definiti formalmente su reti non orientate (come la ricerca delle clique massimali, la decomposizione \textit{k-core}, il clustering locale non diretto e gli algoritmi classici di \textit{community detection}) è stata costruita in parallelo la proiezione non diretta (\texttt{nx.Graph}), ottenuta aggregando le coppie bidirezionali in 18.858 collegamenti unici con peso pari alla somma delle capacità operative sui due sensi di marcia e distanza media in chilometri. Il Listato~\ref{lst:ch1_build_graph} mostra il nucleo dell'aggregazione vettorializzata e della costruzione del grafo in \texttt{NetworkX}.
+\subsection{Costruzione del grafo e dei sottografi}
 
-\begin{carbonwindow}{Parte\_3\_SNA/src/data\_loader.py — Costruzione del DiGraph pesato}
-agg = edges_clean.groupby(["source", "target"], as_index=False).agg(
-    weight_total=("airline", "size"),
-    n_direct=("is_direct", "sum"),
-    n_codeshare=("is_codeshare", "sum"),
-    n_airlines=("airline", "nunique"),
-    distance=("distance", "mean"),
-)
-agg["weight"] = np.maximum(agg["n_direct"].values, 1).astype(int)
+A partire dai dati puliti è stato creato il grafo diretto pesato \texttt{G\_dir} (\texttt{nx.DiGraph}), in cui i nodi sono gli aeroporti e gli archi rappresentano i voli diretti con i relativi pesi e distanze (Listato~\ref{lst:ch1_grafo}). Dato che la quasi totalità dei voli è bidirezionale (reciprocità del 97,81\%), per gli algoritmi di \texttt{NetworkX} che lavorano su grafi non orientati (come clique, k-core, clustering e community detection) è stata ricavata anche la versione non diretta \texttt{G\_undir} (\texttt{nx.Graph}).
 
+\begin{carbonwindow}{Parte\_3\_SNA/src/data\_loader.py — Creazione del grafo con NetworkX}
 G_dir = nx.DiGraph(name="OpenFlights_Global_Directed")
 for _, r in agg.iterrows():
     G_dir.add_edge(
         int(r["source"]), int(r["target"]),
         weight=int(r["weight"]),
-        weight_total=int(r["weight_total"]),
         distance=float(r["distance"]),
     )
 \end{carbonwindow}
 \vspace{-0.35cm}
-\captionof{lstlisting}{Aggregazione delle tratte pulite e popolamento del grafo diretto pesato in NetworkX.}
-\label{lst:ch1_build_graph}
+\captionof{lstlisting}{Costruzione del grafo diretto pesato in NetworkX a partire dalle tratte aggregate.}
+\label{lst:ch1_grafo}
 \vspace{0.3cm}
 
-La Figura~\ref{fig:ch1_mappa_globale} restituisce una prima visione d'insieme dell'intera rete mondiale proiettata sulle coordinate geografiche reali di longitudine e latitudine: la sola densità degli scali delinea nitidamente i continenti e fa emergere i grandi corridoi transatlantici, intra-europei, nordamericani ed est-asiatici, con gli hub a grado più elevato (come \texttt{FRA}, \texttt{LHR}, \texttt{ORD}, \texttt{DXB} e \texttt{PEK}) evidenziati in tonalità più chiare tramite scala logaritmica simmetrica (\texttt{SymLogNorm}).
+La Figura~\ref{fig:ch1_mappa_globale} mostra la rete mondiale completa posizionando ogni aeroporto in base alle proprie coordinate reali di longitudine e latitudine. Oltre al grafo globale (3.214 nodi), per rendere più leggibili le visualizzazioni con etichette e applicare in modo agevole tutti gli algoritmi visti a lezione, sono stati estratti due sottografi geografici: il sottografo europeo (503 aeroporti, mostrato nella Figura~\ref{fig:ch1_mappa_europa}) e il sottografo italiano (36 aeroporti, analizzato in dettaglio nel capitolo successivo). Le dimensioni dei tre grafi sono riepilogate nella Tabella~\ref{tab:ch1_tre_scale}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{capitolo1/img/fig01_mappa_rete_globale.png}
-    \caption{Rappresentazione geografica della rete aerea globale OpenFlights con nodi colorati per grado.}
+    \caption{Visualizzazione geografica della rete aerea mondiale OpenFlights.}
     \label{fig:ch1_mappa_globale}
 \end{figure}
 
-Al fine di evitare la proliferazione di analisi ripetitive e di calibrare ciascun algoritmo sulla scala più adeguata, sono state derivate tre configurazioni nidificate sintetizzate nella Figura~\ref{fig:ch1_tre_scale} e nella Tabella~\ref{tab:ch1_tre_scale}. La prima scala è la rete globale completa (3.214 nodi e 36.906 archi diretti, la cui componente debolmente connessa gigante copre 3.188 aeroporti, pari al 99,19\% del totale). La seconda scala isola il sottografo europeo (503 aeroporti appartenenti a 44 paesi europei e 9.689 archi diretti), utile per indagare un sistema continentale denso e policentrico e per confrontare i sottografi operativi di compagnie legacy e low-cost. La terza scala estrae il sottografo domestico italiano (36 aeroporti e 302 archi diretti, di cui 34 scali nella componente connessa principale), le cui dimensioni consentono sia visualizzazioni topologiche completamente leggibili con codici IATA sia l'applicazione esatta di algoritmi divisivi come Girvan-Newman.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{capitolo1/img/fig03_confronto_tre_scale.png}
-    \caption{Confronto sinottico delle tre scale geografiche di analisi: globale, europea e italiana.}
-    \label{fig:ch1_tre_scale}
+    \includegraphics[width=0.92\textwidth]{capitolo1/img/fig03a_mappa_europa.png}
+    \caption{Visualizzazione geografica del sottografo europeo (503 aeroporti).}
+    \label{fig:ch1_mappa_europa}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Dimensioni strutturali dei grafi costruiti sulle tre scale di analisi.}
+\caption{Numero di nodi e di archi dei grafi analizzati.}
 \label{tab:ch1_tre_scale}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries}l r r r r X}
+\begin{tabularx}{\textwidth}{>{\bfseries}X r r r}
 \toprule
 \rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{Scala di analisi} & \textcolor{TableHeaderFg}{Nodi} & \textcolor{TableHeaderFg}{Archi dir.} & \textcolor{TableHeaderFg}{Archi non dir.} & \textcolor{TableHeaderFg}{GCC (nodi)} & \textcolor{TableHeaderFg}{Ruolo analitico} \\
+\textcolor{TableHeaderFg}{Grafo} & \textcolor{TableHeaderFg}{Nodi} & \textcolor{TableHeaderFg}{Archi diretti} & \textcolor{TableHeaderFg}{Archi non diretti} \\
 \midrule
-Globale & 3.214 & 36.906 & 18.858 & 3.188 & Power-law, centralità, GPG, Louvain, resilienza e SIR \\
-Europea & 503 & 9.689 & 4.903 & 492 & Sistema policentrico e confronto legacy vs low-cost \\
-Italiana & 36 & 302 & 152 & 34 & Layout etichettati, clique, Girvan-Newman esatto \\
+Rete globale & 3.214 & 36.906 & 18.858 \\
+Sottografo europeo & 503 & 9.689 & 4.903 \\
+Sottografo italiano & 36 & 302 & 152 \\
 \bottomrule
 \end{tabularx}
 \end{table}
