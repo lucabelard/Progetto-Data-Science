@@ -1,0 +1,872 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - /start
+      - ciao
+      - buongiorno
+      - buonasera
+      - salve
+      - ehi
+      - hey
+      - ciao barman
+      - ciao bot
+      - ciao BarmanBot
+      - buondì
+      - ehi ciao
+      - salve barman
+      - ciao a te
+      - eccomi
+      - hola
+      - hello
+      - hi
+
+  - intent: goodbye
+    examples: |
+      - ciao ciao
+      - arrivederci
+      - a presto
+      - grazie mille, ciao
+      - grazie e alla prossima
+      - alla prossima
+      - ci sentiamo
+      - buona serata
+      - buonanotte
+      - grazie di tutto
+      - perfetto grazie, vado
+      - ok grazie, a dopo
+      - bye
+      - ciao grazie
+      - ti saluto
+      - grazie barman, ciao
+      - a domani
+      - grazie infinite, arrivederci
+
+  - intent: ask_capabilities
+    examples: |
+      - cosa sai fare?
+      - aiuto
+      - help
+      - /help
+      - quali sono le tue funzioni?
+      - come funzioni?
+      - in cosa puoi aiutarmi?
+      - che comandi hai?
+      - spiegami cosa puoi fare
+      - quali servizi offri?
+      - dimmi cosa sai fare
+      - come ti uso?
+      - che tipo di bot sei?
+      - cosa posso chiederti?
+      - fammi vedere le tue funzionalità
+      - elenco delle funzioni
+      - istruzioni
+      - mi puoi aiutare?
+
+  - intent: out_of_scope
+    examples: |
+      - che tempo fa oggi a Milano?
+      - chi ha vinto lo scudetto ieri?
+      - quanto fa 25 per 14?
+      - parlami di politica italiana
+      - dimmi le notizie di oggi
+      - che ore sono adesso?
+      - prenota un volo per Roma
+      - qual è la capitale della Francia?
+      - come si cucina la carbonara?
+      - dammi la ricetta della pizza margherita
+      - raccontami una barzelletta
+      - chi è il presidente degli Stati Uniti?
+      - scrivimi un codice in Python
+      - quanto costa il bitcoin oggi?
+      - risultati della serie A
+      - traduci questa frase in tedesco
+      - che film danno stasera al cinema?
+      - consigliami un ristorante di sushi
+
+  - intent: stop
+    examples: |
+      - basta
+      - annulla
+      - esci
+      - ferma
+      - fermati
+      - stop
+      - /stop
+      - /cancel
+      - interrompi
+      - cancella tutto
+      - non voglio più continuare
+      - lascia perdere
+      - annulla operazione
+      - esci dal form
+      - basta così
+      - reset
+      - ricominciamo da capo
+      - chiudi questo questionario
+
+  - intent: affirm
+    examples: |
+      - sì
+      - si
+      - certo
+      - assolutamente sì
+      - volentieri
+      - ok
+      - va bene
+      - d'accordo
+      - esatto
+      - confermo
+      - sì grazie
+      - perfetto
+      - certamente
+      - ovvio
+      - sì, procedi
+      - bene così
+      - giusto
+      - yep
+
+  - intent: deny
+    examples: |
+      - no
+      - no grazie
+      - non importa
+      - direi di no
+      - assolutamente no
+      - negativo
+      - lascia stare
+      - non mi interessa
+      - preferisco di no
+      - no, non serve
+      - non voglio
+      - niente
+      - nope
+      - mai
+      - non credo
+      - no, grazie lo stesso
+      - nemmeno per idea
+      - non adesso
+
+  - intent: ask_cocktail_recipe
+    examples: |
+      - Come si fa il [Mojito](cocktail_name)?
+      - Ricetta del [Negroni](cocktail_name)
+      - Dimmi la ricetta dello [Spritz](cocktail_name)
+      - Come preparo un [Margarita](cocktail_name)?
+      - Voglio fare un [Daiquiri](cocktail_name)
+      - Quali sono gli ingredienti del [Cosmopolitan](cocktail_name)?
+      - Mi dai la ricetta dell'[Old Fashioned](cocktail_name)?
+      - Come si prepara il [Moscow Mule](cocktail_name)?
+      - Ingredienti e preparazione del [Whiskey Sour](cocktail_name)
+      - Insegnami a fare la [Pina Colada](cocktail_name)
+      - Come si fa un [Gin Tonic](cocktail_name)?
+      - Ricetta per [Espresso Martini](cocktail_name)
+      - Come si prepara il [Long Island Tea](cocktail_name)?
+      - Mi dici come fare un [Manhattan](cocktail_name)?
+      - Vorrei sapere la ricetta del [Bloody Mary](cocktail_name)
+      - Come faccio un [Dry Martini](cocktail_name)?
+      - Dammi la ricetta del [Cuba Libre](cocktail_name)
+      - Come si prepara il [Mai Tai](cocktail_name)?
+      - Ricetta [Tequila Sunrise](cocktail_name)
+      - Come si fa il [Mojto](cocktail_name)?
+      - Come si fa il [Sex on the Beach](cocktail_name)?
+      - Ingredienti del [White Russian](cocktail_name)
+      - Come si fa il [410 Gone](cocktail_name)?
+      - Come fare il [155 Belmont](cocktail_name)?
+      - Ricetta del [747](cocktail_name)
+      - Come preparo un [A1](cocktail_name)?
+      - Come si prepara il [B-52](cocktail_name)?
+      - Come fare [410 Gone](cocktail_name)
+
+  - intent: ask_by_spirit
+    examples: |
+      - Che cocktail posso fare con il [gin](ingredient)?
+      - Drink a base di [vodka](ingredient)
+      - Quali cocktail contengono [rum](ingredient)?
+      - Dammi dei cocktail con la [tequila](ingredient)
+      - Cosa posso preparare con il [whiskey](ingredient)?
+      - Cocktail a base di [bourbon](ingredient)
+      - Cerco un drink con il [campari](ingredient)
+      - Quali drink si fanno con il [prosecco](ingredient)?
+      - Suggeriscimi cocktail con lo [scotch](ingredient)
+      - Ricette di cocktail al [brandy](ingredient)
+      - Che drink posso fare con il [rum bianco](ingredient)?
+      - Cocktail con [rum scuro](ingredient)
+      - Fammi vedere dei cocktail con il [vermouth](ingredient)
+      - Cosa si fa con l'[amaretto](ingredient)?
+      - Drink che usano il [kahlua](ingredient)
+      - Cocktail con [succo di limone](ingredient)
+      - Quali cocktail hanno il [triple sec](ingredient)?
+      - Trovami dei drink a base di [cognac](ingredient)
+      - Che cocktail ci sono con la [menta](ingredient)?
+      - Cocktail a base di [aperol](ingredient)
+
+  - intent: ask_mocktails
+    examples: |
+      - Dammi dei cocktail analcolici
+      - Qualche mocktail?
+      - Vorrei un drink senza alcol
+      - Cocktail analcolici da preparare
+      - Cosa posso bere di analcolico?
+      - Suggeriscimi dei mocktail
+      - Hai ricette di cocktail senza alcool?
+      - Drink analcolici per stasera
+      - Cerco qualcosa di non alcolico
+      - Lista di mocktail
+      - Fammi vedere dei cocktail analcolici
+      - Non bevo alcol, cosa mi proponi?
+      - Cocktail zero alcol
+      - Ricette analcoliche
+      - Mi dai qualche idea di mocktail?
+      - Voglio un cocktail analcolico buono
+      - Drink senza alcolici
+      - Quali analcolici conosci?
+
+  - intent: start_pantry_match
+    examples: |
+      - Cosa posso preparare con quello che ho in casa?
+      - Ho alcuni ingredienti in frigo
+      - Trovami un drink con i miei ingredienti
+      - Che cocktail posso fare con quello che ho in dispensa?
+      - Ho degli ingredienti a casa, cosa posso farci?
+      - Cerco un cocktail in base a ciò che ho in cucina
+      - Aiutami a fare un drink con gli ingredienti che ho già
+      - Match con gli ingredienti di casa
+      - Cosa posso mixare con quello che ho?
+      - Ho un po' di bottiglie in casa, trovami una ricetta
+      - Cerca cocktail dagli ingredienti che possiedo
+      - Voglio usare gli ingredienti che ho in dispensa
+      - Dimmi cosa posso preparare con i miei ingredienti
+      - Facciamo il match con la mia dispensa
+      - Ho gin e altre cose in casa, cosa posso fare?
+      - Trova un cocktail con quello che ho in casa
+      - Cosa mi preparo con ciò che ho in frigo?
+      - Usa gli ingredienti che ho già a casa
+
+  - intent: provide_ingredients
+    examples: |
+      - Ho gin, tonica e limone
+      - rum, menta, lime
+      - vodka, succo d'arancia, ghiaccio
+      - gin, campari, vermouth rosso
+      - tequila, lime, triple sec, sale
+      - rum bianco, cola, lime
+      - whiskey, zucchero, angostura
+      - vodka, ginger beer, lime
+      - gin, succo di limone, zucchero, soda
+      - rum scuro, succo d'ananas, latte di cocco
+      - prosecco, aperol, soda
+      - vodka, kahlua, caffè espresso
+      - bourbon, menta, zucchero
+      - gin, tonica, cetriolo
+      - vodka, succo di mirtillo, lime
+      - rum, lime, zucchero di canna
+
+  - intent: start_recommendation
+    examples: |
+      - Consigliami un cocktail
+      - Non so cosa bere stasera
+      - Suggeriscimi un drink
+      - Mi consigli qualcosa da bere?
+      - Aiutami a scegliere un cocktail
+      - Non ho idee, consigliami un drink
+      - Proponimi un cocktail
+      - Cosa mi consigli di preparare stasera?
+      - Vorrei un consiglio su un cocktail
+      - Scegli un drink per me
+      - Dammi un suggerimento per un cocktail
+      - Fammi una raccomandazione
+      - Cosa dovrei bere oggi?
+      - Ispirami con un cocktail
+      - Vorrei provare un drink nuovo, consigliami
+      - Mi dai un consiglio su cosa bere?
+      - Cerco un suggerimento per stasera
+      - Raccomandami un buon cocktail
+
+  - intent: provide_max_ingredients
+    examples: |
+      - Massimo [4](max_ingredients) ingredienti
+      - [3](max_ingredients)
+      - [4](max_ingredients)
+      - [5](max_ingredients)
+      - [6](max_ingredients)
+      - Al massimo [3](max_ingredients) ingredienti
+      - Non più di [5](max_ingredients) ingredienti
+      - Vorrei massimo [2](max_ingredients) ingredienti
+      - Fino a [6](max_ingredients)
+      - Massimo [7](max_ingredients)
+      - [2](max_ingredients) ingredienti
+      - Direi [4](max_ingredients) ingredienti
+      - Facciamo [5](max_ingredients)
+      - Non oltre [3](max_ingredients)
+      - Massimo [8](max_ingredients) ingredienti
+      - [10](max_ingredients)
+
+  - synonym: tonic water
+    examples: |
+      - tonica
+      - acqua tonica
+      - schweppes
+      - tonic
+
+  - synonym: lemon juice
+    examples: |
+      - limone
+      - succo di limone
+      - succo di limoni
+
+  - synonym: lime juice
+    examples: |
+      - lime
+      - succo di lime
+
+  - synonym: light rum
+    examples: |
+      - rum bianco
+      - rum chiaro
+      - white rum
+
+  - synonym: dark rum
+    examples: |
+      - rum scuro
+      - rum nero
+
+  - synonym: mint
+    examples: |
+      - menta
+      - foglie di menta
+      - menta fresca
+
+  - synonym: sugar
+    examples: |
+      - zucchero
+      - zucchero di canna
+      - zucchero bianco
+
+  - synonym: soda water
+    examples: |
+      - soda
+      - acqua frizzante
+      - acqua gassata
+      - seltz
+
+  - synonym: orange juice
+    examples: |
+      - succo d'arancia
+      - succo di arancia
+      - spremuta d'arancia
+
+  - synonym: cranberry juice
+    examples: |
+      - succo di mirtillo
+      - succo di mirtilli
+
+  - synonym: ice
+    examples: |
+      - ghiaccio
+      - cubetti di ghiaccio
+
+  - lookup: cocktail_name
+    examples: |
+      - 110 in the shade
+      - 151 Florida Bushwacker
+      - 155 Belmont
+      - 24k nightmare
+      - 252
+      - 3 Wise Men
+      - 3-Mile Long Island Iced Tea
+      - 410 Gone
+      - 50/50
+      - 501 Blue
+      - 57 Chevy with a White License Plate
+      - 69 Special
+      - 747
+      - 747 Drink
+      - 9 1/2 Weeks
+      - A. J.
+      - A1
+      - ABC
+      - ACID
+      - AT&T
+      - Abilene
+      - Acapulco
+      - Ace
+      - Adam
+      - Addington
+      - Addison
+      - Affair
+      - Affinity
+      - Afterglow
+      - Alexander
+      - Algonquin
+      - Allegheny
+      - Almeria
+      - Americano
+      - Apello
+      - Applecar
+      - Artillery
+      - Avalanche
+      - Avalon
+      - Aviation
+      - B-52
+      - B-53
+      - Bahama Mama
+      - Balmoral
+      - Barracuda
+      - Bellini
+      - Bible Belt
+      - Big Red
+      - Bijou
+      - Blackthorn
+      - Bluebird
+      - Bob Marley
+      - Boomerang
+      - Bora Bora
+      - Boston Sour
+      - Boxcar
+      - Boyarsky
+      - Brain Fart
+      - Bramble
+      - Brigadier
+      - Broadside
+      - Brooklyn
+      - Bubble Gum
+      - Buccaneer
+      - Bumble Bee
+      - Cafe Savoy
+      - Caipirinha
+      - Caipirissima
+      - Campari Beer
+      - Casa Blanca
+      - Casino
+      - Casino Royale
+      - Cherry Rum
+      - Chicago Fizz
+      - Chocolate Drink
+      - Chocolate Milk
+      - Citrus Coke
+      - City Slicker
+      - Clove Cocktail
+      - Clover Club
+      - Coffee Liqueur
+      - Coffee-Vodka
+      - Coke and Drops
+      - Corn n Oil
+      - Corpse Reviver
+      - Cosmopolitan
+      - Cranberry Punch
+      - Cream Soda
+      - Cuba Libra
+      - Cuba Libre
+      - Daiquiri
+      - Damned if you do
+      - Danbooka
+      - Dark Caipirinha
+      - Dark and Stormy
+      - Darkwood Sling
+      - Death in the Afternoon
+      - Derby
+      - Diesel
+      - Dirty Martini
+      - Dirty Nipple
+      - Downshift
+      - Dragonfly
+      - Drinking Chocolate
+      - Dry Martini
+      - Dry Rob Roy
+      - Dubonnet Cocktail
+      - Duchamp's Punch
+      - Egg Cream
+      - Egg Nog #4
+      - Egg Nog - Healthy
+      - Egg-Nog - Classic Cooked
+      - Elderflower Caipirinha
+      - Empellón Cocina's Fat-Washed Mezcal
+      - English Highball
+      - English Rose Cocktail
+      - Espresso Martini
+      - Espresso Rumtini
+      - Fahrenheit 5000
+      - Figgy Thyme
+      - Flaming Dr. Pepper
+      - Flaming Lamborghini
+      - Flander's Flake-Out
+      - Flying Dutchman
+      - Flying Scotchman
+      - Foxy Lady
+      - Frappé
+      - Freddy Kruger
+      - French 75
+      - French Connection
+      - French Martini
+      - French Negroni
+      - Frisco Sour
+      - Frosé
+      - Frozen Daiquiri
+      - Frozen Mint Daiquiri
+      - Frozen Pineapple Daiquiri
+      - Fruit Cooler
+      - Fruit Flip-Flop
+      - Fruit Shake
+      - Funk and Soul
+      - Fuzzy Asshole
+      - GG
+      - Gagliardo
+      - Gimlet
+      - Gin Cooler
+      - Gin Daisy
+      - Gin Fizz
+      - Gin Lemon
+      - Gin Rickey
+      - Gin Sling
+      - Gin Smash
+      - Gin Sour
+      - Gin Squirt
+      - Gin Swizzle
+      - Gin Toddy
+      - Gin Tonic
+      - Gin and Soda
+      - Gluehwein
+      - Godchild
+      - Godfather
+      - Godmother
+      - Grand Blue
+      - Grass Skirt
+      - Grasshopper
+      - Greyhound
+      - Grim Reaper
+      - H.D.
+      - Halloween Punch
+      - Happy Skipper
+      - Harvey Wallbanger
+      - Havana Cocktail
+      - Hawaiian Cocktail
+      - Hemingway Special
+      - Herbal flame
+      - Highland Fling Cocktail
+      - Holloween Punch
+      - Homemade Kahlua
+      - Honey Bee
+      - Horse's Neck
+      - Hot Chocolate to Die for
+      - Hot Creamy Bush
+      - Hot Toddy
+      - Hunter's Moon
+      - Ice Pick
+      - Iced Coffee
+      - Iced Coffee Fillip
+      - Imperial Cocktail
+      - Imperial Fizz
+      - Ipamena
+      - Irish Coffee
+      - Irish Cream
+      - Irish Curdling Cow
+      - Irish Russian
+      - Irish Spring
+      - Jack Rose Cocktail
+      - Jack's Vanilla Coke
+      - Jackhammer
+      - Jam Donut
+      - Jamaica Kiss
+      - Jamaican Coffee
+      - Japanese Fizz
+      - Jello shots
+      - Jelly Bean
+      - Jewel Of The Nile
+      - Jitterbug
+      - John Collins
+      - Just a Moonmint
+      - Kamikaze
+      - Karsk
+      - Kentucky B And B
+      - Kentucky Colonel
+      - Kill the cold Smoothie
+      - Kioki Coffee
+      - Kir
+      - Kir Royale
+      - Kiss me Quick
+      - Kiwi Lemon
+      - Kiwi Martini
+      - Kiwi Papaya Smoothie
+      - Kool First Aid
+      - Kool-Aid Shot
+      - Kool-Aid Slammer
+      - Kurant Tea
+      - Lady Love Fizz
+      - Lassi - A South Indian Drink
+      - Lassi - Mango
+      - Lassi - Sweet
+      - Lassi Khara
+      - Lassi Raita
+      - Lazy Coconut Paloma
+      - Lemon Drop
+      - Lemon Elderflower Spritzer
+      - Lemon Shot
+      - Lemouroudji
+      - Limeade
+      - Limona Corona
+      - Loch Lomond
+      - London Town
+      - Lone Tree Cocktail
+      - Lone Tree Cooler
+      - Long Island Iced Tea
+      - Long Island Tea
+      - Long vodka
+      - Lord And Lady
+      - Lunch Box
+      - Mai Tai
+      - Mango Mojito
+      - Manhattan
+      - Margarita
+      - Martinez 2
+      - Martini
+      - Mary Pickford
+      - Masala Chai
+      - Mauresque
+      - Melya
+      - Miami Vice
+      - Michelada
+      - Midnight Mint
+      - Mimosa
+      - Mint Julep
+      - Mocha-Berry
+      - Mojito
+      - Mojito Extra
+      - Monkey Gland
+      - Monkey Wrench
+      - Moranguito
+      - Moscow Mule
+      - Mudslinger
+      - Mulled Wine
+      - Munich Mule
+      - National Aquarium
+      - Negroni
+      - New York Lemonade
+      - New York Sour
+      - Nuked Hot Chocolate
+      - Nutty Irishman
+      - Oatmeal Cookie
+      - Old Cuban
+      - Old Fashioned
+      - Old Pal
+      - Orange Crush
+      - Orange Oasis
+      - Orange Push-up
+      - Orange Rosemary Collins
+      - Orange Scented Hot Chocolate
+      - Orange Whip
+      - Orangeade
+      - Oreo Mudslide
+      - Orgasm
+      - Owen's Grandmother's Revenge
+      - Paloma
+      - Paradise
+      - Passion Fruit Martini
+      - Pegu Club
+      - Penicillin
+      - Pina Colada
+      - Pineapple Gingerale Smoothie
+      - Pineapple Paloma
+      - Pink Gin
+      - Pink Lady
+      - Pink Moon
+      - Pink Panty Pulldowns
+      - Pink Penocha
+      - Pisco Sour
+      - Planter's Punch
+      - Planter’s Punch
+      - Popped cherry
+      - Poppy Cocktail
+      - Pornstar Martini
+      - Port And Starboard
+      - Port Wine Cocktail
+      - Port Wine Flip
+      - Porto flip
+      - Pure Passion
+      - Pysch Vitamin Light
+      - Quaker's Cocktail
+      - Quarter Deck Cocktail
+      - Queen Bee
+      - Queen Charlotte
+      - Queen Elizabeth
+      - Quentin
+      - Quick F**K
+      - Quick-sand
+      - Radioactive Long Island Iced Tea
+      - Radler
+      - Rail Splitter
+      - Ramos Gin Fizz
+      - Raspberry Cooler
+      - Raspberry Julep
+      - Red Snapper
+      - Rose
+      - Rosemary Blue
+      - Royal Bitch
+      - Royal Fizz
+      - Royal Flush
+      - Royal Gin Fizz
+      - Ruby Tuesday
+      - Rum Cobbler
+      - Rum Cooler
+      - Rum Milk Punch
+      - Rum Old-fashioned
+      - Rum Punch
+      - Rum Runner
+      - Rum Screwdriver
+      - Rum Sour
+      - Rum Toddy
+      - Russian Spring Punch
+      - Rusty Nail
+      - Salty Dog
+      - San Francisco
+      - Sangria
+      - Sazerac
+      - Scooter
+      - Scotch Sour
+      - Screwdriver
+      - Sea breeze
+      - Shark Attack
+      - Sherry Eggnog
+      - Sherry Flip
+      - Shot-gun
+      - Sidecar
+      - Smut
+      - Snowball
+      - Snowday
+      - Sol Y Sombra
+      - Space Odyssey
+      - Spice 75
+      - Spritz
+      - Stinger
+      - Stone Sour
+      - Sweet Bananas
+      - Sweet Sangria
+      - Sweet Tooth
+      - Talos Coffee
+      - Tennesee Mud
+      - Tequila Fizz
+      - Tequila Slammer
+      - Tequila Sour
+      - Tequila Sunrise
+      - Tequila Surprise
+      - Texas Rattlesnake
+      - Texas Sling
+      - Thai Coffee
+      - Thai Iced Coffee
+      - Thai Iced Tea
+      - The Galah
+      - The Jimmy Conway
+      - The Last Word
+      - The Laverstoke
+      - The Philosopher
+      - Thriller
+      - Tia-Maria
+      - Tipperary
+      - Tom Collins
+      - Tomato Tang
+      - Turf Cocktail
+      - Turkeyball
+      - Tuxedo Cocktail
+      - Valencia Cocktail
+      - Vampiro
+      - Van Vleet
+      - Vermouth Cassis
+      - Vesper
+      - Vesuvio
+      - Veteran
+      - Victor
+      - Victory Collins
+      - Vodka And Tonic
+      - Vodka Fizz
+      - Vodka Lemon
+      - Vodka Martini
+      - Vodka Russian
+      - Vodka Slime
+      - Vodka Tonic
+      - Waikiki Beachcomber
+      - Whiskey Sour
+      - Whisky Mac
+      - White Lady
+      - White Russian
+      - White Wine Sangria
+      - Whitecap Margarita
+      - Wine Cooler
+      - Wine Punch
+      - Winter Paloma
+      - Winter Rita
+      - Yellow Bird
+      - Yoghurt Cooler
+      - Zambeer
+      - Zenmeister
+      - Ziemes Martini Apfelsaft
+      - Zima Blaster
+      - Zimadori Zinger
+      - Zinger
+      - Zipperhead
+      - Zippy's Revenge
+      - Zizi Coin-coin
+      - Zoksel
+      - Zombie
+      - Zorbatini
+      - Zorro
+
+  - lookup: ingredient
+    examples: |
+      - gin
+      - vodka
+      - rum
+      - light rum
+      - dark rum
+      - spiced rum
+      - tequila
+      - whiskey
+      - whisky
+      - bourbon
+      - scotch
+      - rye whiskey
+      - brandy
+      - cognac
+      - campari
+      - aperol
+      - prosecco
+      - champagne
+      - sweet vermouth
+      - dry vermouth
+      - vermouth
+      - triple sec
+      - cointreau
+      - grand marnier
+      - kahlua
+      - amaretto
+      - baileys
+      - Midori
+      - blue curacao
+      - tonic water
+      - soda water
+      - ginger beer
+      - ginger ale
+      - cola
+      - coca-cola
+      - lemon juice
+      - lime juice
+      - orange juice
+      - pineapple juice
+      - cranberry juice
+      - grapefruit juice
+      - tomato juice
+      - mint
+      - sugar
+      - sugar syrup
+      - simple syrup
+      - grenadine
+      - angostura bitters
+      - bitters
+      - coffee
+      - espresso
+      - milk
+      - heavy cream
+      - coconut milk
+      - egg white
+      - ice
+      - salt

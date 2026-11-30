@@ -15,6 +15,11 @@ ENV/
 # Ambienti / Segreti
 .env
 
+# Rasa
+models/
+.rasa/
+*.tar.gz
+
 # OS
 .DS_Store
 Thumbs.db

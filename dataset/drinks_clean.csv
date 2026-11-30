@@ -1,0 +1,2122 @@
+strDrink,strCategory,strAlcoholic,strGlass,strInstructions,strDrinkThumb,ingredients_list,ingredients_count,recipe_formatted
+A1,Cocktail,Alcoholic,Cocktail glass,"Versare tutti gli ingredienti in uno shaker, mescolare e servire con ghiaccio in un bicchiere freddo.",https://www.thecocktaildb.com/images/media/drink/2x8thr1504816928.jpg,gin|grand marnier|lemon juice|grenadine,4,"- 1 3/4 shot Gin
+- 1 Shot Grand Marnier
+- 1/4 Shot Succo di limone
+- 1/8 Shot Granatina"
+ABC,Shot,Alcoholic,Shot glass,"Versa in ordine di lettera i vari ingredienti. 1/3 del bicchiere va riempito con l'Amaretto, 1/3 di Baileys e il restante di Cognac.",https://www.thecocktaildb.com/images/media/drink/tqpvqp1472668328.jpg,amaretto|baileys irish cream|cognac,3,"- 1/3 Amaretto
+- 1/3 Baileys irish cream
+- 1/3 Cognac"
+Ace,Cocktail,Alcoholic,Martini Glass,"Shakerare tutti gli ingredienti in uno shaker e ghiaccio, quindi filtrare in un bicchiere freddo.",https://www.thecocktaildb.com/images/media/drink/l3cd7f1504818306.jpg,gin|grenadine|heavy cream|milk|egg white,5,"- 2 shots Gin
+- 1/2 shot Granatina
+- 1/2 shot Panna
+- 1/2 shot Latte
+- 1/2 Fresh Albume d'uovo"
+ACID,Shot,Alcoholic,Shot glass,"Versa prima il Bacardi 151 seguito dal 101, servito con una Coca-Cola.",https://www.thecocktaildb.com/images/media/drink/xuxpxt1479209317.jpg,151 proof rum|wild turkey,2,"- 1 oz Bacardi 151 proof rum
+- 1 oz Wild Turkey"
+AT&T,Ordinary Drink,Alcoholic,Highball Glass,"Versare la vodka e il gin sul ghiaccio, aggiungere l'acqua tonica e mescolare",https://www.thecocktaildb.com/images/media/drink/rhhwmp1493067619.jpg,absolut vodka|gin|tonic water,3,"- 1 oz Absolut Vodka
+- 1 oz Gin
+- 4 oz Acqua tonica"
+Adam,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Agitare bene.Filtrare in un bicchiere da cocktail.",https://www.thecocktaildb.com/images/media/drink/v0at4i1582478473.jpg,dark rum|lemon juice|grenadine,3,"- 2 oz Rum scuro
+- 1 oz Succo di limone
+- 1 tsp Granatina"
+A. J.,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/l74qo91582480316.jpg,applejack|grapefruit juice,2,"- 1 1/2 oz Applejack
+- 1 oz Succo di pompelmo"
+Affair,Ordinary Drink,Alcoholic,Highball glass,"Versare la grappa, il succo d'arancia e il succo di mirtillo rosso sul ghiaccio in un bicchiere highball. Completare con la soda club e servire.",https://www.thecocktaildb.com/images/media/drink/h5za6y1582477994.jpg,strawberry schnapps|orange juice|cranberry juice|club soda,4,"- 2 oz Strawberry schnapps
+- 2 oz Succo d'arancia
+- 2 oz Succo di mirtillo
+- Soda (acqua frizzante)"
+Avalon,Ordinary Drink,Alcoholic,Highball glass,"Riempi un bicchiere alto di ghiaccio.
+Versare la Vodka, succhi di limone, mela, Pisang Ambon o un liquore alla banana e completare con la limonata.
+Mescolare leggermente e guarnire con una buccia di cetriolo a spirale e una ciliegia rossa.
+Il cetriolo fornisce la scorza e sembra attraente.
+Questa bevanda, creata da Timo Haimi, ha vinto il primo premio nel 1991 Finlandia Vodka Long Drink Competition.",https://www.thecocktaildb.com/images/media/drink/3k9qic1493068931.jpg,vodka|pisang ambon|apple juice|lemon juice|lemonade,5,"- 3 parts Vodka
+- 1 part Pisang Ambon
+- 6 parts Succo di mela
+- 1 1/2 part Succo di limone
+- Lemonade"
+Apello,Other / Unknown,Non alcoholic,Collins Glass,"Versare tutti gli ingredienti in un mixing glass. Mescolate.
+Guarnire con una ciliegia al maraschino.",https://www.thecocktaildb.com/images/media/drink/uptxtv1468876415.jpg,orange juice|grapefruit juice|apple juice|maraschino cherry,4,"- 4 cl Succo d'arancia
+- 3 cl Succo di pompelmo
+- 1 cl Succo di mela
+- 1 Ciliegia al maraschino"
+Almeria,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Agitare bene.Filtrare in un bicchiere da cocktail.",https://www.thecocktaildb.com/images/media/drink/rwsyyu1483388181.jpg,dark rum|kahlua|egg white,3,"- 2 oz Rum scuro
+- 1 oz Kahlua
+- 1 Albume d'uovo"
+Abilene,Ordinary Drink,Alcoholic,Highball glass,Versare tutti gli ingredienti in un bicchiere highball riempito di cubetti di ghiaccio. Mescolare bene.,https://www.thecocktaildb.com/images/media/drink/smb2oe1582479072.jpg,dark rum|peach nectar|orange juice,3,"- 1 1/2 oz Rum scuro
+- 2 oz Nettare di pesca
+- 3 oz Succo d'arancia"
+Addison,Cocktail,Alcoholic,Martini Glass,Shakerare insieme tutti gli ingredienti e filtrare in un bicchiere freddo.,https://www.thecocktaildb.com/images/media/drink/yzva7x1504820300.jpg,gin|vermouth,2,"- 1 1/2 shot Gin
+- 1 1/2 shot Vermouth"
+Aviation,Cocktail,Alcoholic,Cocktail glass,"Aggiungi tutti gli ingredienti in uno shaker pieno di ghiaccio.
+Shakerare bene e filtrare in una coppetta da cocktail.
+Guarnire con una ciliegia.",https://www.thecocktaildb.com/images/media/drink/trbplb1606855233.jpg,gin|lemon juice|maraschino liqueur,3,"- 4.5 cl Gin
+- 1.5 cl Succo di limone
+- 1.5 cl maraschino liqueur"
+Applecar,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/sbffau1504389764.jpg,applejack|triple sec|lemon juice,3,"- 1 oz Applejack
+- 1 oz Triple sec
+- 1 oz Succo di limone"
+Affinity,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti. Filtrare in un bicchiere da cocktail. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/wzdtnn1582477684.jpg,scotch|sweet vermouth|dry vermouth|orange bitters,4,"- 1 1/2 oz Scotch
+- 1 oz Vermouth rosso
+- 1 oz Vermouth secco
+- 2 dashes Orange bitters"
+Acapulco,Ordinary Drink,Alcoholic,Old-fashioned glass,Unire e scuotere tutti gli ingredienti (tranne la menta) con ghiaccio e filtrare in un bicchiere vecchio stile su cubetti di ghiaccio.Aggiungere il rametto di menta e servire.,https://www.thecocktaildb.com/images/media/drink/il9e0r1582478841.jpg,light rum|triple sec|lime juice|sugar|egg white|mint,6,"- 1 1/2 oz Rum bianco
+- 1 1/2 tsp Triple sec
+- 1 tblsp Succo di lime
+- 1 tsp Zucchero
+- 1 Albume d'uovo
+- 1 Menta"
+Alexander,Ordinary Drink,Alcoholic,Cocktail glass,Shakerare tutti gli ingredienti con ghiaccio e filtrare il contenuto in un bicchiere da cocktail. Cospargere di noce moscata e servire.,https://www.thecocktaildb.com/images/media/drink/0clus51606772388.jpg,gin|creme de cacao|light cream|nutmeg,4,"- 1/2 oz Gin
+- 1/2 oz white Creme de Cacao
+- 2 oz Panna leggera
+- Nutmeg"
+Avalanche,Shake,Alcoholic,Highball glass,"Mescolare in un bicchiere highball con ghiaccio, agitare bene.",https://www.thecocktaildb.com/images/media/drink/uppqty1472720165.jpg,crown royal|kahlua|cream,3,"- 1 shot Crown Royal
+- 1 shot Kahlua
+- Fill with Panna"
+Allegheny,Ordinary Drink,Alcoholic,Cocktail glass,Shakerare tutti gli ingredienti (tranne la buccia di limone) con ghiaccio e filtrare in una coppetta da cocktail.Completare con la scorza di limone e servire.,https://www.thecocktaildb.com/images/media/drink/uwvyts1483387934.jpg,dry vermouth|bourbon|blackberry brandy|lemon juice|lemon peel,5,"- 1 oz Vermouth secco
+- 1 oz Bourbon
+- 1 1/2 tsp Blackberry brandy
+- 1 1/2 tsp Succo di limone
+- 1 twist of Scorza di limone"
+Americano,Ordinary Drink,Alcoholic,Collins glass,"Versare Campari e vermut su ghiaccio in un bicchiere, aggiungere un goccio di acqua di seltz e guarnire con mezza fetta d'arancia.",https://www.thecocktaildb.com/images/media/drink/709s6m1613655124.jpg,campari|sweet vermouth|lemon peel|orange peel,4,"- 1 oz Campari
+- 1 oz red Vermouth rosso
+- Twist of Scorza di limone
+- Twist of Scorza d'arancia"
+Algonquin,Ordinary Drink,Alcoholic,Cocktail glass,"Unire e scuotere tutti gli ingredienti con ghiaccio, filtrare il contenuto in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/uwryxx1483387873.jpg,blended whiskey|dry vermouth|pineapple juice,3,"- 1 1/2 oz Blended whiskey
+- 1 oz Vermouth secco
+- 1 oz Succo d'ananas"
+Artillery,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/g1vnbe1493067747.jpg,sweet vermouth|gin|bitters,3,"- 1 1/2 tsp Vermouth rosso
+- 1 1/2 oz Gin
+- 2 dashes Bitters"
+Afterglow,Cocktail,Non alcoholic,Highball Glass,Servire con ghiaccio.Mescolare.,https://www.thecocktaildb.com/images/media/drink/vuquyv1468876052.jpg,grenadine|orange juice|pineapple juice,3,"- 1 part Granatina
+- 4 parts Succo d'arancia
+- 4 parts Succo d'ananas"
+Addington,Cocktail,Alcoholic,Cocktail glass,Rabboccare con l'acqua di seltz.Mescolare entrambi i vermut in uno shaker e filtrare in un bicchiere freddo.,https://www.thecocktaildb.com/images/media/drink/ib0b7g1504818925.jpg,sweet vermouth|dry vermouth|soda water,3,"- 2 shots Vermouth rosso
+- 1 shot Vermouth secco
+- Top up with Soda (acqua frizzante)"
+B-52,Shot,Alcoholic,Shot glass,"Metti gli ingredienti in un bicchiere da shot a strati.
+Servire con una paletta.",https://www.thecocktaildb.com/images/media/drink/5a3vg61504372070.jpg,baileys irish cream|grand marnier|kahlua,3,"- 1/3 Baileys irish cream
+- 1/3 Grand Marnier
+- 1/4 Kahlua"
+B-53,Shot,Alcoholic,Collins Glass,"Metti Kahlua, Sambuca e Grand Marnier in un bicchierino in quest'ordine.",https://www.thecocktaildb.com/images/media/drink/rwqxrv1461866023.jpg,kahlua|sambuca|grand marnier,3,"- 1/3 shot Kahlua
+- 1/3 shot Sambuca
+- 1/3 shot Grand Marnier"
+Bijou,Cocktail,Alcoholic,Cocktail glass,Mescolare nel mixing glass con ghiaccio e filtrare,https://www.thecocktaildb.com/images/media/drink/rysb3r1513706985.jpg,orange bitters|green chartreuse|gin|sweet vermouth,4,"- 1 dash Orange Bitters
+- 1 oz Green Chartreuse
+- 1 oz Gin
+- 1 oz Vermouth rosso"
+Boxcar,Ordinary Drink,Alcoholic,Whiskey sour glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Filtrare in un bicchiere sour.Agitare bene.",https://www.thecocktaildb.com/images/media/drink/pwgtpa1504366376.jpg,gin|triple sec|lemon juice|grenadine|egg white,5,"- 1 1/2 oz Gin
+- 1 oz Triple sec
+- 1 tsp Succo di limone
+- 1/2 tsp Granatina
+- 1 Albume d'uovo"
+Big Red,Shot,Alcoholic,Shot glass,Versare gli ingredienti in un bicchierino da shot.,https://www.thecocktaildb.com/images/media/drink/yqwuwu1441248116.jpg,irish cream|goldschlager,2,"- 1/2 oz Irish cream
+- 1/2 oz Goldschlager"
+Bellini,Ordinary Drink,Alcoholic,Champagne Flute,"Versare la purea di pesche in una flûte fredda, aggiungere lo spumante.",https://www.thecocktaildb.com/images/media/drink/eaag491504367543.jpg,champagne|peach schnapps,2,"- 6 oz Champagne
+- 1 oz Liquore alla pesca"
+Bramble,Ordinary Drink,Alcoholic,Old-Fashioned glass,"Riempi il bicchiere con ghiaccio tritato.
+Aggiungi gin, succo di limone e sciroppo semplice.
+Mescolare e poi versare il liquore alla mora in modo circolare per creare un effetto marmorizzato.
+Guarnire con due more e una fetta di limone.",https://www.thecocktaildb.com/images/media/drink/twtbh51630406392.jpg,gin|lemon juice|sugar syrup|creme de mure,4,"- 4 cl Gin
+- 1.5 cl Succo di limone
+- 1 cl Sciroppo di zucchero
+- 1.5 cl Creme de Mure"
+Bluebird,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con ghiaccio tritato, unisci il gin, il triple sec, il Curacao e il bitter.Mescolare bene.Filtrare in una coppetta da cocktail e guarnire con la scorza di limone e la ciliegia.",https://www.thecocktaildb.com/images/media/drink/5jhyd01582579843.jpg,gin|triple sec|blue curacao|bitters|maraschino cherry|lemon peel,6,"- 1 1/2 oz Gin
+- 1/2 oz Triple sec
+- 1/2 oz Blue Curacao
+- 2 dashes Bitters
+- 1 Ciliegia al maraschino
+- 1 twist of Scorza di limone"
+Balmoral,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti. Filtrare in un bicchiere da cocktail.Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/vysuyq1441206297.jpg,scotch|sweet vermouth|dry vermouth|bitters,4,"- 1 1/2 oz Scotch
+- 1/2 oz Vermouth rosso
+- 1/2 oz Vermouth secco
+- 2 dashes Bitters"
+Boyarsky,Shot,Alcoholic,Shot glass,"Versa uno strato di vodka sopra la granatina, poi aggiungi qualche goccia di salsa Tabasco.",https://www.thecocktaildb.com/images/media/drink/o9m9wy1790013164.jpg,grenadine|vodka|tabasco sauce,3,"- 1 1/2 shot Granatina
+- 1 1/2 shot Vodka
+- 5 drops Tabasco Sauce"
+Brooklyn,Cocktail,Alcoholic,Cocktail glass,Unisci gli ingredienti con il ghiaccio e mescola finché non si saranno raffreddati. Filtrare in una coppetta da cocktail ghiacciata.,https://www.thecocktaildb.com/images/media/drink/ojsezf1582477277.jpg,rye whiskey|dry vermouth|maraschino liqueur|angostura bitters|maraschino cherry,5,"- 2 oz Rye Whiskey
+- 1 oz Vermouth secco
+- 1/4 oz Maraschino Liqueur
+- 3 dashes Angostura Bitters
+- 1 Ciliegia al maraschino"
+Barracuda,Ordinary Drink,Alcoholic,Margarita glass,"Shakerare e versare gli ingredienti con ghiaccio.
+Filtrare in un bicchiere, completare con spumante.",https://www.thecocktaildb.com/images/media/drink/jwmr1x1504372337.jpg,rum|galliano|pineapple juice|lime juice|prosecco,5,"- 4.5 cl Rum
+- 1.5 cl Galliano
+- 6 cl Succo d'ananas
+- 1 dash Succo di lime
+- top up Prosecco"
+Broadside,Cocktail,Alcoholic,Highball glass,"Riempire a metà il bicchiere con cubetti di ghiaccio. Schiacciare l'assenzio e aggiungerlo al ghiaccio. Versare rum, scotch e burro, quindi servire!",https://www.thecocktaildb.com/images/media/drink/l2o6xu1582476870.jpg,151 proof rum|scotch|bitters|wormwood|ice,5,"- 1 shot 151 proof rum
+- 1/2 shot Scotch
+- 3 drops Bitters
+- 1 Fresh Wormwood
+- cubes Ghiaccio"
+Brigadier,Cocktail,Alcoholic,Coupe Glass,Mescolare gli ingredienti in una tazza calda e mescola.,https://www.thecocktaildb.com/images/media/drink/nl89tf1518947401.jpg,hot chocolate|green chartreuse|cherry heering,3,"- 4 oz Hot Chocolate
+- 1 oz Green Chartreuse
+- 1 oz Cherry Heering"
+Boomerang,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire il gin, il vermouth, il bitter e il liquore al maraschino.Mescolare bene.Filtrare in una coppetta da cocktail e guarnire con la ciliegia.",https://www.thecocktaildb.com/images/media/drink/3m6yz81504389551.jpg,gin|dry vermouth|bitters|maraschino liqueur|maraschino cherry,5,"- 2 oz Gin
+- 1/2 oz Vermouth secco
+- 2 dashes Bitters
+- 1/2 tsp Maraschino liqueur
+- 1 Ciliegia al maraschino"
+Bora Bora,Cocktail,Non alcoholic,Highball glass,"Preparare in un frullatore o uno shaker, servire in un bicchiere highball con ghiaccio.Guarnire con 1 fetta di ananas e una ciliegia.",https://www.thecocktaildb.com/images/media/drink/xwuqvw1473201811.jpg,pineapple juice|passion fruit juice|lemon juice|grenadine,4,"- 10 cl Succo d'ananas
+- 6 cl Passion fruit juice
+- 1 cl Succo di limone
+- 1 cl Granatina"
+Buccaneer,Beer,Alcoholic,Beer pilsner,"Versare la corona in un bicchiere da birra da 530ml, versare il Bacardi Limon nella birra mescolando molto delicatamente",https://www.thecocktaildb.com/images/media/drink/upvtyt1441249023.jpg,corona|bacardi limon,2,"- 1 Corona
+- 1 shot Bacardi Limon"
+Bible Belt,Other / Unknown,Alcoholic,Highball glass,Mescolare tutti gli ingredienti e versare su un bicchiere con del ghiaccio.,https://www.thecocktaildb.com/images/media/drink/6bec6v1503563675.jpg,southern comfort|triple sec|lime|sour mix,4,"- 2 oz Southern Comfort
+- 1/2 oz Triple sec
+- 2 wedges Lime
+- 2 oz Sour mix"
+Brain Fart,Punch / Party Drink,Alcoholic,Punch bowl,"Mescola tutti gli ingredienti insieme.
+Lentamente e delicatamente.
+Funziona meglio se si aggiunge ghiaccio alla ciotola del punch e se le bibite sono molto fredde.",https://www.thecocktaildb.com/images/media/drink/rz5aun1504389701.jpg,everclear|vodka|mountain dew|surge|lemon juice|rum,6,"- 1 fifth Everclear
+- 1 fifth Smirnoff red label Vodka
+- 2 L Mountain Dew
+- 2 L Surge
+- 1 small bottle Succo di limone
+- 1 pint Rum"
+Blackthorn,Ordinary Drink,Alcoholic,Cocktail glass,Mescolare il prugnolo e il vermouth con ghiaccio e filtrare in un bicchiere da cocktail. Aggiungere la scorza di limone e servire.,https://www.thecocktaildb.com/images/media/drink/dgj92f1616098672.jpg,sweet vermouth|sloe gin|lemon peel,3,"- 1 oz Vermouth rosso
+- 1 1/2 oz Sloe gin
+- 1 twist of Scorza di limone"
+Bob Marley,Shot,Alcoholic,Shot glass,Versa in un bicchierino da 60gr o in un bicchiere da shot.,https://www.thecocktaildb.com/images/media/drink/rrqrst1477140664.jpg,midori melon liqueur|jägermeister|goldschlager,3,"- 1/2 oz Midori melon liqueur
+- 1/2 oz Jägermeister
+- 1/2 oz Goldschlager"
+Bubble Gum,Shot,Alcoholic,Shot glass,Versare a strati nell'ordine di ingrediente,https://www.thecocktaildb.com/images/media/drink/spuurv1468878783.jpg,vodka|banana liqueur|orange juice|peach schnapps,4,"- 1/4 Vodka
+- 1/4 Banana liqueur
+- 1/4 Succo d'arancia
+- 1/4 Liquore alla pesca"
+Bumble Bee,Shot,Alcoholic,Shot glass,"Questo è uno scatto a strati.
+Per prima cosa, versa il Bailey's nel bicchierino.
+Quindi prendi un cucchiaio capovolto e toccalo sulla parete interna del vetro.
+Aggiungi con attenzione il Kahlua.
+Ripeti questo processo per la Sambuca.
+Se fatto correttamente, l'alcol rimarrà separato e assomiglierà a un calabrone",https://www.thecocktaildb.com/images/media/drink/uwqpvv1461866378.jpg,baileys irish cream|kahlua|sambuca,3,"- 1/3 oz Baileys irish cream
+- 1/3 oz Kahlua
+- 1/3 oz Sambuca"
+Boston Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Shakerare il succo di limone, lo zucchero a velo, il whisky miscelato e l'albume con ghiaccio tritato e filtrare in un bicchiere da whisky sour.Aggiungere la fetta di limone, guarnire con la ciliegia e servire.",https://www.thecocktaildb.com/images/media/drink/kxlgbi1504366100.jpg,blended whiskey|lemon|powdered sugar|egg white|cherry,5,"- 2 oz Blended whiskey
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 Albume d'uovo
+- 1 slice Limone
+- 1 Ciliegia"
+Bahama Mama,Cocktail,Alcoholic,Highball glass,"Aggiungere 2 bicchieri da shot con acqua di selt.
+Mescola il tutto e versa sopra un po 'di ghiaccio.
+Bevi con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/tyb4a41515793339.jpg,rum|dark rum|banana liqueur|grenadine|pineapple juice|orange juice|sweet and sour,7,"- 3 parts Rum
+- 1 part Rum scuro
+- 1 part Banana liqueur
+- 1 part Granatina
+- 2 parts Succo d'ananas
+- 2 parts Succo d'arancia
+- 1 part Sweet and Sour"
+Casino,Ordinary Drink,Alcoholic,Cocktail glass,"Versare tutti gli ingredienti in uno shaker con cubetti di ghiaccio.
+Agitare bene.
+Filtrare in una coppetta da cocktail ghiacciata.
+Guarnire con una scorza di limone e una ciliegia al maraschino.
+Servire senza cannuccia.",https://www.thecocktaildb.com/images/media/drink/1mvjxg1504348579.jpg,gin|maraschino liqueur|lemon juice|orange bitters|cherry,5,"- 2 oz Gin
+- 1/4 tsp Maraschino liqueur
+- 1/4 tsp Succo di limone
+- 2 dashes Orange bitters
+- 1 Ciliegia"
+Cafe Savoy,Coffee / Tea,Alcoholic,Coffee mug,"Riempi la tazza quasi fino in cima con il caffè.
+Aggiungi latte, triple sec e brandy.
+Agitare.",https://www.thecocktaildb.com/images/media/drink/vqwptt1441247711.jpg,coffee|milk|triple sec|brandy,4,"- Caffè
+- 1/2 oz Latte
+- 1/2 oz Triple sec
+- Brandy"
+Caipirinha,Ordinary Drink,Alcoholic,Old-fashioned glass,Mettere il lime e lo zucchero nel bicchiere vecchio stile e pestare (schiacciare i due ingredienti insieme usando un pestello o un cucchiaio di legno).Riempi il bicchiere di ghiaccio e aggiungi la Cachaça.,https://www.thecocktaildb.com/images/media/drink/jgvn7p1582484435.jpg,sugar|lime|cachaca,3,"- 2 tsp Zucchero
+- 1 Lime
+- 2 1/2 oz Cachaca"
+Cream Soda,Cocktail,Alcoholic,Highball glass,"Versare 30gr di rum speziato in un bicchiere highball con ghiaccio.
+Riempi con Ginger Ale.",https://www.thecocktaildb.com/images/media/drink/yqstxr1479209367.jpg,spiced rum|ginger ale,2,"- 1 oz Rum speziato
+- Ginger ale"
+Cuba Libra,Ordinary Drink,Alcoholic,Highball glass,"Riempi un bicchiere alto con cubetti di ghiaccio.
+Aggiungi il rum.
+Strofinare il bordo tagliato di lime sul bordo del bicchiere, quindi spremere il succo in un bicchiere.
+Riempi di Coca-Cola.
+Guarnire con una fetta di lime.",https://www.thecocktaildb.com/images/media/drink/ck6d0p1504388696.jpg,dark rum|lime|coca-cola|ice,4,"- 1-2 shot Rum scuro
+- Squeeze Lime
+- Fill with Coca-Cola
+- Ghiaccio"
+Cherry Rum,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/twsuvr1441554424.jpg,light rum|cherry brandy|light cream,3,"- 1 1/4 oz Rum bianco
+- 1 1/2 tsp Cherry brandy
+- 1 tblsp Panna leggera"
+Cuba Libre,Ordinary Drink,Alcoholic,Highball glass,Mettere tutti gli ingredienti in un bicchiere Collins pieno di ghiaccio. Guarnire con uno spicchio di lime.,https://www.thecocktaildb.com/images/media/drink/wmkbfj1606853905.jpg,light rum|lime|coca-cola,3,"- 2 oz Rum bianco
+- Juice of 1/2 Lime
+- Coca-Cola"
+Corn n Oil,Cocktail,Alcoholic,Old-fashioned glass,"Taglia a metà il lime.
+Aggiungere il lime, il falernum e il bitter in un bicchiere.
+Aggiungi il rum.
+(Si consigliano rum Barbados invecchiato come Plantation 5 Year).
+Aggiungi il ghiaccio e mescola.
+Versa il rum blackstrap sopra.
+Servire con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/pk6dwi1592767243.jpg,lime|falernum|angostura bitters|añejo rum|blackstrap rum,5,"- 1/2 Lime
+- 1/3 oz Falernum
+- 2 dashes Angostura Bitters
+- 1 oz Añejo rum
+- 1 oz blackstrap rum"
+Citrus Coke,Soft Drink,Alcoholic,Highball Glass,"Versare metà della coca cola in un bicchiere.
+Quindi aggiungere il Bacardi e completare con la coca cola rimanente.
+Mescola e bevi!",https://www.thecocktaildb.com/images/media/drink/uyrvut1479473214.jpg,bacardi limon|coca-cola,2,"- 1 part Bacardi Limon
+- 2 parts Coca-Cola"
+Casa Blanca,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/usspxq1441553762.jpg,light rum|triple sec|lime juice|maraschino liqueur,4,"- 2 oz Rum bianco
+- 1 1/2 tsp Triple sec
+- 1 1/2 tsp Succo di lime
+- 1 1/2 tsp Maraschino liqueur"
+Clover Club,Ordinary Drink,Alcoholic,Cocktail glass,"Aggiungere il gin, l'albume, il succo di limone e lo sciroppo di lamponi in uno shaker con ghiaccio e agitare energicamente fino a quando non si saranno raffreddati bene.
+
+Filtrare in una coppetta da cocktail ghiacciata.",https://www.thecocktaildb.com/images/media/drink/t0aja61504348715.jpg,gin|grenadine|lemon|egg white,4,"- 1 1/2 oz Gin
+- 2 tsp Granatina
+- Juice of 1/2 Limone
+- 1 Albume d'uovo"
+Caipirissima,Ordinary Drink,Alcoholic,Collins Glass,"Come la Caipirinha ma al posto della cachaca aggiungi del rum bianco.
+È ottimo!",https://www.thecocktaildb.com/images/media/drink/yd47111503565515.jpg,lime|sugar|white rum|ice,4,"- 2 Lime
+- 2 tblsp Zucchero
+- 2-3 oz Rum bianco
+- crushed Ghiaccio"
+City Slicker,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Agitare bene.Filtrare in un bicchiere da cocktail.",https://www.thecocktaildb.com/images/media/drink/dazdlg1504366949.jpg,brandy|triple sec|lemon juice,3,"- 2 oz Brandy
+- 1/2 oz Triple sec
+- 1 tblsp Succo di limone"
+Campari Beer,Beer,Alcoholic,Beer mug,"Usa un bicchiere da 450ml.
+Aggiungi prima Campari.
+Riempi di birra.",https://www.thecocktaildb.com/images/media/drink/xsqrup1441249130.jpg,lager|campari,2,"- 1 bottle Birra lager
+- 1 1/2 cl Campari"
+Chicago Fizz,Ordinary Drink,Alcoholic,Highball glass,"Shakerare tutti gli ingredienti (eccetto l'acqua gassata) con ghiaccio e filtrare in un bicchiere highball su due cubetti di ghiaccio. Riempi con acqua gassata, mescola e servi",https://www.thecocktaildb.com/images/media/drink/qwvwqr1441207763.jpg,light rum|port|lemon|powdered sugar|egg white|carbonated water,6,"- 1 oz Rum bianco
+- 1 oz Port
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 Albume d'uovo
+- Carbonated water"
+Cosmopolitan,Cocktail,Alcoholic,Cocktail glass,"Aggiungi tutti gli ingredienti in uno shaker pieno di ghiaccio.
+Shakerare bene e filtrare due volte in una grande coppetta da cocktail.
+Guarnire con una fetta di lime.",https://www.thecocktaildb.com/images/media/drink/kpsajh1504368362.jpg,vodka|lime juice|cointreau|cranberry juice,4,"- 1 1/4 oz Vodka
+- 1/4 oz Succo di lime
+- 1/4 oz Cointreau
+- 1/4 cup Succo di mirtillo"
+Coffee-Vodka,Homemade Liqueur,Alcoholic,Collins Glass,"Far bollire l'acqua e lo zucchero fino a quando non saranno sciolti.
+Spegni il fuoco.
+Aggiungere lentamente il caffè istantaneo secco e continuare a mescolare.
+Aggiungere un baccello di vaniglia tritato alla vodka, quindi unire lo sciroppo di zucchero raffreddato e la soluzione di caffè con la vodka.
+Coprire bene e agitare vigorosamente ogni giorno per 3 settimane.
+Filtrare e filtrare.
+È anche meglio lasciare raffreddare completamente la miscela di zucchero in modo che la vodka non evapori quando viene aggiunta.
+Se ti piace una sensazione più liscia al liquore puoi aggiungere circa 1 cucchiaino di glicerina al prodotto finito.",https://www.thecocktaildb.com/images/media/drink/qvrrvu1472667494.jpg,water|sugar|coffee|vanilla|vodka|caramel coloring,6,"- 2 cups Acqua
+- 2 cups white Zucchero
+- 1/2 cup instant Caffè
+- 1/2 Vanilla
+- 1 1/2 cup Vodka
+- Caramel coloring"
+Casino Royale,Ordinary Drink,Alcoholic,Whiskey sour glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti. Filtrare in un bicchiere. Agitare bene.",https://www.thecocktaildb.com/images/media/drink/3qpv121504366699.jpg,gin|lemon juice|maraschino liqueur|orange bitters|egg yolk,5,"- 2 oz Gin
+- 1/2 oz Succo di limone
+- 1 tsp Maraschino liqueur
+- 1 dash Orange bitters
+- 1 Egg yolk"
+Corpse Reviver,Cocktail,Alcoholic,Cocktail glass,"Agitare, filtrare, sciacquare il bicchiere da cocktail con assenzio e versare il mix fatto in precedenza.",https://www.thecocktaildb.com/images/media/drink/gifgao1513704334.jpg,gin|triple sec|lillet blanc|lemon juice|absinthe,5,"- 3/4 oz Gin
+- 3/4 oz Triple Sec
+- 3/4 oz Lillet Blanc
+- 3/4 oz Succo di limone
+- 1 dash Absinthe"
+Chocolate Milk,Shot,Alcoholic,Shot Glass,"Mettere sul fondo il latte, versarvi sopra il liquore e unire la spruzzata di amaretto.
+Non mescolare.",https://www.thecocktaildb.com/images/media/drink/j6q35t1504889399.jpg,chocolate liqueur|milk|amaretto,3,"- 1/2 shot Chocolate liqueur
+- 1/2 shot Latte
+- 1 dash Amaretto"
+Clove Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/qxvtst1461867579.jpg,sweet vermouth|sloe gin|wine,3,"- 1 oz Vermouth rosso
+- 1/2 oz Sloe gin
+- 1/2 oz Muscatel Wine"
+Coffee Liqueur,Homemade Liqueur,Alcoholic,Collins Glass,"Unisci caffè, zucchero e acqua. Fate bollire 1 ora e lasciate raffreddare. Aggiungi la vaniglia e la vodka. Invecchiare in un barattolo sigillato da 2 a 3 settimane.",https://www.thecocktaildb.com/images/media/drink/ryvtsu1441253851.jpg,coffee|vanilla extract|sugar|vodka|water,5,"- 10 tblsp instant Caffè
+- 4 tblsp Vanilla extract
+- 2 1/2 cups Zucchero
+- 1 qt Vodka
+- 2 1/2 cups Acqua"
+Coke and Drops,Soft Drink,Non alcoholic,Cocktail glass,"Prendi un bicchiere, versa la Coca-Cola nel bicchiere, quindi prendi 7 gocce di succo di limone.
+Guarnire con una fetta di limone sul bordo del bicchiere",https://www.thecocktaildb.com/images/media/drink/yrtxxp1472719367.jpg,coca-cola|lemon juice,2,"- 1 dl Coca-Cola
+- 7 drops Succo di limone"
+Chocolate Drink,Cocoa,Non alcoholic,Coffee mug,"Sciogliere la barretta in una piccola quantità di acqua bollente. Aggiungi il latte. Cuocere a fuoco basso, montando delicatamente con una frusta fino a quando non sarà ben riscaldato.Non farlo bollire! Servire in tazza da caffè.",https://www.thecocktaildb.com/images/media/drink/q7w4xu1487603180.jpg,chocolate|milk|water,3,"- 125 gr Chocolate
+- 3/4 L Latte
+- Acqua"
+Cranberry Punch,Punch / Party Drink,Non alcoholic,Punch Bowl,"Combina i primi quattro ingredienti. Mescolare fino a quando lo zucchero si è sciolto, raffreddare. Aaggiungere il ginger ale appena prima di servire. Aggiungi un po’ di ghiaccio per mantenere freddo il punch.",https://www.thecocktaildb.com/images/media/drink/mzgaqu1504389248.jpg,cranberry juice|sugar|pineapple juice|almond flavoring|ginger ale,5,"- 4 cups Succo di mirtillo
+- 1 1/2 cup Zucchero
+- 4 cups Succo d'ananas
+- 1 tblsp Almond flavoring
+- 2 qt Ginger ale"
+Derby,Ordinary Drink,Alcoholic,Cocktail glass,Versare tutti gli ingredienti in un mixing glass con ghiaccio. Filtrare in un bicchiere da cocktail. Agitare. Guarnire con un rametto di menta fresca nella bevanda.,https://www.thecocktaildb.com/images/media/drink/52weey1606772672.jpg,gin|peach bitters|mint,3,"- 6 cl gin
+- 2 dashes Peach Bitters
+- 2 Fresh leaves Menta"
+Diesel,Beer,Alcoholic,Pint glass,"Versare prima la birra chiara e poi lo sciroppo di ribes nero.
+Rabboccare il sidro.
+Il colore dovrebbe essere molto scuro, avvicinandosi al colore della Guinness.",https://www.thecocktaildb.com/images/media/drink/sxrrqq1454512852.jpg,lager|cider|blackcurrant cordial,3,"- 1/2 pint Birra lager
+- 1/2 pint Cider
+- 1 dash Blackcurrant cordial"
+Daiquiri,Ordinary Drink,Alcoholic,Cocktail glass,Versare tutti gli ingredienti nello shaker con cubetti di ghiaccio.Filtrare in una coppetta da cocktail ghiacciata. Agitare bene,https://www.thecocktaildb.com/images/media/drink/mrz9091589574515.jpg,light rum|lime|powdered sugar,3,"- 1 1/2 oz Rum bianco
+- Juice of 1/2 Lime
+- 1 tsp Zucchero a velo"
+Danbooka,Coffee / Tea,Alcoholic,Coffee Mug,"Versare tutti gli ingredienti in un bicchiere, mescola bene.",https://www.thecocktaildb.com/images/media/drink/vurrxr1441246074.jpg,coffee|everclear,2,"- 3 parts Caffè
+- 1 part Everclear"
+Downshift,Punch / Party Drink,Alcoholic,Hurricane glass,"Inizia con la Sprite.
+Poi versa la tequila.
+Dopodiché, aggiungi il Minute Maid Fruit Punch, infine versare il 151.
+Ghiaccio opzionale.",https://www.thecocktaildb.com/images/media/drink/y36z8c1503563911.jpg,fruit punch|sprite|tequila|151 proof rum,4,"- 2 part Fruit punch
+- 1 part Sprite
+- 2 shots Tequila
+- Float Bacardi 151 proof rum"
+Dragonfly,Ordinary Drink,Alcoholic,Highball glass,"In un bicchiere highball quasi riempito con cubetti di ghiaccio, unire il gin e la ginger ale. Mescolare bene. Guarnire con lo spicchio di lime.",https://www.thecocktaildb.com/images/media/drink/uc63bh1582483589.jpg,gin|ginger ale|lime,3,"- 1 1/2 oz Gin
+- 4 oz Ginger ale
+- 1 Lime"
+Dry Martini,Cocktail,Alcoholic,Cocktail glass,Dritto: Versare tutti gli ingredienti nel mixing glass con cubetti di ghiaccio. Mescolare bene. Filtrare in una coppetta da cocktail Martini ghiacciata. Spremi l'olio della scorza di limone sulla bevanda o guarnisci con l'oliva.,https://www.thecocktaildb.com/images/media/drink/6ck9yi1589574317.jpg,gin|dry vermouth|olive,3,"- 1 2/3 oz Gin
+- 1/3 oz Vermouth secco
+- 1 Oliva"
+Dry Rob Roy,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire lo scotch e il vermouth.Filtrare in un bicchiere da cocktail. Mescolare bene. Guarnire con la scorza di limone",https://www.thecocktaildb.com/images/media/drink/typuyq1439456976.jpg,scotch|dry vermouth|lemon peel,3,"- 2 1/2 oz Scotch
+- 1 1/2 tsp Vermouth secco
+- 1 twist of Scorza di limone"
+Dirty Nipple,Shot,Alcoholic,Shot glass,"Questo è uno shot a strati, il Bailey deve essere versato per ultimo.",https://www.thecocktaildb.com/images/media/drink/vtyqrt1461866508.jpg,kahlua|sambuca|baileys irish cream,3,"- Kahlua
+- Sambuca
+- Baileys irish cream"
+Dirty Martini,Cocktail,Alcoholic,Cocktail glass,"Versare la vodka, il vermouth secco e la salamoia in uno shaker con una manciata di ghiaccio e agitare bene.
+Strofina il bordo di un bicchiere da martini con la fetta di limone.
+Filtrare il contenuto dello shaker nel bicchiere e aggiungere l'oliva.
+Un Martini sporco contiene una spruzzata di salamoia o succo di oliva ed è tipicamente guarnito con un'oliva.",https://www.thecocktaildb.com/images/media/drink/vcyvpq1485083300.jpg,vodka|dry vermouth|olive brine|lemon|olive,5,"- 70ml/2fl oz Vodka
+- 1 tbsp Vermouth secco
+- 2 tbsp Olive Brine
+- 1 wedge Limone
+- 1 Oliva"
+Darkwood Sling,Soft Drink,Alcoholic,Cocktail glass,"Ci sono molti buoni liquori alla ciliegia che puoi usare, ma preferisco Heering.
+Aggiungi una parte del liquore.
+Quindi aggiungi una parte di acqua di seltz.
+Per un drink più acido ( sour )  usa il tonico (la maggior parte delle persone preferisce la bevanda senza tonico).
+Successivamente si riempie il bicchiere con succo d'arancia e cubetti di ghiaccio.",https://www.thecocktaildb.com/images/media/drink/sxxsyq1472719303.jpg,cherry heering|soda water|orange juice|ice,4,"- 1 part Cherry Heering
+- 1 part Soda (acqua frizzante)
+- 1 part Succo d'arancia
+- cubes Ghiaccio"
+Dark and Stormy,Ordinary Drink,Alcoholic,Highball glass,"In un bicchiere highball pieno di ghiaccio aggiungere 6 cl di rum scuro e guarnire con ginger beer.
+Guarnire con uno spicchio di lime.",https://www.thecocktaildb.com/images/media/drink/t1tn0s1504374905.jpg,dark rum|ginger beer,2,"- 5 cl Rum scuro
+- 10 cl Ginger Beer"
+Dark Caipirinha,Cocktail,Alcoholic,Highball glass,"Pestare lo zucchero con gli spicchi di lime in un bicchiere vecchio stile, riempire il bicchiere con cubetti di ghiaccio, versare la cachaca nel bicchiere e mescolare bene.",https://www.thecocktaildb.com/images/media/drink/uwstrx1472406058.jpg,demerara sugar|lime|cachaca,3,"- 2 tsp demerara Sugar
+- 1 Lime
+- 2 1/2 oz Cachaca"
+Duchamp's Punch,Cocktail,Alcoholic,Old-fashioned glass,"Shakerare tutti gli ingredienti.
+Doppia filtrazione in un doppio bicchiere vecchio stile freddo con un grande cubo di ghiaccio.
+Guarnire con un paio di rametti di lavanda",https://www.thecocktaildb.com/images/media/drink/g51naw1485084685.jpg,pisco|lime juice|pineapple syrup|st. germain|angostura bitters|pepper|lavender,7,"- 5 cl Pisco
+- 2.5 cl Succo di lime
+- 2.5 cl Pineapple Syrup
+- 1.5 cl St. Germain
+- 2 Dashes Angostura Bitters
+- Pinch Pepe
+- 2 sprigs Lavender"
+Damned if you do,Shot,Alcoholic,Shot glass,"Versare nel bicchiere da shot.
+Versa in bocca.",https://www.thecocktaildb.com/images/media/drink/ql7bmx1503565106.jpg,whiskey|hot damn,2,"- 0.75 oz Whiskey
+- 0.25 oz Hot Damn"
+Dubonnet Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,Mescolare tutti gli ingredienti (tranne la buccia di limone) con ghiaccio e filtrare in una coppetta da cocktail. Aggiungere la scorza di limone e servire.,https://www.thecocktaildb.com/images/media/drink/pfz3hz1582483111.jpg,dubonnet rouge|gin|bitters|lemon peel,4,"- 1 1/2 oz Dubonnet Rouge
+- 3/4 oz Gin
+- 1 dash Bitters
+- 1 twist of Scorza di limone"
+Drinking Chocolate,Cocoa,Non alcoholic,Coffee mug,"Riscaldare la panna e il latte con la cannella e il baccello di vaniglia molto lentamente per 15-20 minuti.
+(Se non hai i baccelli, aggiungi 1-2 cucchiaini di aroma di vaniglia dopo il riscaldamento).
+Rimuovere i fagioli e la cannella.
+Aggiungi il cioccolato.
+Mescolare fino a completo scioglimento.
+Servire con panna montata fresca e molto densa.
+Per 1-2 persone.
+Per un cioccolato più ricco, usa 120 ml di latte, 120 ml di panna e 100 ml di cioccolato.
+Servire in una tazza da caffè.",https://www.thecocktaildb.com/images/media/drink/u6jrdf1487603173.jpg,heavy cream|milk|cinnamon|vanilla|chocolate|whipped cream,6,"- 2 oz Panna
+- 6-8 oz Latte
+- 1 stick Cannella
+- 1 Vanilla
+- 2 oz finely chopped dark Chocolate
+- Fresh Whipped cream"
+Death in the Afternoon,Cocktail,Alcoholic,Margarita glass,Versa l'assenzio in un bicchiere ghiacciato e aggiungi dello champagne.,https://www.thecocktaildb.com/images/media/drink/y7s3rh1598719574.jpg,absinthe|champagne,2,"- 2 shots Absinthe
+- Top Champagne"
+Egg Cream,Other / Unknown,Non alcoholic,Coffee mug,"Mescolare lo sciroppo e il latte in un bicchiere da fontana. Aggiungere la soda water, servire con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/mvis731484430445.jpg,chocolate syrup|milk|soda water,3,"- 2 tblsp Chocolate syrup
+- 6 oz whole Latte
+- 6 oz Soda (acqua frizzante)"
+Egg Nog #4,Punch / Party Drink,Optional alcohol,Punch bowl,"Montare l'albume dell'uovo e lo zucchero insieme, unire ai due tipi di latte, vaniglia e rum. Mescolare bene. Cospargere di noce moscata. Per 6 porzioni.",https://www.thecocktaildb.com/images/media/drink/wpspsy1468875747.jpg,egg yolk|sugar|milk|light rum|bourbon|vanilla extract|salt|whipping cream|egg white|nutmeg,10,"- 6 Egg yolk
+- 1/4 cup Zucchero
+- 2 cups Latte
+- 1/2 cup Rum bianco
+- 1/2 cup Bourbon
+- 1 tsp Vanilla extract
+- 1/4 tsp Sale
+- 1 cup Whipping cream
+- 6 Albume d'uovo
+- 1/4 cup Zucchero
+- Ground Nutmeg"
+English Highball,Ordinary Drink,Alcoholic,Highball glass,"Versare brandy, gin e vermouth dolce in un bicchiere highball su cubetti di ghiaccio.Riempi con acqua gassata.Aggiungere la scorza di limone, mescolare e servire.(Ginger ale può essere sostituito con acqua gassata, se si preferisce.)",https://www.thecocktaildb.com/images/media/drink/dhvr7d1504519752.jpg,brandy|gin|sweet vermouth|carbonated water|lemon peel,5,"- 3/4 oz Brandy
+- 3/4 oz Gin
+- 3/4 oz Vermouth rosso
+- Carbonated water
+- Scorza di limone"
+Espresso Martini,Cocktail,Alcoholic,Cocktail glass,"Versare gli ingredienti in uno shaker pieno di ghiaccio, shakerare energicamente e filtrare in un bicchiere da martini freddo",https://www.thecocktaildb.com/images/media/drink/n0sx531504372951.jpg,vodka|kahlua|sugar syrup,3,"- 5 cl Vodka
+- 1 cl Kahlua
+- 1 dash Sciroppo di zucchero"
+Espresso Rumtini,Cocktail,Alcoholic,Cocktail glass,Mescolare insieme in un bicchiere da cocktail. Guarnire con un po 'di cioccolato in polvere e chicchi di caffè,https://www.thecocktaildb.com/images/media/drink/acvf171561574403.jpg,rum|vanilla syrup|espresso|coffee,4,"- 1 shot Rum
+- 1/2 shot Vanilla syrup
+- 1 shot Espresso
+- 1 shot Caffè"
+Egg Nog - Healthy,Punch / Party Drink,Optional alcohol,Collins Glass,"In una grande casseruola, sbatti insieme le uova, lo zucchero e il sale, se lo desideri.
+Mescolare 2 tazze di latte.
+Cuocere a fuoco basso, mescolando continuamente fino a quando il composto è abbastanza denso da ricoprire un cucchiaio di metallo e raggiunge i 71 gradi
+Spegnere il fuoco.
+Incorporare le restanti 2 tazze di latte e la vaniglia.
+Coprire e conservare in frigorifero fino a completo raffreddamento, diverse ore o durante la notte.
+Poco prima di servire, versare nella ciotola o nella brocca.
+Decorare o aggiungere mescolanze, se lo si desidera.
+Scegli uno o più riccioli di cioccolato, bastoncini di cannella, estratti di aromi, brandy o liquore aromatizzato, succo di frutta o nettare, noce moscata macinata, ciliegie al maraschino, fette d'arancia, bastoncini di menta piperita o bastoncini di zucchero, brandy semplice, rum o whisky, sorbetto o ghiaccio -crema, panna montata, montata.
+Servite subito.",https://www.thecocktaildb.com/images/media/drink/qxuppv1468875308.jpg,egg|sugar|condensed milk|milk|vanilla extract|rum|nutmeg,7,"- 1/2 cup Uovo
+- 3 tblsp Zucchero
+- 13 oz skimmed Condensed milk
+- 3/4 cup skimmed Latte
+- 1 tsp Vanilla extract
+- 1 tsp Rum
+- Nutmeg"
+English Rose Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,Strofinare il bordo del bicchiere da cocktail con succo di limone e immergere il bordo del bicchiere nello zucchero a velo.Completare con la ciliegia e servire.Shakerare tutti gli ingredienti (tranne la ciliegia) con ghiaccio e filtrare in un bicchiere bordato di zucchero.,https://www.thecocktaildb.com/images/media/drink/yxwrpp1441208697.jpg,apricot brandy|gin|dry vermouth|grenadine|lemon juice|cherry,6,"- 3/4 oz Apricot brandy
+- 1 1/2 oz Gin
+- 3/4 oz Vermouth secco
+- 1 tsp Granatina
+- 1/4 tsp Succo di limone
+- 1 Ciliegia"
+Elderflower Caipirinha,Cocktail,Alcoholic,Collins glass,In un bicchiere pestare il lime. Riempi il bicchiere con ghiaccio tritato e aggiungi la cachaca. Mescola bene e aggiungi altro ghiaccio tritato. Guarnire con il lime.,https://www.thecocktaildb.com/images/media/drink/dif7a31614006331.jpg,cachaca|lime|elderflower cordial,3,"- 60 ml Cachaca
+- 1 Lime
+- 3 cl Elderflower cordial"
+Egg-Nog - Classic Cooked,Punch / Party Drink,Optional alcohol,Pitcher,"In una grande casseruola, sbatti insieme le uova, lo zucchero e il sale, se lo desideri.
+Mescolare 2 tazze di latte.
+Cuocere a fuoco basso, mescolando continuamente fino a quando il composto è abbastanza denso da ricoprire un cucchiaio di metallo e raggiunge i 71 gradi.
+Togliere dal fuoco.
+Incorporare le restanti 2 tazze di latte e la vaniglia.
+Coprire e conservare in frigorifero fino a completo raffreddamento, diverse ore o durante la notte.
+Poco prima di servire, versare nella ciotola o nella brocca.
+Decorare o aggiungere mescolanze, se lo si desidera.
+Scegli uno o più riccioli di cioccolato, bastoncini di cannella, estratti di aromi, brandy o liquore aromatizzato, succo di frutta o nettare, noce moscata macinata, ciliegie al maraschino, fette d'arancia, bastoncini di menta piperita o bastoncini di zucchero, brandy semplice, rum o whisky, sorbetto o ghiaccio -crema, panna montata, montata.
+Servite subito.",https://www.thecocktaildb.com/images/media/drink/quxsvt1468875505.jpg,egg|sugar|salt|milk|vanilla extract,5,"- 6 Uovo
+- 1/4 cup Zucchero
+- 1/4 tsp Sale
+- 1 qt Latte
+- 1 tsp Vanilla extract"
+Empellón Cocina's Fat-Washed Mezcal,Cocktail,Alcoholic,Beer Glass,"""Per assicurarti che il tuo grasso di maiale sia delizioso come il loro, ecco la loro marinata di adobo e cosa farne (ti servirà anche un carré di costolette):
+
+4 peperoncini ancho, 8 peperoncini guajillo e 4 peperoncini chipotle, più 4 spicchi d'aglio arrostiti, mezza tazza di aceto di sidro, un quarto di cucchiaino di origano messicano, 1 cucchiaino di pepe nero macinato, uno spicchio intero, un quarto di cucchiaino di cannella in polvere e mezzo cucchiaino di cumino macinato.
+
+Tostare i peperoncini secchi e metterli a bagno in acqua per almeno un'ora finché non si saranno reidratati. Scolare e gettare il liquido di ammollo. Unire i peperoncini ammollati con gli ingredienti rimanenti e ridurre in purea fino a che liscio.
+
+Affumica a freddo una griglia di costolette di maiale prendendo una grande padella  con trucioli di legno da un lato e carbone dall'altro. Posizionare un'altra padella, più piccola, con le costine di maiale, sopra la teglia per carbone / trucioli. Accendi il carbone facendo attenzione a non incendiare i trucioli. Coprire entrambe le padelle con un foglio e lasciare affumicare per 10-15 minuti, fino a raggiungere il livello di fumo desiderato, quindi rivestire con la marinata di adobo e avvolgere nella carta stagnola prima di mettere le costole in un forno a 300 gradi per 7 ore. Quando le costine si saranno raffreddate, filtrate il grasso e usatelo per l'infuso.
+
+Se hai difficoltà a raggiungere lo stesso tipo di volume di grasso, compensa con lo strutto di maiale di un macellaio. Per ottenere la stessa profondità di sapore senza le costolette, scaldare il grasso in una pentola con qualche cucchiaio di marinata.
+
+Una volta che hai la tua vasca di grasso di maiale condito in forma liquida raffreddata, versa quantità uguali di mezcal e grasso in un contenitore sigillabile. Sigilla il contenitore e scuoterlo bene, quindi mettilo nel congelatore per una notte. Quando il tutto si sarà separato e solidificato, versatelo in uno chinois a maglia fine. Se non hai un chinois, prova un colino a maglia fine, o se non ne hai uno, prova a eliminare la maggior parte del grasso con un cucchiaio. Ci saranno delle gocce di grasso arancione nel mezcal filtrato: passalo attraverso alcuni strati di garza (o filtri di caffè) per sbarazzartene dell'ultimo.
+
+Il mezcal è ora pronto per essere bevuto, puro o in un cocktail.
+
+Tintura di Habanero
+
+Affetta gli habaneros e aggiungi 2 once di Ilegal Joven mezcal.
+Lasciar riposare per una notte o finché non si raggiunge il livello di calore desiderato.
+Cocktail
+
+Unisci il mezcal e il liquore al cioccolato in un mixing glass con ghiaccio e mescola per 45 secondi.
+Filtrare in un bicchiere freddo.
+Affondare con cura il liquore al caffè all'interno del bicchiere sopra un cucchiaio.
+Decorare con 5 gocce di tintura di habanero.",https://www.thecocktaildb.com/images/media/drink/osgvxt1513595509.jpg,mezcal|chocolate liqueur|coffee liqueur,3,"- 2 oz Mezcal
+- 3/4 oz Chocolate liqueur
+- 1/2 oz Coffee liqueur"
+Frosé,Cocktail,Alcoholic,Cocktail glass,"Passaggio 1
+Versare il rosé in una padella da 13x9 pollici e congelare finché non sarà quasi solido (non si solidificherà completamente a causa dell'alcol), almeno 6 ore.
+
+Passaggio 2
+Nel frattempo, portare a ebollizione lo zucchero e ½ tazza d'acqua in una casseruola media; cuocere, mescolando continuamente, finché lo zucchero non si scioglie, circa 3 minuti. Aggiungere le fragole, togliere dal fuoco e lasciare riposare per 30 minuti per infondere lo sciroppo con il sapore di fragola. Filtrare attraverso un colino a maglia fine in una piccola ciotola (non premere sui solidi); coprire e raffreddare fino a freddo, circa 30 minuti.
+
+Passaggio 3
+Raschiare il rosé in un frullatore. Aggiungere il succo di limone, 3½ once di sciroppo di fragole e 1 tazza di ghiaccio tritato e ridurre in purea fino a ottenere un composto omogeneo. Trasferisci la caraffa del frullatore nel congelatore e congela finché il frosé non si sarà addensato (mira alla consistenza del frappè), 25–35 minuti.
+
+Passaggio 4
+Frullare nuovamente fino a quando il frosé sarà diventato una poltiglia. Dividi tra i bicchieri.
+
+Passaggio 5
+Do Ahead: il rosé può essere congelato 1 settimana prima.",https://www.thecocktaildb.com/images/media/drink/b4cadp1619695347.jpg,rose|sugar|strawberries|lemon juice,4,"- 750 ml Rose
+- 1/2 cup Zucchero
+- 8 oz Fragole
+- 2-3 oz Succo di limone"
+Frappé,Coffee / Tea,Non alcoholic,Highball Glass,"Frullare alla massima velocità del frullatore per circa 1 minuto.
+Versare in un bicchiere e bere con una cannuccia.
+Note: Funziona meglio se tutto è freddo (se prepari il caffè fresco, mescolalo con il latte e lascialo riposare in frigo per mezz'ora.
+Se non è schiumoso, aggiungi altro latte o anche solo altro latte in polvere.
+La schiuma diventa gradualmente liquida sul fondo del bicchiere, quindi scoprirai che puoi sederti e berlo per circa mezz'ora, con sempre più caffè freddo che compare sul fondo.
+Molto rinfrescante.",https://www.thecocktaildb.com/images/media/drink/vqwryq1441245927.jpg,coffee|milk|sugar,3,"- 1/2 cup black Caffè
+- 1/2 cup Latte
+- 1-2 tsp Zucchero"
+Foxy Lady,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail fredda e servire.",https://www.thecocktaildb.com/images/media/drink/r9cz3q1504519844.jpg,amaretto|creme de cacao|light cream,3,"- 1/2 oz Amaretto
+- 1/2 oz Creme de Cacao
+- 2 oz Panna leggera"
+French 75,Ordinary Drink,Alcoholic,Collins glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unisci il gin, lo zucchero e il succo di limone.Mescolate bene e guarnite con la fetta d'arancia e la ciliegia.Completare con lo champagne.Versare in un bicchiere Collins.Agitare bene.",https://www.thecocktaildb.com/images/media/drink/hrxfbl1606773109.jpg,gin|sugar|lemon juice|champagne|orange|maraschino cherry,6,"- 1 1/2 oz Gin
+- 2 tsp superfine Zucchero
+- 1 1/2 oz Succo di limone
+- 4 oz Chilled Champagne
+- 1 Arancia
+- 1 Ciliegia al maraschino"
+Figgy Thyme,Cocktail,Alcoholic,Highball glass,"Mettete in un frullatore dei cubetti di ghiaccio e avviate. Versa il ghiaccio in un bicchiere Collins. In uno shaker, pestare insieme i fichi e il timo. Aggiungi la vodka al miele, il succo di limone e un grande cubetto di ghiaccio. Agitare fino a quando non si sarà raffreddato bene e filtrare nel bicchiere. Aggiungere l'acqua tonica e infine 2 gocce di angostura bitter. Guarnire con fichi affettati e timo.",https://www.thecocktaildb.com/images/media/drink/pbw4e51606766578.jpg,vodka|honey|figs|thyme|angostura bitters|tonic water,6,"- 2 oz Vodka
+- 1 tsp Miele
+- 3 Figs
+- 1 Sprig Thyme
+- 2 dashes Angostura Bitters
+- Top Acqua tonica"
+Frisco Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Aggiungi il ghiaccio in uno shaker e versa tutti gli ingredienti.
+Usando un cucchiaio da bar, mescola da 40 a 45 giri o fino a quando non si sarà completamente raffreddato.
+Filtrare in una coppetta Martini o con ghiaccio.
+Guarnire con un tocco d'arancia.",https://www.thecocktaildb.com/images/media/drink/acuvjz1582482022.jpg,blended whiskey|benedictine|lemon|lime,4,"- 2 oz Blended whiskey
+- 1/2 oz Benedictine
+- Juice of 1/4 Limone
+- Juice of 1/2 Lime
+- 1 slice Limone
+- 1 slice Lime"
+Fruit Shake,Other / Unknown,Non alcoholic,Highball Glass,Frulla fino a ottenere un composto omogeneo.,https://www.thecocktaildb.com/images/media/drink/q0fg2m1484430704.jpg,yoghurt|banana|orange juice|fruit|ice,5,"- 1 cup fruit Yoghurt
+- 1 Banana
+- 4 oz frozen Succo d'arancia
+- 1/2 piece textural Fruit
+- 6 Ghiaccio"
+Fruit Cooler,Other / Unknown,Non alcoholic,Highball Glass,"Condite le fragole con lo zucchero e lasciate riposare per una notte in frigorifero. Taglia il limone e metti da parte due fette. Spremi il resto. Mescola il succo di limone, le fragole, il succo di mela e l'acqua gassata. Aggiungi le fette di limone (giusto per decorazione).Nei bicchieri mettere i cubetti di ghiaccio e una fetta di mela.Versa la bevanda e servi.",https://www.thecocktaildb.com/images/media/drink/i3tfn31484430499.jpg,apple juice|strawberries|sugar|lemon|apple|soda water|ice,7,"- 1 can frozen Succo di mela
+- 1 cup Fragole
+- 2 tblsp Zucchero
+- 1 Limone
+- 1 Apple
+- 1 L Soda (acqua frizzante)
+- Ghiaccio"
+Freddy Kruger,Shot,Alcoholic,Shot glass,Uno shot da veri temerari!,https://www.thecocktaildb.com/images/media/drink/tuppuq1461866798.jpg,jägermeister|sambuca|vodka,3,"- 1/2 oz Jägermeister
+- 1/2 oz Sambuca
+- 1/2 oz Vodka"
+Funk and Soul,Cocktail,Alcoholic,Collins glass,"Mescolare tutti gli ingredienti insieme e filtrare in un bicchiere Collins. Usa rum giamaicano, ove possibile, per un gusto più autentico.",https://www.thecocktaildb.com/images/media/drink/qtv83q1596015790.jpg,rum|apricot nectar|pomegranate juice|lemon|soda water,5,"- 2 shots Rum
+- 1 shot Apricot Nectar
+- 1 shot Pomegranate juice
+- Juice of 1/2 Limone
+- Top Soda (acqua frizzante)"
+Fuzzy Asshole,Coffee / Tea,Alcoholic,Coffee mug,"Versa in un bicchiere da cappuccino metà caffè.
+Riempi l'altra metà di Schnapps alla pesca.
+Mescola e bevi finché è caldo.",https://www.thecocktaildb.com/images/media/drink/wrvpuu1472667898.jpg,coffee|peach schnapps,2,"- 1/2 Caffè
+- 1/2 Liquore alla pesca"
+French Martini,Cocktail,Alcoholic,Cocktail glass,"Versare tutti gli ingredienti direttamente in un bicchiere vecchio stile pieno di cubetti di ghiaccio.
+Mescola delicatamente.",https://www.thecocktaildb.com/images/media/drink/clth721504373134.jpg,vodka|raspberry liqueur|pineapple juice,3,"- 4.5 cl Vodka
+- 1.5 cl Raspberry Liqueur
+- 1.5 cl Succo d'ananas"
+French Negroni,Cocktail,Alcoholic,Martini Glass,"Versare tutti gli ingredienti in uno shaker con cubetti di ghiaccio.
+Shakerare bene e filtrare in una coppetta da cocktail fredda.
+Spremi l'olio dalla scorza di limone sulla bevanda.",https://www.thecocktaildb.com/images/media/drink/x8lhp41513703167.jpg,gin|lillet|sweet vermouth|orange peel,4,"- 1 oz Gin
+- 1 oz Lillet
+- 1 oz Vermouth rosso
+- 1 Scorza d'arancia"
+Fahrenheit 5000,Shot,Alcoholic,Shot glass,Coprire il fondo del bicchierino con salsa Tabasco e quindi riempire con metà Firewater e metà Absolut Peppar.,https://www.thecocktaildb.com/images/media/drink/tysssx1473344692.jpg,firewater|absolut peppar|tabasco sauce,3,"- 1/2 oz Firewater
+- 1/2 oz Absolut Peppar
+- 1 dash Tabasco sauce"
+Flying Dutchman,Ordinary Drink,Alcoholic,Old-fashioned glass,"In un bicchiere vecchio stile quasi riempito di cubetti di ghiaccio, unire il gin e il triple sec. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/mwko4q1582482903.jpg,gin|triple sec,2,"- 2 oz Gin
+- 1/2 oz Triple sec"
+Frozen Daiquiri,Ordinary Drink,Alcoholic,Champagne flute,Shakerare tutti gli ingredienti (tranne le fette di limone e lime) con ghiaccio e filtrare in un bicchiere da whisky sour.Decorare con le fettine di limone e lime e servire.,https://www.thecocktaildb.com/images/media/drink/7oyrj91504884412.jpg,light rum|triple sec|lime juice|sugar|cherry|ice,6,"- 1 1/2 oz Rum bianco
+- 1 tblsp Triple sec
+- 1 1/2 oz Succo di lime
+- 1 tsp Zucchero
+- 1 Ciliegia
+- 1 cup crushed Ghiaccio"
+Fruit Flip-Flop,Other / Unknown,Non alcoholic,Highball Glass,"Mettere tutti gli ingredienti nella caraffa del frullatore - coprire e montare a velocità media fino a quando non sono ben amalgamati.Versare in un bicchiere alto, 2 medi o 3 piccoli e bere.",https://www.thecocktaildb.com/images/media/drink/nfdx6p1484430633.jpg,yoghurt|fruit juice,2,"- 1 cup Yoghurt
+- 1 cup Fruit juice"
+Flying Scotchman,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/q53l911582482518.jpg,scotch|sweet vermouth|bitters|sugar syrup,4,"- 1 oz Scotch
+- 1 oz Vermouth rosso
+- 1 dash Bitters
+- 1/4 tsp Sciroppo di zucchero"
+French Connection,Ordinary Drink,Alcoholic,Old-fashioned glass,"Unisci gin, zucchero e succo di limone in uno shaker pieno di ghiaccio.
+Shakerare energicamente e filtrare in una coppa da champagne ghiacciata.
+Rabboccare il bicchiere con lo champagne.
+Mescola delicatamente.",https://www.thecocktaildb.com/images/media/drink/zaqa381504368758.jpg,cognac|amaretto,2,"- 1 1/2 oz Cognac
+- 3/4 oz Amaretto"
+Flaming Dr. Pepper,Shot,Alcoholic,Collins Glass,"Aggiungi Amaretto, Bacardi e vodka.Mescolare il Dr. Pepper e la birra",https://www.thecocktaildb.com/images/media/drink/d30z931503565384.jpg,amaretto|vodka|151 proof rum|dr. pepper|beer,5,"- 1 oz Amaretto
+- 1 oz Vodka
+- 1 oz Bacardi 151 proof rum
+- 1 oz Dr. Pepper
+- 1 oz Birra"
+Flaming Lamborghini,Cocktail,Alcoholic,Cocktail glass,"Versare la Sambuca e la Kahlua nel bicchiere da cocktail e dare una cannuccia al bevitore.
+Versare il Baileys e il Blue Curacao in due bicchierini separati su entrambi i lati del bicchiere da cocktail.
+Accendi la miscela nel bicchiere da cocktail e inizia a bere attraverso la cannuccia (questa bevanda dovrebbe essere bevuta in una volta sola), mentre il fondo del bicchiere viene raggiunto spegni il fuoco versando il Baileys e il Blue Curacao nel bicchiere da cocktail",https://www.thecocktaildb.com/images/media/drink/yywpss1461866587.jpg,kahlua|sambuca|blue curacao|baileys irish cream,4,"- 1 oz Kahlua
+- 1 oz Sambuca
+- 1 oz Blue Curacao
+- 1 oz Baileys irish cream"
+Flander's Flake-Out,Ordinary Drink,Alcoholic,Collins Glass,Versa in un bicchiere tutti gli ingredienti. Agitare bene,https://www.thecocktaildb.com/images/media/drink/sqvqrx1461866705.jpg,sambuca|sarsaparilla,2,"- 1/4 glass Sambuca
+- 3/4 glass Sarsaparilla"
+Frozen Mint Daiquiri,Ordinary Drink,Alcoholic,Old-fashioned glass,"Unire tutti gli ingredienti (tranne la ciliegia) in un frullatore elettrico e frullare a bassa velocità per cinque secondi, quindi frullare ad alta velocità fino a quando non si rassoda.Versare il contenuto in una flûte da champagne, guarnire con la ciliegia e servire.",https://www.thecocktaildb.com/images/media/drink/jrhn1q1504884469.jpg,light rum|lime juice|mint|sugar,4,"- 2 oz Rum bianco
+- 1 tblsp Succo di lime
+- 6 Menta
+- 1 tsp Zucchero"
+Frozen Pineapple Daiquiri,Ordinary Drink,Alcoholic,Cocktail Glass,Unisci tutti gli ingredienti con 1 tazza di ghiaccio tritato in un frullatore elettrico. Frullare a bassa velocità per un breve periodo di tempo.Versare in un bicchiere vecchio stile e servire.,https://www.thecocktaildb.com/images/media/drink/k3aecd1582481679.jpg,light rum|pineapple|lime juice|sugar,4,"- 1 1/2 oz Rum bianco
+- 4 chunks Pineapple
+- 1 tblsp Succo di lime
+- 1/2 tsp Zucchero"
+GG,Ordinary Drink,Optional alcohol,Collins Glass,"Versare il liquore Galliano su ghiaccio.
+Riempi il resto del bicchiere con ginger ale e questo è tutto.
+Ora hai il tuo GG personale.",https://www.thecocktaildb.com/images/media/drink/vyxwut1468875960.jpg,galliano|ginger ale|ice,3,"- 2 1/2 shots Galliano
+- Ginger ale
+- Ghiaccio"
+Gimlet,Cocktail,Alcoholic,Martini Glass,"Aggiungere tutti gli ingredienti in uno shaker e riempire di ghiaccio, shakerare e filtrare in una coppetta da cocktail ghiacciata o in un bicchiere riempito con ghiaccio fresco.",https://www.thecocktaildb.com/images/media/drink/3xgldt1513707271.jpg,gin|lime juice|sugar syrup|lime,4,"- 2 1/2 oz Gin
+- 1/2 oz Succo di lime
+- 1/2 oz Sciroppo di zucchero
+- 1 Lime"
+Godchild,Ordinary Drink,Alcoholic,Champagne flute,"Shakerare bene tutti gli ingredienti con ghiaccio tritato, filtrare in un flute da champagne e servire.",https://www.thecocktaildb.com/images/media/drink/m5nhtr1504820829.jpg,vodka|amaretto|heavy cream,3,"- 1 oz Vodka
+- 1 oz Amaretto
+- 1 oz Panna"
+Gin Fizz,Ordinary Drink,Alcoholic,Highball glass,"Shakerare tutti gli ingredienti con cubetti di ghiaccio, tranne l'acqua gassata. Versare nel bicchiere. Completare con acqua gassata.",https://www.thecocktaildb.com/images/media/drink/drtihp1606768397.jpg,gin|lemon|powdered sugar|carbonated water,4,"- 2 oz Gin
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- Carbonated water"
+Gin Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unisci il gin, il succo di limone e lo zucchero.Filtrare in un bicchiere e guarnire con la fetta d'arancia e la ciliegia.Agitare bene.",https://www.thecocktaildb.com/images/media/drink/noxp7e1606769224.jpg,gin|lemon juice|sugar|orange|maraschino cherry,5,"- 2 oz Gin
+- 1 oz Succo di limone
+- 1/2 tsp superfine Zucchero
+- 1 Arancia
+- 1 Ciliegia al maraschino"
+Gagliardo,Cocktail,Alcoholic,Cocktail glass,"Shakerare bene e servire in una coppetta da cocktail.Questo è un cocktail casalingo dell'American / Internet Bar del Pozzo, Pavia, Italia.",https://www.thecocktaildb.com/images/media/drink/lyloe91487602877.jpg,peach vodka|lemon juice|galliano|sirup of roses,4,"- 5 parts Peach Vodka
+- 3 parts Succo di limone
+- 1 part Galliano
+- 1 part Sirup of roses"
+Godmother,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare la vodka e l'amaretto in un bicchiere vecchio stile con ghiaccio e servire.,https://www.thecocktaildb.com/images/media/drink/quksqg1582582597.jpg,vodka|amaretto,2,"- 1 1/2 oz Vodka
+- 3/4 oz Amaretto"
+Godfather,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare tutti gli ingredienti direttamente nel bicchiere vecchio stile riempito di cubetti di ghiaccio. Mescola delicatamente.,https://www.thecocktaildb.com/images/media/drink/e5zgao1582582378.jpg,scotch|amaretto,2,"- 1 1/2 oz Scotch
+- 3/4 oz Amaretto"
+Gluehwein,Punch / Party Drink,Optional alcohol,Irish coffee cup,"Far bollire lo zucchero e le spezie in acqua, lasciare in acqua per 30 minuti.
+Filtrate l'acqua speziata e mescolatela con il vino.
+Riscaldare lentamente fino a raggiungere la temperatura di ebollizione.
+(Per rimuovere l'alcol, lascialo bollire per un po '.) Puoi aggiungere succo di limone o arancia a piacere.
+Servire in tazza di caffè irlandese.",https://www.thecocktaildb.com/images/media/drink/vuxwvt1468875418.jpg,red wine|water|sugar|cinnamon|cloves|lemon peel,6,"- 1 L Vino rosso
+- 125 ml Acqua
+- 60 gr Zucchero
+- 1 Cannella
+- 3 Cloves
+- 1 tblsp Scorza di limone"
+Gin Tonic,Cocktail,Alcoholic,Highball glass,"Colmate un bicchiere highball di ghiaccio, versate il gin, colmate con acqua tonica e spremete uno spicchio di limone e guarnite con una fetta di limone.",https://www.thecocktaildb.com/images/media/drink/qcgz0t1643821443.jpg,gin|tonic water|lemon peel|ice,4,"- 4 cl Gin
+- 10 cl Acqua tonica
+- 1 Slice Scorza di limone
+- cubes Ghiaccio"
+Gin Toddy,Ordinary Drink,Alcoholic,Old-fashioned glass,"Mescolare lo zucchero a velo e l'acqua in un bicchiere vecchio stile. Aggiungi il gin e un cubetto di ghiaccio. Mescolare, aggiungere la scorza di limone e servire.",https://www.thecocktaildb.com/images/media/drink/jxstwf1582582101.jpg,gin|water|powdered sugar|lemon peel,4,"- 2 oz Gin
+- 2 tsp Acqua
+- 1/2 tsp Zucchero a velo
+- 1 twist of Scorza di limone"
+Gin Smash,Ordinary Drink,Alcoholic,Old-fashioned glass,"Pestare lo zucchero con acqua gassata e rametti di menta in un bicchiere vecchio stile.Aggiungi il gin e 1 cubetto di ghiaccio.Mescolate, aggiungete la fetta d'arancia e la ciliegia e servite.",https://www.thecocktaildb.com/images/media/drink/iprva61606768774.jpg,gin|carbonated water|sugar|mint|orange|cherry,6,"- 2 oz Gin
+- 1 oz Carbonated water
+- 1 cube Zucchero
+- 4 Menta
+- 1 slice Arancia
+- 1 Ciliegia"
+Gin Daisy,Ordinary Drink,Alcoholic,Old-fashioned glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire il vino, il succo di limone, lo zucchero e la granatina.Versare in un bicchiere vecchio stile e guarnire con la ciliegia e la fetta d'arancia.Agitare bene.",https://www.thecocktaildb.com/images/media/drink/z6e22f1582581155.jpg,gin|lemon juice|sugar|grenadine|maraschino cherry|orange,6,"- 2 oz Gin
+- 1 oz Succo di limone
+- 1/2 tsp superfine Zucchero
+- 1/2 tsp Granatina
+- 1 Ciliegia al maraschino
+- 1 Arancia"
+Gin Lemon,Cocktail,Alcoholic,Highball glass,"Per la preparazione del gin lemon non vi servirà lo shaker. Riempite il tumbler con il ghiaccio, versateci sopra il gin e la limonata. Mescolate delicatamente e decorate con una fetta di limone. Chi preferisce potrà aggiungere anche qualche fogliolina di menta. Il vostro gin lemon è pronto per essere servito.",https://www.thecocktaildb.com/images/media/drink/6gdohq1681212476.jpg,gin|lemon juice|lemon peel|ice,4,"- 6 cl Gin
+- 8 cl Succo di limone
+- 1 Slice Scorza di limone
+- cubes Ghiaccio"
+Gin Sling,Ordinary Drink,Alcoholic,Old-fashioned glass,Sciogliere lo zucchero a velo in una miscela di acqua e succo di limone. Aggiungi il gin. Versare in un bicchiere vecchio stile con dei cubetti di ghiaccio e mescolare.Aggiungere la scorza d'arancia e servire.,https://www.thecocktaildb.com/images/media/drink/8cl9sm1582581761.jpg,gin|lemon|powdered sugar|water|orange peel,5,"- 2 oz Gin
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 tsp Acqua
+- Twist of Scorza d'arancia"
+Greyhound,Cocktail,Alcoholic,Collins glass,"Versa la vodka in un bicchiere Collins pieno di ghiaccio, aggiungi il succo di pompelmo e mescola.",https://www.thecocktaildb.com/images/media/drink/g5upn41513706732.jpg,vodka|grapefruit juice,2,"- 1 1/2 oz Vodka
+- 3 oz Succo di pompelmo"
+Gin Rickey,Cocktail,Alcoholic,Highball glass,"Riempi a metà un bicchiere alto di ghiaccio.
+Mescolare il gin e la Grenadine e versare sul ghiaccio.
+Aggiungere il succo di lime o limone e completare con acqua gassata.
+Decorare il bicchiere con lime e / o fettine di limone.",https://www.thecocktaildb.com/images/media/drink/s00d6f1504883945.jpg,gin|grenadine|lemon|soda water|lime,5,"- 2 oz Gin
+- 1 tsp Granatina
+- Juice of 1/2 Limone
+- Top up with Soda (acqua frizzante)
+- Garnish Lime"
+Gin Squirt,Ordinary Drink,Alcoholic,Highball glass,"Mescolare gin, granatina e zucchero a velo con ghiaccio e filtrare in un bicchiere highball su cubetti di ghiaccio. Riempi con acqua gassata e mescola. Decorare con i pezzi di ananas e le fragole e servire.",https://www.thecocktaildb.com/images/media/drink/xrbhz61504883702.jpg,gin|grenadine|powdered sugar|pineapple|strawberries|carbonated water,6,"- 1 1/2 oz Gin
+- 1 tsp Granatina
+- 1 tblsp Zucchero a velo
+- 3 chunks Pineapple
+- 2 Fragole
+- Carbonated water"
+Grand Blue,Ordinary Drink,Alcoholic,Old-fashioned glass,"Versare tutti gli ingredienti in un bicchiere, mescola bene.",https://www.thecocktaildb.com/images/media/drink/vsrsqu1472761749.jpg,malibu rum|peach schnapps|blue curacao|sweet and sour,4,"- 1 1/2 cl Malibu rum
+- 1 1/2 cl Liquore alla pesca
+- 1 1/2 cl Blue Curacao
+- 3 cl Sweet and sour"
+Gin Cooler,Ordinary Drink,Alcoholic,Collins glass,Mescolare lo zucchero a velo 56g e acqua gassata in un bicchiere Collins. Riempi il bicchiere di ghiaccio e aggiungi il gin. Riempi con acqua gassata e mescola. Aggiungere la scorza di limone e la spirale di arancia in modo che l'estremità della spirale penda sul bordo del vetro.,https://www.thecocktaildb.com/images/media/drink/678xt11582481163.jpg,gin|carbonated water|powdered sugar|orange spiral|lemon peel,5,"- 2 oz Gin
+- Carbonated water
+- Zucchero a velo
+- Orange spiral
+- Scorza di limone"
+Gin Swizzle,Ordinary Drink,Alcoholic,Highball glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unisci il succo di lime, lo zucchero, il gin e il bitter, agitare bene. Riempi quasi a l'orlo un bicchiere Collins con dei cubetti di ghiaccio. Mescolare fino a quando il bicchiere è ghiacciato. Filtrare la miscela nello shaker e versala nel bicchiere, infine aggiungere la soda club.",https://www.thecocktaildb.com/images/media/drink/sybce31504884026.jpg,lime juice|sugar|gin|bitters|club soda,5,"- 1 1/2 oz Succo di lime
+- 1 tsp superfine Zucchero
+- 2 oz Gin
+- 1 dash Bitters
+- 3 oz Soda (acqua frizzante)"
+Grass Skirt,Ordinary Drink,Alcoholic,Old-fashioned glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unisci il gin, il triple sec, il succo d'ananas e la granatina, versare in un bicchiere vecchio stile e guarnire con la fetta di ananas. Agitare bene",https://www.thecocktaildb.com/images/media/drink/qyvprp1473891585.jpg,gin|triple sec|pineapple juice|grenadine|pineapple,5,"- 1 1/2 oz Gin
+- 1 oz Triple sec
+- 1 oz Succo d'ananas
+- 1/2 tsp Granatina
+- 1 Pineapple"
+Grasshopper,Ordinary Drink,Alcoholic,Cocktail glass,"Versare gli ingredienti in uno shaker con ghiaccio.
+Agitare energicamente e poi filtrare in una coppetta da cocktail fredda.",https://www.thecocktaildb.com/images/media/drink/aqm9el1504369613.jpg,green creme de menthe|creme de cacao|light cream,3,"- 3/4 oz Green Creme de Menthe
+- 3/4 oz white Creme de Cacao
+- 3/4 oz Panna leggera"
+Grim Reaper,Ordinary Drink,Alcoholic,Old-fashioned glass,"Mescola Kahlua e 151 nel bicchiere.
+Aggiungi rapidamente il ghiaccio e versa la granatina sul ghiaccio per dare una sfumatura rosso ghiaccio.",https://www.thecocktaildb.com/images/media/drink/kztu161504883192.jpg,kahlua|151 proof rum|grenadine,3,"- 1 oz Kahlua
+- 1 oz Bacardi 151 proof rum
+- 1 dash Granatina"
+Gin and Soda,Cocktail,Alcoholic,Highball glass,"Versare il Gin e l'acqua di seltz in un bicchiere highball riempito di cubetti di ghiaccio.
+Mescolare bene.
+Guarnire con lo spicchio di lime.",https://www.thecocktaildb.com/images/media/drink/nzlyc81605905755.jpg,gin|soda water|lime,3,"- 2 oz Gin
+- 5 oz Soda (acqua frizzante)
+- 1/4 Lime"
+H.D.,Coffee / Tea,Alcoholic,Beer mug,"Mescolare il whisky e la crema di Baileys in un bicchiere da birra (almeno 50 cl).
+Riempi il resto del bicchiere di caffè.",https://www.thecocktaildb.com/images/media/drink/upusyu1472667977.jpg,whisky|baileys irish cream|coffee,3,"- 4 cl Whisky
+- 8 cl Baileys irish cream
+- Caffè"
+Honey Bee,Cocktail,Alcoholic,Margarita glass,Shakerare gli ingredienti con ghiaccio tritato,https://www.thecocktaildb.com/images/media/drink/vu8l7t1582475673.jpg,white rum|honey|lemon juice,3,"- 6 cl Rum bianco
+- 2 cl Miele
+- 2 cl Succo di limone"
+Hot Toddy,Cocktail,Alcoholic,Irish coffee cup,"PASSO 1
+Sbatti il whisky e il miele insieme e dividi in 2 bicchieri. Aggiungere metà della stecca di cannella a ciascuna, quindi rabboccare con 200 ml di acqua bollente.
+
+PASSO 2
+Aggiungi una spruzzata di succo di limone a ciascuno, quindi assaggia e aggiungi altro a tua preferenza. Terminate ciascuna con una fetta di limone, guarnire con uno spicchio, e servite subito.",https://www.thecocktaildb.com/images/media/drink/ggx0lv1613942306.jpg,whiskey|honey|cinnamon|lemon|cloves,5,"- 50 ml Whiskey
+- 15 ml Miele
+- 1 Cannella
+- 1 Limone
+- 2 Cloves"
+Herbal flame,Coffee / Tea,Alcoholic,Mason jar,"Versa Hot Damn 100 sul fondo di un barattolo o di un bicchiere normale.
+Riempi il resto del bicchiere con tè dolce.
+Mescola con un cucchiaio, una cannuccia o, meglio ancora, una stecca di cannella e lasciala dentro.",https://www.thecocktaildb.com/images/media/drink/rrstxv1441246184.jpg,hot damn|tea,2,"- 5 shots Hot Damn
+- very sweet Tea"
+Horse's Neck,Ordinary Drink,Alcoholic,Highball glass,"Versare brandy e ginger ale direttamente in un bicchiere highball con cubetti di ghiaccio.
+Mescola delicatamente.
+Guarnire con la scorza di limone.
+Se lo desideri, aggiungi un pizzico di Angostura Bitter.",https://www.thecocktaildb.com/images/media/drink/006k4e1504370092.jpg,lemon peel|brandy|ginger ale|bitters,4,"- 1 long strip Scorza di limone
+- 2 oz Brandy
+- 5 oz Ginger ale
+- 2 dashes Bitters"
+Happy Skipper,Ordinary Drink,Alcoholic,Highball glass,"Versare il rum speziato di Captain Morgan sul ghiaccio, riempire il bicchiere con Ginger Ale. Guarnire con il lime. Chiamato per il riferimento a Gilligan's Island (""Il capitano"" * in * ""Ginger"" è uno skipper felice!)",https://www.thecocktaildb.com/images/media/drink/42w2g41487602448.jpg,spiced rum|ginger ale|lime|ice,4,"- 1 1/2 cl Rum speziato
+- Ginger ale
+- Lime
+- Ghiaccio"
+Hunter's Moon,Cocktail,Alcoholic,Balloon Glass,"Mettere il Bombay Sapphire, il Martini Bianco, lo sciroppo di zucchero e le more in uno shaker con molto ghiaccio e agitare energicamente prima di versare in un bicchiere a palloncino, rabboccare con limonata e guarnire con uno spicchio di arancia.",https://www.thecocktaildb.com/images/media/drink/t0iugg1509556712.jpg,vermouth|maraschino cherry|sugar syrup|lemonade|blackberries,5,"- 25 ml Vermouth
+- 15 ml Ciliegia al maraschino
+- 10 ml Sciroppo di zucchero
+- 100 ml Lemonade
+- 2 Blackberries"
+Halloween Punch,Punch / Party Drink,Alcoholic,Punch bowl,"Versare il succo di ciliegia, la buccia d'arancia, il peperoncino, i bastoncini di cannella, i chiodi di garofano e lo zenzero in una grande casseruola. Cuocere a fuoco lento per 5 minuti, quindi spegnere il fuoco. Raffreddare per almeno 4 ore o fino a 2 giorni: più a lungo lo lasci, più intensi sono i sapori. Se servi ai bambini piccoli, togli il peperoncino dopo alcune ore.
+
+Quando sei pronto per servire, versa il succo in una caraffa. Servire in bottiglie o bicchieri di vetro e inserire una cannuccia in ciascuno. Se stai aggiungendo la vodka, fallo in questa fase. Fai ciondolare una zanna dolce da ogni bicchiere.",https://www.thecocktaildb.com/images/media/drink/7hcgyj1571687671.jpg,cherry juice|orange peel|red chili flakes|cloves|ginger|vodka,6,"- 1 bottle Cherry Juice
+- 3 Scorza d'arancia
+- 1 Red Chili Flakes
+- 10 Cloves
+- 6 Zenzero
+- 20 cl Vodka"
+Havana Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Agitare bene.Filtrare in un bicchiere da cocktail.",https://www.thecocktaildb.com/images/media/drink/59splc1504882899.jpg,light rum|pineapple juice|lemon juice,3,"- 1 oz Rum bianco
+- 1 oz Succo d'ananas
+- 1 tsp Succo di limone"
+Holloween Punch,Punch / Party Drink,Non alcoholic,Punch bowl,"Prendi un mazzetto di succo d'uva e un po 'di roba frizzante (club soda, ginger ale, sprite, qualunque cosa).
+Mescolali in una ciotola da punch.
+Prendi il sorbetto all'arancia e il sorbetto al lime.
+Estrarre le palette e farle galleggiare nel punch, lasciarle sciogliere un po 'in modo che una pellicola sgradevole si diffonda su tutta la parte superiore del punch ma ci siano ancora delle ""bolle"" sotto forma di palline di sorbetto.
+Sembra orribile, ha un buon sapore.",https://www.thecocktaildb.com/images/media/drink/lfeoe41504888925.jpg,grape juice|carbonated soft drink|sherbet,3,"- Grape juice
+- , orange Carbonated soft drink
+- Sherbet
+- Sherbet"
+Homemade Kahlua,Homemade Liqueur,Alcoholic,Collins Glass,"Sciogliere lo zucchero in 2 tazze di acqua bollente e aggiungere lo sciroppo di mais.
+Sciogliere il caffè solubile nell'acqua rimasta.
+Versare lo sciroppo e il caffè in una brocca da un gallone.
+Lascialo raffreddare.
+Aggiungere la vodka e la vaniglia quando sono fredde.
+Per il miglior risultato lasciare ""maturare"" la miscela per 4-5 settimane.",https://www.thecocktaildb.com/images/media/drink/uwtsst1441254025.jpg,sugar|corn syrup|coffee|vanilla extract|water|vodka,6,"- 2 1/2 cups Zucchero
+- 1 cup Corn syrup
+- 1 1/2 oz instant Caffè
+- 2 oz Vanilla extract
+- 3 cups boiling Acqua
+- 1 fifth Vodka"
+Hot Creamy Bush,Coffee / Tea,Alcoholic,Irish coffee cup,Unisci tutti gli ingredienti in un bicchiere,https://www.thecocktaildb.com/images/media/drink/spvrtp1472668037.jpg,irish whiskey|baileys irish cream|coffee,3,"- 1 shot Irish whiskey
+- 3/4 shot Baileys irish cream
+- 6 oz hot Caffè"
+Harvey Wallbanger,Ordinary Drink,Alcoholic,Collins glass,"Mescolare la vodka e il succo d'arancia con ghiaccio nel bicchiere, successivamente versa nel drink il Galliano. Guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/7os4gs1606854357.jpg,vodka|galliano|orange juice,3,"- 1 oz Vodka
+- 1/2 oz Galliano
+- 4 oz Succo d'arancia"
+Hawaiian Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/ujoh9x1504882987.jpg,gin|triple sec|pineapple juice,3,"- 2 oz Gin
+- 1/2 oz Triple sec
+- 1 tblsp Succo d'ananas"
+Hemingway Special,Ordinary Drink,Alcoholic,Cocktail glass,"Versare tutti gli ingredienti in uno shaker con ghiaccio.
+Agita.",https://www.thecocktaildb.com/images/media/drink/jfcvps1504369888.jpg,rum|grapefruit juice|maraschino liqueur|lime juice,4,"- 12 parts Rum
+- 8 parts Succo di pompelmo
+- 3 parts Maraschino Liqueur
+- 3 parts Succo di lime"
+Highland Fling Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,Mescolare tutti gli ingredienti (eccetto l'oliva) con ghiaccio e filtrare in una coppetta da cocktail.Aggiungere l'oliva e servire.,https://www.thecocktaildb.com/images/media/drink/0bkwca1492975553.jpg,scotch|sweet vermouth|orange bitters|olive,4,"- 1 1/2 oz Scotch
+- 3/4 oz Vermouth rosso
+- 2 dashes Orange bitters
+- 1 Oliva"
+Hot Chocolate to Die for,Cocoa,Non alcoholic,Coffee mug,"Sciogliere il cioccolato, il burro e la vaniglia a bagnomaria.Quando risulterà liscio aggiungere la panna.",https://www.thecocktaildb.com/images/media/drink/0lrmjp1487603166.jpg,chocolate|butter|vanilla extract|half-and-half|marshmallows,5,"- 12 oz fine Chocolate
+- 1 tsp Butter
+- 1/2 tsp Vanilla extract
+- 1 cup Half-and-half
+- mini Marshmallows"
+Ipamena,Ordinary Drink,Non alcoholic,Wine Glass,"Tagliare a pezzi mezzo lime, metterlo in uno shaker, aggiungere lo zucchero e schiacciare.
+Misurate il succo di frutto della passione, aggiungetelo allo shaker e riempitelo con cubetti di ghiaccio.
+Chiudi lo shaker e agita energicamente.
+Versare il liquido in un bicchiere, rabboccare con ginger ale, mescolare con un cucchiaino e poi guarnire il bordo del bicchiere con una fetta di lime",https://www.thecocktaildb.com/images/media/drink/yswuwp1469090992.jpg,lime|brown sugar|passion fruit juice|ginger ale|ice,5,"- ½ Lime
+- 2 tsp Zucchero di canna
+- 4 cl Passion fruit juice
+- top up with Ginger ale
+- fill Ghiaccio"
+Ice Pick,Ordinary Drink,Alcoholic,Collins Glass,"Metti la vodka in un bicchiere con del tè freddo.
+Mescolare il limone a piacere.",https://www.thecocktaildb.com/images/media/drink/ypsrqp1469091726.jpg,vodka|iced tea|lemon juice,3,"- 1 1/2 oz Vodka
+- 6 oz Iced tea
+- to taste Succo di limone"
+Iced Coffee,Coffee / Tea,Non alcoholic,Coffee mug,Mescolare fino a quando il caffè e lo zucchero si saranno sciolti. Aggiungi il latte. Agitare bene. L'uso di un frullatore o di un frullato produce una bevanda molto schiumosa. Servito in tazza da caffè.,https://www.thecocktaildb.com/images/media/drink/ytprxy1454513855.jpg,coffee|sugar|water|milk,4,"- 1/4 cup instant Caffè
+- 1/4 cup Zucchero
+- 1/4 cup hot Acqua
+- 4 cups cold Latte"
+Irish Cream,Homemade Liqueur,Alcoholic,Irish coffee cup,"Mescola tutti gli ingredienti in un frullatore fino a ottenere un composto omogeneo.
+Da tenere in frigorifero. Servire con ghiaccio o miscelato in cocktail, agitando prima di ogni utilizzo",https://www.thecocktaildb.com/images/media/drink/90etyl1504884699.jpg,scotch|half-and-half|condensed milk|coconut syrup|chocolate syrup,5,"- 1 cup Scotch
+- 1 1/4 cup Half-and-half
+- 1 can sweetened Condensed milk
+- 3 drops Coconut syrup
+- 1 tblsp Chocolate syrup"
+Irish Coffee,Coffee / Tea,Alcoholic,Irish coffee cup,"Riscaldare il caffè, il whisky e lo zucchero; non bollire. Versare nel bicchiere e ricoprire con la panna; servito caldo.",https://www.thecocktaildb.com/images/media/drink/sywsqw1439906999.jpg,irish whiskey|coffee|sugar|whipped cream,4,"- 1 1/2 oz Irish whiskey
+- 8 oz Caffè
+- 1 tsp Zucchero
+- 1 tblsp Whipped cream"
+Irish Spring,Ordinary Drink,Alcoholic,Collins glass,"Versare tutti gli ingredienti (tranne la fetta d'arancia e la ciliegia) in un bicchiere Collins con cubetti di ghiaccio. Guarnire con la fetta d'arancia, aggiungere la ciliegina sulla torta e servire.",https://www.thecocktaildb.com/images/media/drink/sot8v41504884783.jpg,irish whiskey|peach brandy|orange juice|sweet and sour|orange|cherry,6,"- 1 oz Irish whiskey
+- 1/2 oz Peach brandy
+- 1 oz Succo d'arancia
+- 1 oz Sweet and sour
+- 1 slice Arancia
+- 1 Ciliegia"
+Imperial Fizz,Ordinary Drink,Alcoholic,Highball glass,"Shakerare tutti gli ingredienti (eccetto l'acqua gassata) con ghiaccio e filtrare in un bicchiere highball su due cubetti di ghiaccio. Riempi con acqua gassata, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/zj1usl1504884548.jpg,light rum|blended whiskey|lemon|powdered sugar|carbonated water,5,"- 1/2 oz Rum bianco
+- 1 1/2 oz Blended whiskey
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- Carbonated water"
+Irish Russian,Beer,Alcoholic,Highball glass,"Aggiungere gli ingredienti nell'ordine indicato
+Bisogna fare attenzione quando si aggiunge la Guinness per evitare un eccesso di schiuma.
+Non aggiungere ghiaccio.",https://www.thecocktaildb.com/images/media/drink/swqurw1454512730.jpg,vodka|kahlua|coca-cola|guinness stout,4,"- 1 shot Vodka
+- 1 shot Kahlua
+- 1 dash Coca-Cola
+- Fill with Guinness stout"
+Imperial Cocktail,Cocktail,Alcoholic,Cocktail glass,Shakerare con ghiaccio e filtrare nella coppetta da cocktail.,https://www.thecocktaildb.com/images/media/drink/bcsj2e1487603625.jpg,lime juice|gin|aperol,3,"- 4 cl Succo di lime
+- 2 cl Gin
+- 4 cl Aperol"
+Iced Coffee Fillip,Coffee / Tea,Alcoholic,Coffee mug,Mescolare insieme in una tazza da caffè e raffreddare prima di servire.,https://www.thecocktaildb.com/images/media/drink/sxtxrp1454514223.jpg,kahlua|coffee,2,"- 2 tsp Kahlua
+- Strong cold Caffè"
+Irish Curdling Cow,Cocktail,Alcoholic,Highball glass,"Versare Irish Cream, Vodka e Bourbon in un bicchiere.
+Aggiungere un po’ di ghiaccio e mescolare il succo d'arancia.",https://www.thecocktaildb.com/images/media/drink/yrhutv1503563730.jpg,baileys irish cream|bourbon|vodka|orange juice,4,"- 3/4 oz Baileys irish cream
+- 3/4 oz Bourbon
+- 3/4 oz Vodka
+- 2-3 oz Succo d'arancia"
+Jam Donut,Shot,Alcoholic,Shot glass,"Rivestire il bordo di un bicchierino di zucchero con lo sciroppo di zucchero per attaccare.
+Aggiungere il liquore al lampone di Chambord nel bicchierino e sovrapporre con cura la crema irlandese Baileys.",https://www.thecocktaildb.com/images/media/drink/uuytrp1474039804.jpg,baileys irish cream|chambord raspberry liqueur|sugar syrup|sugar,4,"- 2/3 oz Baileys irish cream
+- 1/3 oz Chambord raspberry liqueur
+- 1 tsp Sciroppo di zucchero
+- 2 pinches Zucchero"
+Jitterbug,Cocktail,Alcoholic,Cocktail Glass,"Bagna il biicchiere, immergere il bordo nello zucchero.
+Quindi aggiungi ghiaccio.
+Quindi aggiungi tutto il resto.
+È così semplice!",https://www.thecocktaildb.com/images/media/drink/wwqvrq1441245318.jpg,gin|vodka|grenadine|lime juice|sugar|sugar syrup|soda water,7,"- 2 jiggers Gin
+- 1 jigger Vodka
+- 3 dashes Granatina
+- 1 shot Succo di lime
+- Around rim put 1 pinch Zucchero
+- 3 dashes Sciroppo di zucchero
+- Fill to top with Soda (acqua frizzante)"
+Jackhammer,Ordinary Drink,Alcoholic,Collins Glass,"Servire con ghiaccio - Attenzione, mortale!",https://www.thecocktaildb.com/images/media/drink/9von5j1504388896.jpg,jack daniels|amaretto,2,"- 1 oz Jack Daniels
+- 1 oz Amaretto"
+Jelly Bean,Shot,Alcoholic,Cordial glass,"Mescola parti uguali in un bicchiere, gusta proprio come una gelatina!",https://www.thecocktaildb.com/images/media/drink/bglc6y1504388797.jpg,blackberry brandy|anis,2,"- 1 oz Blackberry brandy
+- 1 oz Anis"
+Jello shots,Shot,Alcoholic,Shot glass,"Fai bollire 3 tazze d'acqua e aggiungi la gelatina.
+Mescolare la gelatina e l'acqua fino a quando la gelatina è completamente sciolta.
+Aggiungere le due tazze di vodka e mescolale.
+Versare il composto in bicchierini di plastica e raffreddare fino a quando non si rassoda.",https://www.thecocktaildb.com/images/media/drink/l0smzo1504884904.jpg,vodka|jello|water,3,"- 2 cups Vodka
+- 3 packages Jello
+- 3 cups Acqua"
+Jamaica Kiss,Shake,Alcoholic,Hurricane glass,"Riempi un bicchiere con cubetti di ghiaccio.
+Aggiungi un bicchierino di Tia Maria e un bicchierino di rum chiaro giamaicano.
+Riempi il bicchiere di latte.
+Frulla fino a ottenere un composto omogeneo e servi immediatamente.",https://www.thecocktaildb.com/images/media/drink/urpvvv1441249549.jpg,coffee liqueur|light rum|ice|milk,4,"- 1 shot Coffee liqueur
+- 1 shot Jamaican Rum bianco
+- cubes Ghiaccio
+- Latte"
+John Collins,Ordinary Drink,Alcoholic,Collins glass,Versare tutti gli ingredienti direttamente nel bicchiere highball pieno di ghiaccio.Aggiungi un pizzico di Angostura bitter.Mescola delicatamente.,https://www.thecocktaildb.com/images/media/drink/0t4bv71606854479.jpg,bourbon|lemon juice|sugar|club soda|maraschino cherry|orange,6,"- 2 oz Bourbon
+- 1 oz Succo di limone
+- 1 tsp superfine Zucchero
+- 3 oz Soda (acqua frizzante)
+- 1 Ciliegia al maraschino
+- 1 Arancia"
+Japanese Fizz,Ordinary Drink,Alcoholic,Highball glass,"Shakerare tutti gli ingredienti (eccetto l'acqua gassata) con ghiaccio e filtrare in un bicchiere highball su due cubetti di ghiaccio. Riempi con acqua gassata, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/37vzv11504884831.jpg,blended whiskey|lemon|powdered sugar|port|egg white|carbonated water,6,"- 1 1/2 oz Blended whiskey
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 tblsp Port
+- 1 Albume d'uovo
+- Carbonated water"
+Jamaican Coffee,Coffee / Tea,Alcoholic,Champagne flute,"Mescola rum, caffè e acqua insieme.
+Completare con la panna montata.
+Cospargere con un pizzico di caffè ben macinato e bere con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/xqptps1441247257.jpg,rum|coffee|water|whipped cream,4,"- 1/6 glass Rum
+- 1/6 glass strong black Caffè
+- 1/2 glass cold Acqua
+- Whipped cream"
+Just a Moonmint,Shake,Non alcoholic,Highball Glass,"Mettere tutti gli ingredienti nella caraffa del frullatore - coprire e montare a velocità media fino a quando non sono ben amalgamati.Versare in un bicchiere alto, 2 medi o 3 piccoli e bere.",https://www.thecocktaildb.com/images/media/drink/znald61487604035.jpg,milk|chocolate syrup|mint syrup,3,"- 2 cups Latte
+- Chocolate syrup
+- Mint syrup"
+Jewel Of The Nile,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti. Filtrare in un bicchiere da cocktail. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/hx4nrb1504884947.jpg,gin|green chartreuse|yellow chartreuse,3,"- 1 1/2 oz Gin
+- 1/2 oz Green Chartreuse
+- 1/2 oz Yellow Chartreuse"
+Jack Rose Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/uuqqrv1439907068.jpg,apple brandy|grenadine|lime,3,"- 1 1/2 oz Apple brandy
+- 1 tsp Granatina
+- Juice of 1/2 Lime"
+Jack's Vanilla Coke,Other / Unknown,Alcoholic,Old-fashioned glass,"Dopo aver versato gli ingredienti e aver aggiunto 3-5 cubetti di ghiaccio, a piacere.
+Mescola la bevanda con un agitatore per eliminare la vaniglia dal fondo.",https://www.thecocktaildb.com/images/media/drink/kjnt7z1504793319.jpg,ice|tennessee whiskey|vanilla extract|coca-cola,4,"- 4-5 Ghiaccio
+- 2 oz Tennessee whiskey
+- 1 tsp Vanilla extract
+- 10-12 oz Coca-Cola"
+Kir,Ordinary Drink,Alcoholic,Wine Glass,"Aggiungere la crème de cassis sul fondo del bicchiere, quindi rabboccare con il vino.",https://www.thecocktaildb.com/images/media/drink/apneom1504370294.jpg,creme de cassis|champagne,2,"- 1 part Creme de Cassis
+- 5 parts Champagne"
+Karsk,Ordinary Drink,Alcoholic,Highball glass,"Metti una moneta di rame in una tazza da caffè e riempila di caffè finché non vedi più la moneta, quindi aggiungi l'alcol finché non vedi la moneta. Specialità norvegese.",https://www.thecocktaildb.com/images/media/drink/808mxk1487602471.jpg,coffee|grain alcohol,2,"- 1 part Caffè
+- 2 parts Grain alcohol"
+Kamikaze,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti insieme al ghiaccio.Filtrare nel bicchiere, guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/d7ff7u1606855412.jpg,vodka|triple sec|lime juice,3,"- 1 oz Vodka
+- 1 oz Triple sec
+- 1 oz Succo di lime"
+Kir Royale,Ordinary Drink,Alcoholic,Champagne Flute,"Versare la Creme de cassis nel bicchiere, versai sopra delicatamente lo champagne",https://www.thecocktaildb.com/images/media/drink/yt9i7n1504370388.jpg,creme de cassis|champagne,2,"- 1 part Creme de Cassis
+- 5 parts Champagne"
+Kiwi Lemon,Ordinary Drink,Alcoholic,Highball glass,"Mescolare in un bicchiere highball.
+Agitare.
+Guarnire con una fetta di kiwi.",https://www.thecocktaildb.com/images/media/drink/tpupvr1478251697.jpg,kiwi liqueur|bitter lemon|ice,3,"- 1 part Kiwi liqueur
+- 2 parts Bitter lemon
+- cubes Ghiaccio"
+Kurant Tea,Coffee / Tea,Alcoholic,Champagne flute,"Versare Absolut Kurant in una tazza da tè comodamente grande.
+Aggiungete il tè alla mela non troppo caldo (!) E, se vi piace, dello zucchero.
+Godere!",https://www.thecocktaildb.com/images/media/drink/xrsrpr1441247464.jpg,absolut kurant|tea|sugar,3,"- 4 cl Absolut Kurant
+- Turkish apple Tea
+- (if needed) Zucchero"
+Kioki Coffee,Coffee / Tea,Alcoholic,Coffee mug,Versare tutti gli ingredienti nel bicchiere. Aggiungere la panna montata in cima. Agitare.,https://www.thecocktaildb.com/images/media/drink/uppqty1441247374.jpg,kahlua|brandy|coffee,3,"- 1 oz Kahlua
+- 1/2 oz Brandy
+- Caffè"
+Kiwi Martini,Cocktail,Alcoholic,Cocktail glass,"Il kiwi martini è un cocktail a base di vodka molto divertente ed è uno dei migliori drink a base di frutta fresca. Anche se ci sono alcune ricette in giro, questa è una delle più facili ed è un martini verde assolutamente delizioso da bere.
+
+Per questa ricetta, dovrai semplicemente confondere le fette di kiwi con lo sciroppo e poi shakerarle con la vodka. È un drink che chiunque può preparare in pochi minuti ed è un cocktail perfetto per esaltare la tua vodka preferita.",https://www.thecocktaildb.com/images/media/drink/bmxmyq1630407098.jpg,kiwi|sugar syrup|vodka,3,"- 1/2 Kiwi
+- 1 tsp Sciroppo di zucchero
+- 1 1/2 oz Vodka
+- Garnish with Kiwi"
+Kiss me Quick,Ordinary Drink,Alcoholic,Highball glass,"Versare tutti gli ingredienti in un bicchiere, mescola bene.",https://www.thecocktaildb.com/images/media/drink/m7iaxu1504885119.jpg,cranberry vodka|apfelkorn|schweppes russchian|apple juice|ice,5,"- 4 cl Cranberry vodka
+- 2 cl Apfelkorn
+- 7 cl Schweppes Russchian
+- 8 cl Succo di mela
+- cubes Ghiaccio"
+Kool-Aid Shot,Shot,Alcoholic,Old-fashioned glass,"Versare in un bicchiere grande con ghiaccio e mescolare.
+Aggiungere un po 'di succo di mirtillo rosso a piacere.",https://www.thecocktaildb.com/images/media/drink/fegm621503564966.jpg,vodka|amaretto|sloe gin|triple sec|cranberry juice,5,"- 1 shot Vodka
+- 1 shot Amaretto
+- 1 shot Sloe gin
+- 1 shot Triple sec
+- Succo di mirtillo"
+Kool First Aid,Shot,Alcoholic,Shot glass,"Aggiungi Kool-Aid, successivamente aggiungi il rum.",https://www.thecocktaildb.com/images/media/drink/hfp6sv1503564824.jpg,151 proof rum|kool-aid,2,"- 2 oz light 151 proof rum
+- 1/2 tsp Tropical Kool-Aid"
+Kentucky B And B,Ordinary Drink,Alcoholic,Brandy snifter,Versare il bourbon e il benedettino in un bicchierino di brandy.,https://www.thecocktaildb.com/images/media/drink/sqxsxp1478820236.jpg,bourbon|benedictine,2,"- 2 oz Bourbon
+- 1/2 oz Benedictine"
+Kentucky Colonel,Ordinary Drink,Alcoholic,Cocktail glass,In uno shaker riempito a metà con cubetti di ghiaccio unire il courbon e il benedettino.Shakerare e filtrare in una coppetta da cocktail. Guarnire con la scorza di limone.,https://www.thecocktaildb.com/images/media/drink/utqwpu1478820348.jpg,bourbon|benedictine|lemon peel,3,"- 3 oz Bourbon
+- 1/2 oz Benedictine
+- 1 twist of Scorza di limone"
+Kool-Aid Slammer,Shot,Alcoholic,Shot glass,"Riempi prima metà del bicchierino con il kool-aid.
+Quindi mettere un tovagliolo di carta sulla parte superiore del bicchiere e versare lentamente la vodka.
+Se lo fai bene, dovresti essere in grado di vedere che i due liquidi sono separati, con la vodka sopra.
+Ora sbattilo! L'ultima cosa che assaggerai è il kool-aid.",https://www.thecocktaildb.com/images/media/drink/kugu2m1504735473.jpg,kool-aid|vodka,2,"- 1/2 oz Grape Kool-Aid
+- 1/2 oz Vodka"
+Kiwi Papaya Smoothie,Other / Unknown,Non alcoholic,Highball Glass,Getta tutto in un frullatore e liquida.,https://www.thecocktaildb.com/images/media/drink/jogv4w1487603571.jpg,kiwi|papaya,2,"- 3 Kiwi
+- 1/2 Papaya"
+Kill the cold Smoothie,Other / Unknown,Non alcoholic,Highball glass,Spremere lo zenzero e il limone e aggiungerlo all'acqua calda.Puoi aggiungere il cardamomo.,https://www.thecocktaildb.com/images/media/drink/7j1z2e1487603414.jpg,ginger|lemon|water,3,"- 1 inch Zenzero
+- 1/4 Limone
+- 1 cup hot Acqua"
+Limeade,Other / Unknown,Non alcoholic,Highball glass,In un bicchiere grande mettere il succo di lime e lo zucchero e mescolare bene. Aggiungere acqua fredda di seltz per riempire. Ripeti finché i lime o la soda non si esauriscono. Mettere le bucce di lime nel bicchiere.,https://www.thecocktaildb.com/images/media/drink/5jdp5r1487603680.jpg,lime|sugar|soda water|lime peel,4,"- Juice of 1 Lime
+- 1 tblsp Zucchero
+- (seltzer water) Soda (acqua frizzante)
+- Lime peel"
+Lunch Box,Beer,Alcoholic,Pint glass,"Riempi un bicchiere da mezzo litro quasi pieno di birra.
+Quindi riempire il resto con succo d'arancia (attenzione a non riempirlo fino in cima).
+In un bicchiere da shot versaci l'Amaretto, infine versare lo shot sul mix fatto in precedenza.",https://www.thecocktaildb.com/images/media/drink/qywpvt1454512546.jpg,beer|amaretto|orange juice,3,"- 3/4 bottle Birra
+- 1 shot Amaretto
+- 1 oz Succo d'arancia"
+Lemon Drop,Cocktail,Alcoholic,Cocktail glass,Shakerare e filtrare in un bicchiere da cocktail ghiacciato bordato di zucchero.,https://www.thecocktaildb.com/images/media/drink/mtpxgk1504373297.jpg,vodka|cointreau|lemon,3,"- 1 1/2 shot Vodka
+- 1 1/2 shot Cointreau
+- Juice of 1 wedge Limone"
+Lemon Shot,Shot,Alcoholic,Shot glass,Unisci la vodka e il succo di limone in un bicchierino. Cospargere sopra 1/2 cucchiaino di zucchero. Mettere 2 cucchiaini di zucchero in un piattino; immergere gli spicchi di limone nello zucchero. Succhia un limone zuccherato dopo aver bevuto lo shot.,https://www.thecocktaildb.com/images/media/drink/mx31hv1487602979.jpg,galliano|absolut citron|lemon|sugar|151 proof rum,5,"- 1/2 oz Galliano
+- 1/2 oz Absolut Citron
+- wedge Limone
+- Bacardi Zucchero
+- 151 proof rum"
+Long vodka,Ordinary Drink,Alcoholic,Highball glass,"Agitare un bicchiere alto con cubetti di ghiaccio e angostura, ricoprendo l'interno del bicchiere.
+Versare la vodka su questo, aggiungere 1 fetta di lime e spremere il succo dal resto, mescolare con il tonico, mescolare e voilà hai una Long Vodka",https://www.thecocktaildb.com/images/media/drink/9179i01503565212.jpg,vodka|lime|angostura bitters|tonic water|ice,5,"- 5 cl Vodka
+- 1/2 Lime
+- 4 dashes Angostura bitters
+- 1 dl Schweppes Acqua tonica
+- 4 Ghiaccio"
+Lassi Khara,Other / Unknown,Non alcoholic,Highball Glass,Frullare (frappe) nel frullatore fino a ottenere un composto spumoso.Aggiungere le foglie di curry strappate e servire freddo.,https://www.thecocktaildb.com/images/media/drink/m1suzm1487603970.jpg,yoghurt|water|salt|asafoetida,4,"- 1 cup Yoghurt
+- 2 cups cold Acqua
+- 1 tsp Sale
+- 1 pinch Asafoetida"
+Lassi Raita,Other / Unknown,Non alcoholic,Highball Glass,"Frullate insieme lo yogurt e i cubetti di ghiaccio, finché lo yogurt non diventa più liquido. Aggiungere lo zucchero a piacere. Il limone / lime è facoltativo ma gli conferisce un sapore leggermente aspro. Pizzico di sale.Invece di avere un'insalata tradizionale puoi invece preparare la raita. Raita va bene anche per l'estate.",https://www.thecocktaildb.com/images/media/drink/s4x0qj1487603933.jpg,yoghurt|ice|sugar|lime|salt,5,"- 2 cups Yoghurt
+- 4-6 Ghiaccio
+- Zucchero
+- Lime
+- Sale"
+Lemouroudji,Other / Unknown,Non alcoholic,Highball Glass,"Mettere lo zenzero grattugiato spolverato di pepe di Caienna in un pezzo di garza, annodalo e lascia che lo zenzero e il pepe di Caienna infondano l'acqua in modo che l'acqua assuma sapore (circa 15 minuti).
+Aggiungere lo zucchero e il succo di limone e mescolare bene.
+Raffredda e servi freddo. (Puoi lasciare fuori il pepe di Caienna se lo desideri). Metti in frigo, aggiusta lo zucchero se necessario e servi.",https://www.thecocktaildb.com/images/media/drink/eirmo71487603745.jpg,ginger|water|lemon|sugar|cayenne pepper,5,"- 2 pieces Zenzero
+- 1 gal Acqua
+- 1 lb Limone
+- 1 cup Zucchero
+- ground Cayenne pepper"
+Loch Lomond,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire lo scotch, il drambuie e il vermouth. Filtrare in un bicchiere da cocktail. Guarnire con la scorza di limone. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/rpvtpr1468923881.jpg,scotch|drambuie|dry vermouth|lemon peel,4,"- 2 oz Scotch
+- 1/2 oz Drambuie
+- 1/2 oz Vermouth secco
+- 1 twist of Scorza di limone"
+London Town,Ordinary Drink,Alcoholic,Cocktail glass,"In un mixing glass riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti. Filtrare in un bicchiere da cocktail. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/rpsrqv1468923507.jpg,gin|maraschino liqueur|orange bitters,3,"- 1 1/2 oz Gin
+- 1/2 oz Maraschino liqueur
+- 2 dashes Orange bitters"
+Lassi - Mango,Other / Unknown,Non alcoholic,Highball glass,Mettete il tutto in un frullatore e versateci sopra del ghiaccio tritato.Puoi anche usare altri frutti come fragole e banane.,https://www.thecocktaildb.com/images/media/drink/1bw6sd1487603816.jpg,mango|yoghurt|sugar|water,4,"- 2 Mango
+- 2 cups Yoghurt
+- 1/2 cup Zucchero
+- 1 cup iced Acqua"
+Lassi - Sweet,Other / Unknown,Non alcoholic,Highball glass,Metti tutti gli ingredienti in un frullatore e frulla fino a ottenere un composto omogeneo e spumoso. Servire freddo.,https://www.thecocktaildb.com/images/media/drink/9jeifz1487603885.jpg,yoghurt|water|sugar|salt|lemon juice,5,"- 1 cup Yoghurt
+- 2 cups cold Acqua
+- 4 tblsp Zucchero
+- pinch Sale
+- 2 tblsp Succo di limone"
+Limona Corona,Beer,Alcoholic,Beer Glass,"Apri la Corona.
+Riempi lo spazio vuoto nel collo della bottiglia con il rum.
+La bottiglia dovrebbe essere riempita fino in fondo.
+Copri la bottiglia con il pollice o il palmo della mano.
+Capovolgi la bottiglia in modo che rum e birra si mescolino.
+Capovolgi la bottiglia, drink pronto",https://www.thecocktaildb.com/images/media/drink/wwqrsw1441248662.jpg,corona|bacardi limon,2,"- 1 bottle Corona
+- 1 oz Bacardi Limon"
+Lord And Lady,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare il rum e Tia Maria in un bicchiere vecchio stile quasi pieno di cubetti di ghiaccio. Mescolare bene.,https://www.thecocktaildb.com/images/media/drink/quwrys1468923219.jpg,dark rum|tia maria,2,"- 1 1/2 oz Rum scuro
+- 1/2 oz Tia maria"
+Lady Love Fizz,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti (tranne l'acqua gassata) con ghiaccio e filtrare in un bicchiere da cocktail su due cubetti di ghiaccio. Riempite con acqua gassata, mescolate e servite.",https://www.thecocktaildb.com/images/media/drink/20d63k1504885263.jpg,gin|light cream|powdered sugar|lemon|egg white|carbonated water,6,"- 2 oz Gin
+- 2 tsp Panna leggera
+- 1 tsp Zucchero a velo
+- Juice of 1/2 Limone
+- 1 Albume d'uovo
+- Carbonated water"
+Long Island Tea,Ordinary Drink,Alcoholic,Highball glass,Unisci tutti gli ingredienti (tranne la cola) e versa il ghiaccio in un bicchiere highball. Aggiungi la spruzzata di cola per il colore. Decorare con una fetta di limone e servire.,https://www.thecocktaildb.com/images/media/drink/nkwr4c1606770558.jpg,vodka|light rum|gin|tequila|lemon|coca-cola,6,"- 1/2 oz Vodka
+- 1/2 oz Rum bianco
+- 1/2 oz Gin
+- 1/2 oz Tequila
+- Juice of 1/2 Limone
+- 1 splash Coca-Cola"
+Lone Tree Cooler,Ordinary Drink,Alcoholic,Collins glass,"Mescolare lo zucchero a velo 56g e mescola con con acqua gassata. Riempi il bicchiere di ghiaccio, aggiungi gin e vermouth e mescola. Riempi con acqua gassata e mescola di nuovo. Aggiungere la scorza di limone e la spirale d'arancia in modo che l'estremità penda sul bordo del vetro.",https://www.thecocktaildb.com/images/media/drink/wsyqry1479298485.jpg,carbonated water|gin|dry vermouth|powdered sugar|orange spiral|lemon peel,6,"- Carbonated water
+- Gin
+- Vermouth secco
+- Zucchero a velo
+- Orange spiral
+- Scorza di limone"
+Lone Tree Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/tsxpty1468923417.jpg,sweet vermouth|gin,2,"- 3/4 oz Vermouth rosso
+- 1 1/2 oz Gin"
+Lazy Coconut Paloma,Cocktail,Alcoholic,Highball glass,Mescolare il liquore al cocco (preferibilmente tequila) con il succo di pompelmo e guarnire con acqua di seltz. Versare una grossa fetta di pompelmo dentro il bicchiere.,https://www.thecocktaildb.com/images/media/drink/rytuex1598719770.jpg,coconut liqueur|grapefruit juice|soda water,3,"- 30 ml Coconut Liqueur
+- 75 ml Succo di pompelmo
+- Top Soda (acqua frizzante)"
+Long Island Iced Tea,Ordinary Drink,Alcoholic,Highball glass,"Mescolare tutto il contenuto in un bicchiere highball e mescolare delicatamente.
+Aggiungere un pizzico di Coca-Cola per la colorazione e guarnire con una scorza di limone o lime.",https://www.thecocktaildb.com/images/media/drink/wx7hsg1504370510.jpg,vodka|tequila|light rum|gin|coca-cola|lemon peel,6,"- 1/2 oz Vodka
+- 1/2 oz Tequila
+- 1/2 oz Rum bianco
+- 1/2 oz Gin
+- 1 dash Coca-Cola
+- Twist of Scorza di limone"
+Lemon Elderflower Spritzer,Cocktail,Alcoholic,Highball glass,"Versare tutti gli ingredienti sul ghiaccio, mescolare e buon appetito!",https://www.thecocktaildb.com/images/media/drink/125w0o1630407389.jpg,elderflower cordial|vodka|soda water|fresh lemon juice,4,"- 2 tsp Elderflower cordial
+- 1 shot Vodka
+- 1/3 cup Soda (acqua frizzante)
+- Top Fresh Lemon Juice"
+Lassi - A South Indian Drink,Other / Unknown,Non alcoholic,Highball Glass,"Frullare in un frullatore per 3 secondi. Lassi è una delle cose più facili da realizzare e ci sono molti modi per produrlo. Fondamentalmente, è latticello (yogurt sbattuto con acqua) e puoi scegliere quasi qualsiasi consistenza che preferisci, dalla più sottile alla più densa. Servire freddo.",https://www.thecocktaildb.com/images/media/drink/iq6scx1487603980.jpg,yoghurt|water|cumin seed|salt|mint,5,"- 1/2 cup plain Yoghurt
+- 1 1/4 cup cold Acqua
+- 1/2 tsp ground roasted Cumin seed
+- 1/4 tsp Sale
+- 1/4 tsp dried Menta"
+Melya,Coffee / Tea,Non alcoholic,Coffee mug,"Prepara l'espresso.
+In una tazza da caffè, mettete 1 cucchiaino di cacao amaro in polvere, quindi coprite un cucchiaino con del miele e versatelo nella tazza.
+Mescola mentre il caffè si prepara, questa è la parte divertente.
+Il cacao sembra ricoprire il miele senza mescolarsi, quindi si ottiene una massa polverosa e appiccicosa che sembra non si mescolerà mai.
+Versare l'espresso caldo sul miele, mescolando per scioglierlo.
+Servire con la panna.",https://www.thecocktaildb.com/images/media/drink/xwtptq1441247579.jpg,espresso|honey|cocoa powder,3,"- Espresso
+- Unsweetened Miele
+- Cocoa powder"
+Mojito,Cocktail,Alcoholic,Highball glass,"Pestare le foglie di menta con lo zucchero e il succo di lime.
+Aggiungere una spruzzata di acqua di seltz e riempi il bicchiere con ghiaccio tritato.
+Versare il rum e riempire con acqua di seltz.
+Guarnire con una fetta di lime, servire con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/metwgh1606770327.jpg,light rum|lime|sugar|mint|soda water,5,"- 2-3 oz Rum bianco
+- Juice of 1 Lime
+- 2 tsp Zucchero
+- 2-4 Menta
+- Soda (acqua frizzante)"
+Mimosa,Ordinary Drink,Alcoholic,Champagne flute,"Assicurati che entrambi gli ingredienti siano ben raffreddati, quindi mescolali nel bicchiere.
+Servire freddo.",https://www.thecocktaildb.com/images/media/drink/juhcuu1504370685.jpg,champagne|orange juice,2,"- Chilled Champagne
+- 2 oz Succo d'arancia"
+Mai Tai,Ordinary Drink,Alcoholic,Collins glass,Shakerare tutti gli ingredienti con ghiaccio.Filtrare nel bicchiere.,https://www.thecocktaildb.com/images/media/drink/twyrrp1439907470.jpg,light rum|orgeat syrup|triple sec|sweet and sour|cherry,5,"- 1 oz Rum bianco
+- 1/2 oz Orgeat syrup
+- 1/2 oz Triple sec
+- 1 1/2 oz Sweet and sour
+- 1 Ciliegia"
+Martini,Cocktail,Alcoholic,Cocktail glass,Versare tutti gli ingredienti nel mixing glass con cubetti di ghiaccio. Mescolare bene. Spremi la scorza di limone sulla bevanda o guarnisci con l'oliva.Filtrare in una coppetta da cocktail Martini ghiacciata.,https://www.thecocktaildb.com/images/media/drink/71t8581504353095.jpg,gin|dry vermouth|olive,3,"- 1 2/3 oz Gin
+- 1/3 oz Vermouth secco
+- 1 Oliva"
+Michelada,Cocktail,Alcoholic,Pint glass,"Mescola la birra con succo di pomodoro, succo di lime appena spremuto e salsa Worcestershire, salsa teriyaki, salsa di soia o salsa piccante.
+Servito in un bicchiere ghiacciato bordato di sale",https://www.thecocktaildb.com/images/media/drink/u736bd1605907086.jpg,beer|tomato juice|lime juice|hot sauce|worcestershire sauce|soy sauce,6,"- 4 oz Birra
+- 4 oz Succo di pomodoro
+- 1 tblsp Succo di lime
+- Dash Hot Sauce
+- Dash Worcestershire Sauce
+- Dash Soy Sauce"
+Manhattan,Cocktail,Alcoholic,Cocktail glass,"Mescolate su ghiaccio, filtrate in un bicchiere freddo, guarnite e servite.",https://www.thecocktaildb.com/images/media/drink/yk70e31606771240.jpg,sweet vermouth|bourbon|angostura bitters|ice|maraschino cherry|orange peel,6,"- 3/4 oz Vermouth rosso
+- 2 1/2 oz Blended Bourbon
+- dash Angostura bitters
+- 2 or 3 Ghiaccio
+- 1 Ciliegia al maraschino
+- 1 twist of Scorza d'arancia"
+Margarita,Ordinary Drink,Alcoholic,Cocktail glass,"Strofina il bordo del bicchiere con la fetta di lime per far aderire il sale.
+Avere cura di inumidire solo il bordo esterno e cospargere di sale.
+Il sale dovrebbe presentarsi alle labbra del bevitore e non mescolarsi mai al cocktail.
+Shakerare gli altri ingredienti con ghiaccio, quindi versarli delicatamente nel bicchiere.",https://www.thecocktaildb.com/images/media/drink/5noda61589575158.jpg,tequila|triple sec|lime juice|salt,4,"- 1 1/2 oz Tequila
+- 1/2 oz Triple sec
+- 1 oz Succo di lime
+- Sale"
+Mauresque,Cocktail,Alcoholic,Collins glass,"1 - Versare il Ricard (o il pastis)
+2 - Versare lo sciroppo d'orzata
+3 - Versare infine l'acqua e aggiungere cubetti di ghiaccio a piacimento.
+
+Aggiungere alla fine i cubetti di ghiaccio, altrimenti sciroppo e pastis non si amalgamano bene.",https://www.thecocktaildb.com/images/media/drink/duwfa11686236556.jpg,ricard|orgeat syrup|water,3,"- 3 cl Ricard
+- 1 cl Orgeat Syrup
+- Full Glass Acqua"
+Mint Julep,Ordinary Drink,Alcoholic,Collins glass,"In un bicchiere highball pestare delicatamente la menta, lo zucchero e l'acqua.
+Riempite il bicchiere con ghiaccio tritato, aggiungete il Bourbon e mescolate bene fino a quando il bicchiere sarà ben glassato.
+Guarnire con un rametto di menta.",https://www.thecocktaildb.com/images/media/drink/squyyq1439907312.jpg,mint|bourbon|powdered sugar|water,4,"- 4 fresh Menta
+- 2 1/2 oz Bourbon
+- 1 tsp Zucchero a velo
+- 2 tsp Acqua"
+Mudslinger,Punch / Party Drink,Alcoholic,Punch bowl,Aggiungi tutto il contenuto a una brocca grande o una ciotola da punch.Mescolare bene!,https://www.thecocktaildb.com/images/media/drink/hepk6h1504885554.jpg,southern comfort|orange juice|pepsi cola,3,"- 750 ml Southern Comfort
+- 1 L Succo d'arancia
+- 750 ml Pepsi Cola"
+Martinez 2,Cocktail,Alcoholic,Cocktail glass,"Aggiungere tutti gli ingredienti in un mixing glass e riempire di ghiaccio, mescolare fino a quando si saranno raffreddati e filtrare in un bicchiere da coupé freddo.",https://www.thecocktaildb.com/images/media/drink/fs6kiq1513708455.jpg,gin|sweet vermouth|maraschino liqueur|angostura bitters,4,"- 1 1/2 oz Gin
+- 1 1/2 oz Vermouth rosso
+- 1 tsp Maraschino Liqueur
+- 2 dashes Angostura Bitters"
+Moranguito,Shot,Alcoholic,Shot glass,"Prima metti l'assenzio, poi la tequila, poi lo sciroppo di granatina.",https://www.thecocktaildb.com/images/media/drink/urpsyq1475667335.jpg,absinthe|tequila|grenadine,3,"- 2/5 Absinthe
+- 2/5 Tequila
+- 1/5 Granatina"
+Miami Vice,Cocktail,Alcoholic,Cocktail glass,"Primo: mescola la pina colada con 75ml di rum con ghiaccio (mettere da parte).
+Secondo: mescola daiquiri con 75ml di rum con ghiaccio.
+Terzo: mentre è freddo, aggiungi il mix di pina colada e poi i daiquiri nel bicchiere (assicurandoti che non si mescolino insieme).",https://www.thecocktaildb.com/images/media/drink/qvuyqw1441208955.jpg,151 proof rum|pina colada mix|daiquiri mix,3,"- 5 oz Bacardi 151 proof rum
+- frozen Pina colada mix
+- frozen Daiquiri mix"
+Moscow Mule,Punch / Party Drink,Alcoholic,Copper Mug,"Unisci la vodka e la ginger beer in un bicchiere highball pieno di ghiaccio.
+Aggiungi il succo di lime.
+Mescola delicatamente.",https://www.thecocktaildb.com/images/media/drink/3pylqc1504370988.jpg,vodka|lime juice|ginger ale,3,"- 2 oz Vodka
+- 2 oz Succo di lime
+- 8 oz Ginger ale"
+Mulled Wine,Punch / Party Drink,Alcoholic,Collins Glass,"Fai bollire 3 tazze di acqua con, zucchero, chiodi di garofano, bastoncini di cannella e scorza di limone in una pentola di acciaio inossidabile per 10 minuti.
+Portare il vino a ""temperatura del caffè"" (NON BOLLITE) quindi aggiungere il brandy.",https://www.thecocktaildb.com/images/media/drink/iuwi6h1504735724.jpg,water|sugar|cloves|cinnamon|lemon peel|red wine|brandy,7,"- 3 cups Acqua
+- 1 cup Zucchero
+- 12 Cloves
+- 2 Cannella
+- 1 Scorza di limone
+- 750 ml Vino rosso
+- 1/4 cup Brandy"
+Masala Chai,Coffee / Tea,Non alcoholic,Coffee Mug,"Porta ad ebollizione 2 tazze d'acqua.
+Aggiungere tutti gli ingredienti e far bollire di nuovo per circa 15 secondi.
+Lascia riposare per un minuto.
+Latte caldo in una pentola.
+Filtra il tè in tazze.
+Aggiungere il latte e lo zucchero.
+Questo è tutto.",https://www.thecocktaildb.com/images/media/drink/uyrpww1441246384.jpg,water|tea|ginger|cardamom|cloves|cinnamon|black pepper|sugar|milk,9,"- 2 cups Acqua
+- 3-4 tsp Tea
+- 1 chunk dried Zenzero
+- 3-4 crushed Cardamom
+- 3 Cloves
+- 1 piece Cannella
+- 1-2 whole Black pepper
+- to taste Zucchero
+- to taste Latte"
+Munich Mule,Cocktail,Alcoholic,Highball glass,"Riempi il bicchiere di ghiaccio
+Versare il gin e il succo di lime
+Riempi il bicchiere con Ginger Beer
+Guarnire con cetriolo e fetta di lime",https://www.thecocktaildb.com/images/media/drink/rj55pl1582476101.jpg,gin|lime juice|ginger beer|cucumber|lemon,5,"- 5 cl Gin
+- 2 cl Succo di lime
+- 10 cl Ginger Beer
+- Chopped Cetriolo
+- Chopped Limone"
+Mocha-Berry,Coffee / Tea,Alcoholic,Irish coffee cup,"Versa 170gr di caffè in una tazza o in una tazza di caffè irlandese.
+Unire il mix di cacao e lo Chambord, mescolare bene e completare con la panna montata.",https://www.thecocktaildb.com/images/media/drink/vtwyyx1441246448.jpg,coffee|chambord raspberry liqueur|cocoa powder|whipped cream,4,"- 6 oz Caffè
+- 2 oz Chambord raspberry liqueur
+- 2 tblsp Cocoa powder
+- Whipped cream"
+Mango Mojito,Cocktail,Alcoholic,Jar,"Spremete il succo di 1 lime e mezzo e frullatelo con il mango per ottenere una purea omogenea.
+Tagliare il resto dei lime in quarti, quindi tagliare nuovamente ogni spicchio a metà. Metti 2 pezzi di lime in un bicchiere highball per ogni persona e aggiungi 1 cucchiaino di zucchero semolato e 5-6 foglie di menta in ogni bicchiere. Schiacciate il tutto con un pestello o con l'estremità di un mattarello per far sprigionare tutti i sapori del lime e della menta.
+Dividete la purea di mango nei bicchieri e aggiungete in ognuno 30 ml di rum bianco e una manciata di ghiaccio tritato, mescolando bene per amalgamare il tutto. Rabboccare con acqua gassata per servire e guarnire con menta extra, se lo si desidera.",https://www.thecocktaildb.com/images/media/drink/wfqmgm1630406820.jpg,lime|mango|mint|white rum|ice|soda water,6,"- 3 Lime
+- 1 Fresh Mango
+- Sprig Menta
+- 200 ml Rum bianco
+- cubes Ghiaccio
+- Top Soda (acqua frizzante)
+- Garnish with Mango"
+Mojito Extra,Cocktail,Alcoholic,Collins glass,"Metti la menta con il succo di limone in un bicchiere, schiaccia la menta con un cucchiaio, ghiaccio, rum e riempila con la soda.
+Completalo con Angostura.",https://www.thecocktaildb.com/images/media/drink/vwxrsw1478251483.jpg,mint|lemon juice|dark rum|club soda|angostura bitters,5,"- 1/2 handful Menta
+- 3 cl Succo di limone
+- 1/8 L Jamaican Rum scuro
+- 1/8 L Soda (acqua frizzante)
+- 8 drops Angostura bitters"
+Monkey Gland,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare bene sopra i cubetti di ghiaccio in uno shaker, filtrare in una coppetta da cocktail fredda.",https://www.thecocktaildb.com/images/media/drink/94psp81504350690.jpg,gin|benedictine|orange juice|grenadine,4,"- 2 oz Gin
+- 1 tsp Benedictine
+- 1/2 oz Succo d'arancia
+- 1 tsp Granatina"
+Midnight Mint,Cocktail,Alcoholic,Cocktail glass,"Se disponibile, bordare il bicchiere da cocktail con sciroppo di zucchero e immergerlo in scaglie di cioccolato o polvere.
+Aggiungi gli ingredienti in uno shaker con ghiaccio.
+Shakerare bene e filtrare in una coppetta da cocktail.",https://www.thecocktaildb.com/images/media/drink/svuvrq1441208310.jpg,baileys irish cream|white creme de menthe|cream,3,"- 1 oz Baileys irish cream
+- 3/4 oz White Creme de Menthe
+- 3/4 oz double Panna"
+Mary Pickford,Cocktail,Alcoholic,Cocktail glass,Shakerare e filtrare in una grande coppetta da cocktail fredda,https://www.thecocktaildb.com/images/media/drink/f9erqb1504350557.jpg,light rum|pineapple juice|maraschino liqueur|grenadine|maraschino cherry,5,"- 1 1/2 oz Rum bianco
+- 1 oz Succo d'ananas
+- 1/2 tsp Maraschino liqueur
+- 1/2 tsp Granatina
+- 1 Ciliegia al maraschino"
+Monkey Wrench,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare tutti gli ingredienti in un bicchiere vecchio stile quasi riempito di cubetti di ghiaccio.Mescolare bene.,https://www.thecocktaildb.com/images/media/drink/bw2noj1582473243.jpg,light rum|grapefruit juice|bitters,3,"- 1 1/2 oz Rum bianco
+- 3 oz Succo di pompelmo
+- 1 dash Bitters"
+Negroni,Ordinary Drink,Alcoholic,Old-fashioned glass,"Mescolare nel bicchiere con ghiaccio, guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/qgdu971561574065.jpg,gin|campari|sweet vermouth,3,"- 1 oz Gin
+- 1 oz Campari
+- 1 oz Vermouth rosso"
+New York Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Shakerare il whisky miscelato, il succo di limone e lo zucchero a velo con ghiaccio e filtrare in un bicchiere da whisky sour. Versare il vino in cima.Decorare con mezza fetta di limone e la ciliegia e servire.",https://www.thecocktaildb.com/images/media/drink/61wgch1504882795.jpg,blended whiskey|lemon|sugar|red wine|cherry,5,"- 2 oz Blended whiskey
+- Juice of 1/2 Limone
+- 1 tsp Zucchero
+- (Claret) Vino rosso
+- Limone
+- Ciliegia"
+Nutty Irishman,Shake,Alcoholic,Highball Glass,Servire con ghiaccio,https://www.thecocktaildb.com/images/media/drink/xspupx1441248014.jpg,baileys irish cream|frangelico|milk,3,"- 1 part Baileys irish cream
+- 1 part Frangelico
+- 1 part Latte"
+National Aquarium,Ordinary Drink,Alcoholic,Collins Glass,"Versa tutti gli ingredienti in uno shaker di ghiaccio.
+Agitare bene.
+Servire con ghiaccio.",https://www.thecocktaildb.com/images/media/drink/dlw0om1503565021.jpg,rum|vodka|gin|blue curacao|sour mix|lemon-lime soda,6,"- 1/2 oz Rum
+- 1/2 oz Vodka
+- 1/2 oz Gin
+- 1/2 oz Blue Curacao
+- 2 oz Sour mix
+- 1 splash Lemon-lime soda"
+New York Lemonade,Cocktail,Alcoholic,Cocktail glass,"Servire in una coppetta da cocktail ghiacciata.
+Limone e zucchero sul bordo.
+Mescola e filtra.",https://www.thecocktaildb.com/images/media/drink/b3n0ge1503565473.jpg,absolut citron|grand marnier|lemon juice|club soda,4,"- 2 oz Absolut Citron
+- 1 oz Grand Marnier
+- 2 oz sweetened Succo di limone
+- 1 oz Soda (acqua frizzante)"
+Nuked Hot Chocolate,Cocoa,Non alcoholic,Coffee mug,"Mescola tutti gli ingredienti con un po’ di latte (circa 3 cl. ). Riscaldare per circa 30-50 secondi.
+Mescolare fino a quando il cacao riscaldato si scioglie.
+Riempi la tazza di latte.
+Riscalda di nuovo.",https://www.thecocktaildb.com/images/media/drink/xcu6nb1487603142.jpg,cocoa powder|sugar|vanilla extract|milk,4,"- 2 tsp Cocoa powder
+- 1 tsp Zucchero
+- 1/2 tsp Vanilla extract
+- 12 oz Latte"
+Orgasm,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail fredda e servire.",https://www.thecocktaildb.com/images/media/drink/vr6kle1504886114.jpg,creme de cacao|amaretto|triple sec|vodka|light cream,5,"- 1/2 oz white Creme de Cacao
+- 1/2 oz Amaretto
+- 1/2 oz Triple sec
+- 1/2 oz Vodka
+- 1 oz Panna leggera"
+Old Pal,Cocktail,Alcoholic,Nick and Nora Glass,"Raffredda un bicchiere da cocktail.
+Aggiungere gli ingredienti in un mixing glass e riempire con 2/3 di ghiaccio.
+Mescola per circa 20 secondi.
+Filtrare nel bicchiere.
+Guarnire con una scorza di limone.",https://www.thecocktaildb.com/images/media/drink/x03td31521761009.jpg,rye whiskey|campari|dry vermouth,3,"- 2 oz Rye whiskey
+- 1 oz Campari
+- 1 oz Vermouth secco"
+Old Cuban,Cocktail,Alcoholic,Cocktail glass,"Shakerare una manciata di menta, 2 once di rum bianco, 1 oncia di sciroppo di zucchero, 1 oncia di succo di lime e 2 gocce di angostura bitter con ghiaccio. Filtrare due volte in un bicchiere e completare con 2 once di prosecco.",https://www.thecocktaildb.com/images/media/drink/eo8gfx1699022995.jpg,white rum|sugar syrup|lime juice|angostura bitters|prosecco,5,"- 2 oz Rum bianco
+- 1 oz Sciroppo di zucchero
+- 1 oz Succo di lime
+- 2 dashes Angostura Bitters
+- 2 oz Prosecco"
+Orangeade,Cocktail,Non alcoholic,Highball glass,"Mettere alcuni cubetti di ghiaccio in un grande bicchiere tumbler o highball, aggiungere il succo di limone, il succo d'arancia, lo sciroppo di zucchero e mescolare bene.Rabboccare con acqua fredda di soda, servire con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/ytsxxw1441167732.jpg,lemon juice|orange juice|sugar syrup|soda water,4,"- 5 cl Succo di limone
+- 15 cl Succo d'arancia
+- 2-3 cl Sciroppo di zucchero
+- Soda (acqua frizzante)"
+Orange Whip,Other / Unknown,Alcoholic,Collins Glass,Versare gli ingredienti sul ghiaccio e mescolare.,https://www.thecocktaildb.com/images/media/drink/ttyrxr1454514759.jpg,orange juice|rum|vodka|cream|ice,5,"- 4 oz Succo d'arancia
+- 1 oz Rum
+- 1 oz Vodka
+- 1 package Panna
+- Over Ghiaccio"
+Orange Crush,Shot,Alcoholic,Shot glass,Aggiungere tutti gli ingredienti al tumbler-Versare come uno shot,https://www.thecocktaildb.com/images/media/drink/zvoics1504885926.jpg,vodka|triple sec|orange juice,3,"- 1 oz Vodka
+- 1 oz Triple sec
+- 1 oz Succo d'arancia"
+Orange Oasis,Ordinary Drink,Alcoholic,Highball glass,"Shakerare brandy, gin e succo d'arancia con ghiaccio e filtrare in un bicchiere highball con cubetti di ghiaccio. Riempi con ginger ale, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/su1olx1582473812.jpg,cherry brandy|gin|orange juice|ginger ale,4,"- 1/2 oz Cherry brandy
+- 1 1/2 oz Gin
+- 4 oz Succo d'arancia
+- Ginger ale"
+Old Fashioned,Cocktail,Alcoholic,Old-fashioned glass,"Mettere la zolletta di zucchero nel bicchiere vecchio stile e saturare con il bitter, aggiungere un goccio di acqua naturale.
+Pestare finché non si scioglie.
+Riempi il bicchiere con cubetti di ghiaccio e aggiungi il whisky.
+Guarnire con una scorza d'arancia e una ciliegina al maraschino.",https://www.thecocktaildb.com/images/media/drink/vrwquq1478252802.jpg,bourbon|angostura bitters|sugar|water,4,"- 4.5 cL Bourbon
+- 2 dashes Angostura bitters
+- 1 cube Zucchero
+- dash Acqua"
+Oreo Mudslide,Ordinary Drink,Alcoholic,Collins Glass,"Mescola bene Vodka, Kahlua, Baileys, gelato e un oreo in un frullatore. Versare in un grande bicchiere. Guarnire con panna montata e una ciliegia.",https://www.thecocktaildb.com/images/media/drink/tpwwut1468925017.jpg,vodka|kahlua|baileys irish cream|vanilla ice-cream|oreo cookie,5,"- 1 oz Vodka
+- 1 oz Kahlua
+- 1 oz Baileys irish cream
+- 2 scoops Vanilla ice-cream
+- 1 Oreo cookie"
+Oatmeal Cookie,Cocktail,Alcoholic,Mason jar,"Mescola tutto insieme.
+È pensato per essere uno shot, ma funziona perfettamente come una bevanda per adulti con un sacco di ghiaccio.",https://www.thecocktaildb.com/images/media/drink/bsvmlg1515792693.jpg,kahlua|baileys irish cream|butterscotch schnapps|jagermeister|goldschlager,5,"- 2 parts Kahlua
+- 2 parts Baileys irish cream
+- 4 parts Butterscotch schnapps
+- 1 part Jagermeister
+- 1/2 part Goldschlager"
+Orange Push-up,Ordinary Drink,Alcoholic,Hurricane glass,"Unisci i liquori in un frullatore.
+Aggiungere mezzo misurino di ghiaccio e frullare.
+Guarnire con una bandiera di arancia e ciliegia.",https://www.thecocktaildb.com/images/media/drink/mgf0y91503565781.jpg,spiced rum|grenadine|orange juice|sour mix,4,"- 1.5 oz Rum speziato
+- 0.5 oz Granatina
+- 4 oz Succo d'arancia
+- 1 splash Sour mix"
+Orange Rosemary Collins,Cocktail,Alcoholic,Highball glass,Aggiungere gli alcolici sul fondo del bicchiere e sopra ugualmente con le bevande del mixer. Guarnire con fettine d'arancia nel bicchiere e sopra un po 'di rosmarino.,https://www.thecocktaildb.com/images/media/drink/mokcas1604179977.jpg,gin|orange juice|lemon juice|rosemary syrup|soda water|rosemary|orange peel,7,"- 1 shot Gin
+- Top Succo d'arancia
+- Top Succo di limone
+- 25 ml Rosemary Syrup
+- Top Soda (acqua frizzante)
+- Garnish with Rosemary
+- Garnish with Scorza d'arancia"
+Orange Scented Hot Chocolate,Cocoa,Non alcoholic,Coffee mug,"Unisci tutti gli ingredienti tranne l'arancia in una casseruola media.
+Mescolare a fuoco basso fino a quando il cioccolato si scioglie.
+Aumenta la fiamma e porta a ebollizione, mescolando spesso.
+Spegni il fuoco e frulla fino a renderle leggermente spumose.
+Accendi il fuoco e riporta a bollore.
+Spegni il fuoco, sbattere fino a quando non diventa spumoso.
+Scartare la buccia d'arancia.
+(Può essere preparato 2 ore prima. Lasciar riposare a temperatura ambiente. Prima di servire, portate appena ad ebollizione, spegnete il fuoco e frullate fino a quando non sarà spumoso) Versare la cioccolata calda nelle tazze da caffè. Per 2 porzioni.",https://www.thecocktaildb.com/images/media/drink/hdzwrh1487603131.jpg,milk|chocolate|orange peel|espresso|nutmeg,5,"- 2 cups Latte
+- 4 oz chopped bittersweet or semi-sweet Chocolate
+- 3 2-inch strips Scorza d'arancia
+- 1/2 tsp instant Espresso
+- 1/8 tsp ground Nutmeg"
+Owen's Grandmother's Revenge,Ordinary Drink,Alcoholic,Highball glass,Aggiungere gli ingredienti e mescola nel frullatore.,https://www.thecocktaildb.com/images/media/drink/0wt4uo1503565321.jpg,whiskey|beer|lemonade|ice,4,"- 12 oz Whiskey
+- 12 oz Birra
+- 12 oz frozen Lemonade
+- 1 cup crushed Ghiaccio"
+Paloma,Cocktail,Alcoholic,Collins glass,Mescolate e servite con ghiaccio.,https://www.thecocktaildb.com/images/media/drink/samm5j1513706393.jpg,grape soda|tequila,2,"- 3 oz Grape Soda
+- 1 1/2 oz Tequila"
+Paradise,Ordinary Drink,Alcoholic,Cocktail glass,Shakerare tutti gli ingredienti insieme al ghiaccio. Filtrare nella coppetta da cocktail e servire freddo.,https://www.thecocktaildb.com/images/media/drink/ejozd71504351060.jpg,gin|apricot brandy|orange juice,3,"- 7 parts Gin
+- 4 parts Apricot Brandy
+- 3 parts Succo d'arancia"
+Pink Gin,Ordinary Drink,Alcoholic,White wine glass,"Distribuire nei bicchieri i cubetti di ghiaccio, i lamponi, il pepe e il gin e versare l’acqua tonica.",https://www.thecocktaildb.com/images/media/drink/qyr51e1504888618.jpg,bitters|gin,2,"- 3 dashes Bitters
+- 2 oz Gin"
+Pegu Club,Cocktail,Alcoholic,Cocktail glass,"Agitare, filtrare, su un bicchiere da cocktail",https://www.thecocktaildb.com/images/media/drink/jfkemm1513703902.jpg,gin|orange curacao|lime juice|angostura bitters|orange bitters,5,"- 1 1/2 oz Gin
+- 3/4 oz Orange Curacao
+- 3/4 oz Succo di lime
+- 1 dash Angostura Bitters
+- 1 dash Orange Bitters"
+Pink Lady,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/5ia6j21504887829.jpg,gin|grenadine|light cream|egg white,4,"- 1 1/2 oz Gin
+- 1 tsp Granatina
+- 1 tsp Panna leggera
+- 1 Albume d'uovo"
+Pink Moon,Cocktail,Alcoholic,Whiskey Glass,"Shakerare lentamente nello shaker con ghiaccio, filtrare in un bicchiere da whisky quadrato. Completare con ghiaccio fresco. Aggiungere le more per guarnire. Aggiungi fiori e una foglia verde per un look speciale!",https://www.thecocktaildb.com/images/media/drink/lnjoc81619696191.jpg,gin|coconut liqueur|elderflower cordial|lime juice|blackberries,5,"- 1 shot Gin
+- 1 shot Coconut Liqueur
+- 25 ml Elderflower cordial
+- 30 ml Succo di lime
+- Garnish with Blackberries"
+Penicillin,Cocktail,Alcoholic,Old-fashioned glass,"Shakerare Scotch Blended, succo di limone, sciroppo di miele e sciroppo di zenzero con ghiaccio.
+Filtrare con del ghiaccio in un bicchiere freddo.
+Versa sopra il bicchiere uno scotch fumoso (assicurati di usare uno scotch affumicato come un single malt di Islay).
+Guarnire con lo zenzero candito.",https://www.thecocktaildb.com/images/media/drink/hc9b1a1521853096.jpg,blended scotch|lemon juice|honey syrup|ginger syrup|islay single malt scotch,5,"- 2 oz Blended Scotch
+- 3/4 oz Succo di limone
+- 2 tsp Honey syrup
+- 2 tsp Ginger Syrup
+- 1/4 oz Islay single malt Scotch"
+Pisco Sour,Cocktail,Alcoholic,Cocktail glass,"Shakerare vigorosamente e filtrare il contenuto in uno shaker con cubetti di ghiaccio, quindi versare in un bicchiere e guarnire con bitter.",https://www.thecocktaildb.com/images/media/drink/tsssur1439907622.jpg,pisco|lemon juice|sugar|ice|egg white,5,"- 2 oz Pisco
+- 1 oz Succo di limone
+- 1-2 tblsp Zucchero
+- 1 Ghiaccio
+- Albume d'uovo"
+Porto flip,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare gli ingredienti insieme in un mixer con ghiaccio.
+Filtrare nel bicchiere, guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/64x5j41504351518.jpg,brandy|port|egg yolk,3,"- 3 parts Brandy
+- 9 parts Port
+- 2 parts Egg Yolk"
+Pina Colada,Ordinary Drink,Alcoholic,Collins glass,"Mescolare con ghiaccio tritato in un frullatore fino a che liscio.
+Versare in un bicchiere freddo, guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/upgsue1668419912.jpg,light rum|coconut milk|pineapple,3,"- 3 oz Rum bianco
+- 3 tblsp Latte di cocco
+- 3 tblsp Pineapple"
+Pink Penocha,Punch / Party Drink,Alcoholic,Punch bowl,"mescolare tutti gli ingredienti nella ciotola, tenere la bevanda sempre fredda, mescolare spesso",https://www.thecocktaildb.com/images/media/drink/6vigjx1503564007.jpg,everclear|vodka|peach schnapps|orange juice|cranberry juice,5,"- 750 ml Everclear
+- 1750 ml Vodka
+- 1750 ml Liquore alla pesca
+- 1 gal Succo d'arancia
+- 1 gal Succo di mirtillo"
+Pure Passion,Cocktail,Alcoholic,Whiskey sour glass,Mescolare tutti gli ingredienti con un agitatore per cocktail e servire con ghiaccio tritato con menta e farina commestibile se disponibile.,https://www.thecocktaildb.com/images/media/drink/4tymma1604179273.jpg,rum|passoa|lime juice|passion fruit syrup|peach bitters|mint,6,"- 40 ml Rum
+- 20 ml Passoa
+- 30 ml Succo di lime
+- 15 ml Passion fruit syrup
+- Dash Peach Bitters
+- Garnish with Menta"
+Popped cherry,Ordinary Drink,Alcoholic,Highball glass,Servito con ghiaccio in un bicchiere alto con una ciliegia snocciolata (puoi aggiungere più ciliegie snocciolata se ne hai voglia)!,https://www.thecocktaildb.com/images/media/drink/sxvrwv1473344825.jpg,vodka|cherry liqueur|cranberry juice|orange juice,4,"- 2 oz Vodka
+- 2 oz Cherry liqueur
+- 4 oz Succo di mirtillo
+- 4 oz Succo d'arancia"
+Poppy Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/cslw1w1504389915.jpg,gin|creme de cacao,2,"- 1 1/2 oz Gin
+- 3/4 oz white Creme de Cacao"
+Port Wine Flip,Ordinary Drink,Alcoholic,Whiskey sour glass,Shakerare tutti gli ingredienti (tranne la noce moscata) con ghiaccio e filtrare in un bicchiere da whisky sour. Cospargere di noce moscata e servire.,https://www.thecocktaildb.com/images/media/drink/vrprxu1441553844.jpg,port|light cream|powdered sugar|egg|nutmeg,5,"- 1 1/2 oz Port
+- 2 tsp Panna leggera
+- 1 tsp Zucchero a velo
+- 1 whole Uovo
+- Nutmeg"
+Planter's Punch,Punch / Party Drink,Alcoholic,Collins glass,"Versare tutti gli ingredienti, in uno shaker pieno di ghiaccio.
+Agitare bene.
+Versare in un bicchiere capiente, pieno di ghiaccio.
+Guarnire con ananas.",https://www.thecocktaildb.com/images/media/drink/fdk8a31606854815.jpg,dark rum|orgeat syrup|orange juice|pineapple juice,4,"- 1 part Rum scuro
+- 1/2 part Orgeat syrup
+- 2 parts Succo d'arancia
+- 1 part Succo d'ananas"
+Pineapple Paloma,Cocktail,Alcoholic,Collins glass,"Strofina il bordo di ogni bicchiere con uno spicchio di lime e salalo.
+Aggiungi ghiaccio, tequila, succo di pompelmo, succo di lime e aggiungi la soda all'ananas.
+Dagli una rapida mescolata.
+Guarnire con ananas fresco o lime.",https://www.thecocktaildb.com/images/media/drink/pg8iw31593351601.jpg,tequila|grapefruit juice|fresh lime juice|pineapple juice|lime|pepper,6,"- 4 oz Tequila
+- 4 oz Succo di pompelmo
+- 1 oz Fresh Lime Juice
+- 8 oz Succo d'ananas
+- Garnish with Lime
+- Rimmed Pepe"
+Pornstar Martini,Cocktail,Alcoholic,Cocktail glass,Dritto: versare tutti gli ingredienti nel mixing glass con cubetti di ghiaccio. Agitare bene. Filtrare nella coppetta da cocktail Martini ghiacciata. Tagliate il frutto della passione a metà e usatelo come guarnizione. Versare il prosecco in un bicchierino ghiacciato e servire insieme al martini.,https://www.thecocktaildb.com/images/media/drink/xjhjdf1630406071.jpg,vodka|passoa|passion fruit juice|lime|prosecco,5,"- 3 cl Vodka
+- 3 cl Passoa
+- 1 cl Passion fruit juice
+- 1 cl Lime
+- 1 shot Prosecco"
+Planter’s Punch,Cocktail,Alcoholic,Highball glass,Spremete un’arancia e filtratene il succo. Mettete tutti gli ingredienti in uno shaker colmo di ghiaccio e agitate per almeno 12 secondi. Versate filtrando in un bicchiere highball e decorate con uno spicchio d’ananas o frutta a piacere.,https://www.thecocktaildb.com/images/media/drink/jn6o251643844541.jpg,dark rum|orange juice|pineapple juice|grenadine|sugar syrup|angostura bitters,6,"- 4.5 cL Rum scuro
+- 3 cl Succo d'arancia
+- 3.5 cl Succo d'ananas
+- 1 cl Granatina
+- 1 cl Sciroppo di zucchero
+- 4 drops Angostura Bitters"
+Port And Starboard,Ordinary Drink,Alcoholic,Pousse cafe glass,"Versare con cura in un bicchiere pousse-cafè, in modo che la crema di menta galleggi sulla granatina. Servire senza mescolare.",https://www.thecocktaildb.com/images/media/drink/wxvupx1441553911.jpg,grenadine|green creme de menthe,2,"- 1 tblsp Granatina
+- 1/2 oz Green Creme de Menthe"
+Port Wine Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/qruprq1441553976.jpg,port|brandy,2,"- 2 1/2 oz Port
+- 1/2 tsp Brandy"
+Pysch Vitamin Light,Ordinary Drink,Non alcoholic,Collins Glass,Shakerare con ghiaccio.,https://www.thecocktaildb.com/images/media/drink/xsqsxw1441553580.jpg,orange juice|apple juice|pineapple juice|ice,4,"- 1 part Succo d'arancia
+- 1 part Succo di mela
+- 1 part Succo d'ananas
+- Ghiaccio"
+Pink Panty Pulldowns,Ordinary Drink,Alcoholic,Collins Glass,Versa in un bicchiere tutti gli ingredienti. Agitare bene,https://www.thecocktaildb.com/images/media/drink/squsuy1468926657.jpg,sprite|pink lemonade|vodka,3,"- 1 L Sprite
+- 2 cups Pink lemonade
+- 2 cups Vodka"
+Passion Fruit Martini,Cocktail,Alcoholic,Cocktail glass,Versare tutti gli ingredienti in un bicchiere e mescolare. Guarnire con mezzo pezzo di frutto della passione.,https://www.thecocktaildb.com/images/media/drink/6trfve1582473527.jpg,vodka|sugar syrup|passion fruit juice,3,"- 1 shot Vodka
+- 1/2 shot Sciroppo di zucchero
+- Full Glass Passion fruit juice"
+Pineapple Gingerale Smoothie,Other / Unknown,Non alcoholic,Highball Glass,Getta tutto in un frullatore e liquida.,https://www.thecocktaildb.com/images/media/drink/eg9i1d1487603469.jpg,ginger|pineapple,2,"- 1/4 inch Zenzero
+- 1/2 Pineapple"
+Quentin,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire il rum, il Kahlua e la panna. Filtrare in una coppetta da cocktail e guarnire con la noce moscata. Agitare bene.",https://www.thecocktaildb.com/images/media/drink/spxtqp1478963398.jpg,dark rum|kahlua|light cream|nutmeg,4,"- 1 1/2 oz Rum scuro
+- 1/2 oz Kahlua
+- 1 oz Panna leggera
+- 1/8 tsp grated Nutmeg"
+Queen Bee,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/rvvpxu1478963194.jpg,coffee brandy|lime vodka|sherry,3,"- 1 oz Coffee brandy
+- 1 1/2 oz Lime vodka
+- 1/2 oz cream Sherry"
+Quick F**K,Shot,Alcoholic,Shot glass,"In un bicchierino aggiungere prima 1/3 di Kahlua.
+Quindi 1/3 di Midori, completando con 1/3 di crema irlandese di bailey",https://www.thecocktaildb.com/images/media/drink/wvtwpp1478963454.jpg,kahlua|midori melon liqueur|baileys irish cream,3,"- 1 part Kahlua
+- 1 part Midori melon liqueur
+- 1 part Baileys irish cream"
+Quick-sand,Ordinary Drink,Alcoholic,Highball glass,"Basta aggiungere il succo d'arancia, abbastanza veloce per amalgamare la sambuca con il succo d'arancia.
+Il succo deve avere polpa di frutta!",https://www.thecocktaildb.com/images/media/drink/vprxqv1478963533.jpg,black sambuca|orange juice,2,"- 25 ml Black Sambuca
+- Add 250 ml Succo d'arancia"
+Queen Charlotte,Ordinary Drink,Alcoholic,Collins glass,"Versare il vino rosso e la granatina in un bicchiere Collins sopra i cubetti di ghiaccio.Riempi con la soda al limone e lime, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/vqruyt1478963249.jpg,red wine|grenadine|lemon-lime soda,3,"- 2 oz Vino rosso
+- 1 oz Granatina
+- Lemon-lime soda"
+Queen Elizabeth,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/vpqspv1478963339.jpg,dry vermouth|gin|benedictine,3,"- 1/2 oz Vermouth secco
+- 1 1/2 oz Gin
+- 1 1/2 tsp Benedictine"
+Quaker's Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/yrqppx1478962314.jpg,light rum|brandy|lemon|raspberry syrup,4,"- 3/4 oz Rum bianco
+- 3/4 oz Brandy
+- Juice of 1/4 Limone
+- 2 tsp Raspberry syrup"
+Quarter Deck Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Mescolare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/qrwvps1478963017.jpg,light rum|sherry|lime,3,"- 1 1/2 Rum bianco
+- 1/3 oz cream Sherry
+- Juice of 1/2 Lime"
+Rose,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare insieme in uno shaker, quindi filtrare in un bicchiere freddo.
+Guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/8kxbvq1504371462.jpg,dry vermouth|gin|apricot brandy|lemon juice|grenadine|powdered sugar,6,"- 1/2 oz Vermouth secco
+- 1 oz Gin
+- 1/2 oz Apricot brandy
+- 1/2 tsp Succo di limone
+- 1 tsp Granatina
+- Zucchero a velo"
+Radler,Ordinary Drink,Alcoholic,Highball glass,"Versare la birra in una tazza grande, aggiungere lentamente il 7up (o Sprite).",https://www.thecocktaildb.com/images/media/drink/xz8igv1504888995.jpg,beer|7-up,2,"- 12 oz Birra
+- 12 oz 7-Up"
+Rum Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire il rum, il succo di limone e lo zucchero. Agitare bene. Filtrare in un bicchiere sour e guarnire con la fetta d'arancia e la ciliegia.",https://www.thecocktaildb.com/images/media/drink/bylfi21504886323.jpg,light rum|lemon juice|sugar|orange|maraschino cherry,5,"- 2 oz Rum bianco
+- 1 oz Succo di limone
+- 1/2 tsp superfine Zucchero
+- 1 Arancia
+- 1 Ciliegia al maraschino"
+Rum Punch,Punch / Party Drink,Alcoholic,Punch bowl,Mescolare tutti gli ingredienti in una ciotola da punch e servire.,https://www.thecocktaildb.com/images/media/drink/wyrsxu1441554538.jpg,rum|ginger ale|fruit punch|orange juice|ice,5,"- mikey bottle Rum
+- large bottle Ginger ale
+- 355 ml frozen Fruit punch
+- 355 ml frozen Succo d'arancia
+- crushed Ghiaccio"
+Rum Toddy,Ordinary Drink,Alcoholic,Old-fashioned glass,Sciogliere lo zucchero in acqua in un bicchiere vecchio stile. Aggiungere il rum e un cubetto di ghiaccio e mescolare. Aggiungere la scorza di limone e servire,https://www.thecocktaildb.com/images/media/drink/athdk71504886286.jpg,rum|powdered sugar|lemon peel|water,4,"- 2 oz light or dark Rum
+- 2 tsp Zucchero a velo
+- 1 twist of Scorza di limone
+- 2 tsp Acqua"
+Royal Fizz,Ordinary Drink,Alcoholic,Collins glass,Shakerare tutti gli ingredienti (tranne la cola) con ghiaccio e filtrare in un bicchiere collins freddo. Riempi con cola e servi,https://www.thecocktaildb.com/images/media/drink/wrh44j1504390609.jpg,gin|sweet and sour|egg|coca-cola,4,"- 1 oz Gin
+- 2 oz Sweet and sour
+- 1 whole Uovo
+- Coca-Cola"
+Rum Cooler,Ordinary Drink,Alcoholic,Collins glass,Versare il rum e la soda in un bicchiere Collins quasi pieno di cubetti di ghiaccio. Mescolate bene e guarnite con lo spicchio di limone,https://www.thecocktaildb.com/images/media/drink/2hgwsb1504888674.jpg,rum|lemon-lime soda|lemon,3,"- 2 oz light or dark Rum
+- 4 oz Lemon-lime soda
+- 1 Limone"
+Rum Runner,Punch / Party Drink,Alcoholic,Cocktail glass,Versare gli ingredienti sul ghiaccio e mescolare.,https://www.thecocktaildb.com/images/media/drink/vqws6t1504888857.jpg,malibu rum|blackberry brandy|orange juice|pineapple juice|cranberry juice,5,"- 1 1/2 oz Malibu rum
+- 1 oz Blackberry brandy
+- 3-4 oz Succo d'arancia
+- 3-4 oz Succo d'ananas
+- 3-4 oz Succo di mirtillo"
+Rusty Nail,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare lo Scotch e il Drambuie in un bicchiere vecchio stile quasi riempito di cubetti di ghiaccio. Guarnire con la scorza di limone. Mescolare bene.,https://www.thecocktaildb.com/images/media/drink/yqsvtw1478252982.jpg,scotch|drambuie|lemon peel,3,"- 1 1/2 oz Scotch
+- 1/2 oz Drambuie
+- 1 twist of Scorza di limone"
+Red Snapper,Shot,Alcoholic,Old-fashioned glass,Versa in un bicchiere tutti gli ingredienti. Mescolare.,https://www.thecocktaildb.com/images/media/drink/7p607y1504735343.jpg,crown royal|amaretto|cranberry juice,3,"- 1 shot Crown Royal
+- 1 shot Amaretto
+- 1 shot Succo di mirtillo"
+Royal Bitch,Shot,Alcoholic,Shot glass,In un bicchiere da shot versa a strati prima il Frangelico e infine il Crown Royal,https://www.thecocktaildb.com/images/media/drink/qupuyr1441210090.jpg,frangelico|crown royal,2,"- 1 part Frangelico
+- 1 part Crown Royal"
+Royal Flush,Shot,Alcoholic,Old-fashioned glass,Versare tutti gli ingredienti nel tumbler sul ghiaccio. Filtrare nel bicchiere.,https://www.thecocktaildb.com/images/media/drink/7rnm8u1504888527.jpg,crown royal|peach schnapps|chambord raspberry liqueur|cranberry juice,4,"- 1 1/2 oz Crown Royal
+- 1 oz Liquore alla pesca
+- 1/2 oz Chambord raspberry liqueur
+- 1 oz Succo di mirtillo"
+Rum Cobbler,Ordinary Drink,Alcoholic,Old-fashioned glass,"In un bicchiere vecchio stile, sciogli lo zucchero nella soda club. Aggiungere il ghiaccio tritato fino a quando il bicchiere è quasi pieno. Aggiungi il rum. Guarnire con la ciliegia e le fettine di arancia e limone. Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/5vh9ld1504390683.jpg,sugar|club soda|lemon|dark rum|maraschino cherry|orange,6,"- 1 tsp superfine Zucchero
+- 3 oz Soda (acqua frizzante)
+- 1 Limone
+- 2 oz Rum scuro
+- 1 Ciliegia al maraschino
+- 1 Arancia"
+Ruby Tuesday,Cocktail,Alcoholic,Highball glass,"Versa gin e mirtilli rossi in un highball pieno di cubetti di ghiaccio.
+Aggiungere la granatina e mescolare.",https://www.thecocktaildb.com/images/media/drink/qsyqqq1441553437.jpg,gin|cranberry juice|grenadine,3,"- 2 oz Gin
+- 5 oz Succo di mirtillo
+- 2 splashes Granatina"
+Rail Splitter,Cocktail,Non alcoholic,Highball glass,Mescolare lo sciroppo di zucchero con il succo di limone in un bicchiere alto.Riempi di ginger ale.,https://www.thecocktaildb.com/images/media/drink/stsuqq1441207660.jpg,sugar syrup|lemon juice|ginger ale,3,"- 2 tsp Sciroppo di zucchero
+- Succo di limone
+- Ginger ale"
+Rosemary Blue,Cocktail,Alcoholic,Balloon Glass,"1) Aggiungere il Bombay Sapphire, il Blue Curacao, il rametto di rosmarino e uno spicchio di limone leggermente spremuto in un bicchiere a palloncino.
+Agita bene per combinare.
+2) Riempire con ghiaccio a cubetti e ricoprire con l'acqua tonica Fever-Tree Light.
+3) Piegare delicatamente con un cucchiaio da bar per mescolare.",https://www.thecocktaildb.com/images/media/drink/qwc5f91512406543.jpg,gin|blue curacao|tonic water|rosemary,4,"- 50 ml Gin
+- 15 ml Blue Curacao
+- 100 ml Acqua tonica
+- Garnish with Rosemary"
+Ramos Gin Fizz,Cocktail,Alcoholic,Highball glass,"Preparate tutti gli ingredienti sul bancone per poter lavorare bene e velocemente, soprattutto la panna e l’albume d’uovo.
+Versate tutti gli ingredienti, a parte la soda, in uno shaker.
+Agitate energicamente per 1 minuto: panna ed albume si devono mescolare alla perfezione, quindi non abbiate fretta.
+Adesso aprite lo shaker e mettete un po’ di ghiaccio e agitate per 1-2 minuti. Dipende da quanto riuscite a resistere!
+Versate in un bicchiere highball, aggiungete uno schizzo di soda e guarnite a piacere.
+Una volta il Ramos Gin Fizz era bevuto come drink corroborante o addirittura come colazione, provatelo come aperitivo e nel dopo cena e scoprirete un piccolo gioiello ormai perduto.",https://www.thecocktaildb.com/images/media/drink/967t911643844053.jpg,gin|lemon juice|sugar syrup|cream|egg white|vanilla extract|soda water,7,"- 4.5 cL Gin
+- 3 cl Succo di limone
+- 3 cl Sciroppo di zucchero
+- 6 cl Panna
+- 1 Albume d'uovo
+- 2 drop Vanilla extract
+- 2 cl Soda (acqua frizzante)"
+Royal Gin Fizz,Ordinary Drink,Alcoholic,Highball glass,"Shakerare tutti gli ingredienti (eccetto l'acqua gassata) con ghiaccio e filtrare in un bicchiere highball su due cubetti di ghiaccio. Riempi con acqua gassata, mescola e servi",https://www.thecocktaildb.com/images/media/drink/pe1x1c1504735672.jpg,gin|lemon|powdered sugar|egg|carbonated water,5,"- 2 oz Gin
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 whole Uovo
+- Carbonated water"
+Rum Milk Punch,Ordinary Drink,Alcoholic,Collins glass,Shakerare tutti gli ingredienti (tranne la noce moscata) con ghiaccio e filtrare in un bicchiere Collins. Cospargere di noce moscata e servire.,https://www.thecocktaildb.com/images/media/drink/w64lqm1504888810.jpg,light rum|milk|powdered sugar|nutmeg,4,"- 2 oz Rum bianco
+- 1 cup Latte
+- 1 tsp Zucchero a velo
+- Nutmeg"
+Raspberry Julep,Cocktail,Alcoholic,Cordial glass,"Pestare delicatamente le foglie di menta e lo sciroppo di lamponi sul fondo della tazza. Aggiungere il ghiaccio tritato e il Bourbon nella tazza e poi mescolare. Completare con altro ghiaccio, guarnire con un rametto di menta.",https://www.thecocktaildb.com/images/media/drink/hyztmx1598719265.jpg,bourbon|raspberry syrup|mint,3,"- 2 oz Bourbon
+- 1/2 oz Raspberry syrup
+- 8 Menta"
+Rum Screwdriver,Ordinary Drink,Alcoholic,Highball glass,"Versare il rum in un bicchiere highball sopra i cubetti di ghiaccio. Aggiungere il succo d'arancia, mescolare e servire.",https://www.thecocktaildb.com/images/media/drink/4c85zq1511782093.jpg,light rum|orange juice,2,"- 1 1/2 oz Rum bianco
+- 5 oz Succo d'arancia"
+Raspberry Cooler,Other / Unknown,Alcoholic,Highball glass,"Versare la vodka ai lamponi e la soda in un bicchiere highball quasi pieno di cubetti di ghiaccio.
+Mescolare bene.",https://www.thecocktaildb.com/images/media/drink/suqyyx1441254346.jpg,raspberry vodka|lemon-lime soda|ice,3,"- 2 oz Raspberry vodka
+- 4 oz Lemon-lime soda
+- Ghiaccio"
+Rum Old-fashioned,Ordinary Drink,Alcoholic,Old-fashioned glass,"Mescolare lo zucchero, l'acqua e il bitter in un bicchiere vecchio stile. Quando lo zucchero si sarà sciolto aggiungere i cubetti di ghiaccio e il rum chiaro. Aggiungere la scorza di lime, far galleggiare sopra 151 rum e servire.",https://www.thecocktaildb.com/images/media/drink/otn2011504820649.jpg,light rum|151 proof rum|powdered sugar|bitters|water|lime peel,6,"- 1 1/2 oz Rum bianco
+- 1 tsp 151 proof rum
+- 1/2 tsp Zucchero a velo
+- 1 dash Bitters
+- 1 tsp Acqua
+- Twist of Lime peel"
+Russian Spring Punch,Ordinary Drink,Alcoholic,Highball glass,"Versare gli ingredienti in un bicchiere highball, guarnire con dello spumante.",https://www.thecocktaildb.com/images/media/drink/ctt20s1504373488.jpg,vodka|creme de cassis|sugar syrup|lemon juice,4,"- 2.5 cl Vodka
+- 1.5 cl Creme de Cassis
+- 1 cl Sciroppo di zucchero
+- 2.5 cl Succo di limone"
+Radioactive Long Island Iced Tea,Ordinary Drink,Alcoholic,Collins Glass,"Versare tutti gli ingredienti sul ghiaccio in un bicchiere molto alto.
+Sorseggia con cautela.",https://www.thecocktaildb.com/images/media/drink/rdvqmh1503563512.jpg,rum|vodka|tequila|gin|triple sec|chambord raspberry liqueur|midori melon liqueur|malibu rum,8,"- 1 oz Rum
+- 1 oz Vodka
+- 1 oz Tequila
+- 1 oz Gin
+- 1 oz Triple sec
+- 1 oz Chambord raspberry liqueur
+- 1 oz Midori melon liqueur
+- 1 oz Malibu rum"
+Smut,Punch / Party Drink,Alcoholic,Beer mug,Metti tutto insieme e servi freddo.,https://www.thecocktaildb.com/images/media/drink/rx8k8e1504365812.jpg,red wine|peach schnapps|pepsi cola|orange juice,4,"- 1/3 part Vino rosso
+- 1 shot Liquore alla pesca
+- 1/3 part Pepsi Cola
+- 1/3 part Succo d'arancia"
+Spritz,Ordinary Drink,Alcoholic,Old-Fashioned glass,"Build into glass over ice, garnish and serve.",https://www.thecocktaildb.com/images/media/drink/j9evx11504373665.jpg,prosecco|campari|soda water,3,"- 6 cl Prosecco
+- 4 cl Campari
+- splash Soda (acqua frizzante)"
+Scooter,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare bene tutti gli ingredienti con ghiaccio tritato, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/twuptu1483388307.jpg,brandy|amaretto|light cream,3,"- 1 oz Brandy
+- 1 oz Amaretto
+- 1 oz Panna leggera"
+Sangria,Punch / Party Drink,Alcoholic,Pitcher,"Mescolare il tutto in una brocca e conservare in frigorifero.
+Aggiungere i chiodi di garofano e le stecche di cannella a piacere.
+Servire in calici da vino.",https://www.thecocktaildb.com/images/media/drink/xrvxpp1441249280.jpg,red wine|sugar|orange juice|lemon juice|cloves|cinnamon,6,"- 1 bottle Vino rosso
+- 1/2 cup Zucchero
+- 1 cup Succo d'arancia
+- 1 cup Succo di limone
+- Cloves
+- Cannella"
+Stinger,Ordinary Drink,Alcoholic,Cocktail glass,"Versare in un mixing glass con ghiaccio, mescolare e filtrare in una coppetta da cocktail.",https://www.thecocktaildb.com/images/media/drink/2ahv791504352433.jpg,brandy|white creme de menthe,2,"- 1 1/2 oz Brandy
+- 1/2 oz White Creme de Menthe"
+Sazerac,Ordinary Drink,Alcoholic,Old-fashioned glass,"Sciacquare un bicchiere vecchio stile freddo con l'assenzio, aggiungere il ghiaccio tritato e metterlo da parte. Mescola gli ingredienti rimanenti sul ghiaccio e mettilo da parte. Togli il ghiaccio e l'assenzio in eccesso dal bicchiere precedentemente preparato e filtra la bevanda nel bicchiere .Aggiungere la scorza di limone per guarnire.",https://www.thecocktaildb.com/images/media/drink/vvpxwy1439907208.jpg,ricard|sugar|peychaud bitters|water|bourbon|lemon peel,6,"- 1 tsp Ricard
+- 1/2 tsp superfine Zucchero
+- 2 dashes Peychaud bitters
+- 1 tsp Acqua
+- 2 oz Bourbon
+- 1 twist of Scorza di limone"
+Sidecar,Ordinary Drink,Alcoholic,Cocktail glass,Versare tutti gli ingredienti in uno shaker pieno di ghiaccio.Shakerare bene e filtrare nella coppetta da cocktail.,https://www.thecocktaildb.com/images/media/drink/x72sik1606854964.jpg,cognac|cointreau|lemon juice,3,"- 2 oz Cognac
+- 1/2 oz Cointreau
+- 1 oz Succo di limone"
+Snowday,Cocktail,Alcoholic,Collins glass,Mescola tutti gli ingredienti con il ghiaccio. Filtrare in un bicchiere con dei cubetti di ghiaccio. Spremi la scorza d'arancia sulla bevanda e guarnire.,https://www.thecocktaildb.com/images/media/drink/4n1ipk1614009624.jpg,vodka|amaro montenegro|ruby port|blood orange|angostura bitters|orange peel,6,"- 1 oz Vodka
+- 1 oz Amaro Montenegro
+- 1 oz Ruby Port
+- 1 tsp Blood Orange
+- Dash Angostura Bitters
+- Garnish with Scorza d'arancia"
+Spice 75,Cocktail,Alcoholic,Wine Glass,"Scaldare delicatamente 60 g di zucchero di canna in una padella con 30 ml di acqua e 1 cucchiaio di pimento. Cuocere a fuoco lento finché lo zucchero non si sarà sciolto, quindi lasciare raffreddare il composto. Filtrare al setaccio rivestito con un filtro da caffè (o un doppio strato di carta da cucina) .  Versare 60 ml di sciroppo speziato in uno shaker insieme a 200 ml di rum e 90 ml di succo di lime. Shakerare con ghiaccio e filtrare tra sei bicchieri flute. Riempire con 600 ml di champagne e guarnire ciascuno con un tocco d'arancia.",https://www.thecocktaildb.com/images/media/drink/0108c41576797064.jpg,sugar|allspice|rum|lime juice|champagne|orange spiral,6,"- 60 ml Zucchero
+- 1 tblsp Allspice
+- 20 cl Rum
+- 90 ml Succo di lime
+- 6 cl Champagne
+- Garnish with Orange spiral"
+Snowball,Ordinary Drink,Alcoholic,Highball glass,Riempite il bicchiere con la limonata e decorate con una fetta di limone.,https://www.thecocktaildb.com/images/media/drink/7ibfs61504735416.jpg,advocaat|lemonade|lemon|ice,4,"- 1 1/2 oz Advocaat
+- 8-10 oz cold Lemonade
+- 1 slice Limone
+- cubes Ghiaccio"
+Shot-gun,Shot,Alcoholic,Shot glass,"Versare una parte di Jack Daniels e una parte diJim Beam nel bicchierino da shot, infine versare il Wild Turkey.",https://www.thecocktaildb.com/images/media/drink/2j1m881503563583.jpg,jim beam|jack daniels|wild turkey,3,"- 1 part Jim Beam
+- 1 part Jack Daniels
+- 1 oz Wild Turkey"
+Salty Dog,Ordinary Drink,Alcoholic,Highball glass,"Versare tutti gli ingredienti sui cubetti di ghiaccio in un bicchiere highball.Mescolate bene e servite.(La vodka può essere sostituita al gin, se si preferisce.)",https://www.thecocktaildb.com/images/media/drink/4vfge01504890216.jpg,grapefruit juice|gin|salt,3,"- 5 oz Succo di pompelmo
+- 1 1/2 oz Gin
+- 1/4 tsp Sale"
+Stone Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in un bicchiere ghiacciato di whisky sour e servire.",https://www.thecocktaildb.com/images/media/drink/vruvtp1472719895.jpg,apricot brandy|orange juice|sweet and sour,3,"- 1 oz Apricot brandy
+- 1 oz Succo d'arancia
+- 1 oz Sweet and sour"
+Sea breeze,Ordinary Drink,Alcoholic,Highball glass,"Metti tutti gli ingredienti in un bicchiere highball pieno di ghiaccio.
+Guarnire con uno spicchio di lime.",https://www.thecocktaildb.com/images/media/drink/7rfuks1504371562.jpg,vodka|cranberry juice|grapefruit juice,3,"- 1 1/2 oz Vodka
+- 4 oz Succo di mirtillo
+- 1 oz Succo di pompelmo"
+Scotch Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Shakerare scotch, succo di lime e zucchero a velo con ghiaccio e filtrare in un bicchiere da whisky sour. Decorare con 1/2 fetta di limone, guarnire con la ciliegia e servire.",https://www.thecocktaildb.com/images/media/drink/0dnb6k1504890436.jpg,scotch|lime|powdered sugar|lemon|cherry,5,"- 1 1/2 oz Scotch
+- Juice of 1/2 Lime
+- 1/2 tsp Zucchero a velo
+- 1/2 slice Limone
+- 1 Ciliegia"
+Sweet Tooth,Shake,Alcoholic,Highball Glass,"Metti 2 shot di Godiva Liqueur in un bicchiere, aggiungi tanto o poco latte quanto desideri.",https://www.thecocktaildb.com/images/media/drink/j6rq6h1503563821.jpg,godiva liqueur|milk,2,"- 2 shots Godiva liqueur
+- Latte"
+Screwdriver,Ordinary Drink,Alcoholic,Highball glass,Mescolare in un bicchiere highball con ghiaccio. Guarnire e servire.,https://www.thecocktaildb.com/images/media/drink/8xnyke1504352207.jpg,vodka|orange juice,2,"- 2 oz Vodka
+- Succo d'arancia"
+Sherry Flip,Ordinary Drink,Alcoholic,Nick and Nora Glass,Shakerare tutti gli ingredienti (tranne la noce moscata) con ghiaccio e filtrare in un bicchiere da whisky sour. Cospargere di noce moscata e servire.,https://www.thecocktaildb.com/images/media/drink/qrryvq1478820428.jpg,sherry|light cream|powdered sugar|egg|nutmeg,5,"- 1 1/2 oz cream Sherry
+- 2 tsp Panna leggera
+- 1 tsp Zucchero a velo
+- 1 whole Uovo
+- Nutmeg"
+Sol Y Sombra,Ordinary Drink,Alcoholic,Brandy snifter,"Shakerare gli ingredienti con ghiaccio, filtrare in un bicchierino di brandy e servire.",https://www.thecocktaildb.com/images/media/drink/3gz2vw1503425983.jpg,brandy|anisette,2,"- 1 1/2 oz Brandy
+- 1 1/2 oz Anisette"
+Shark Attack,Cocktail,Alcoholic,Pitcher,"Mescola la limonata e l'acqua.
+Aggiungi 1 tazza e mezza di Vodka (Absolut).
+Mescolare bene.
+Versare in un bicchiere di ghiaccio tritato.",https://www.thecocktaildb.com/images/media/drink/uv96zr1504793256.jpg,lemonade|water|vodka,3,"- 1 can Lemonade
+- 3 cans Acqua
+- 1 1/2 cup Vodka"
+San Francisco,Ordinary Drink,Alcoholic,Highball glass,"Prendete un bicchiere alto e mettete qualche cubetto di ghiaccio, riempiteci sopra la vodka e riempite con il succo poi la ""crema"", per finire riempite la granatina ma con molta attenzione a lato del bicchiere in modo che si adagi sul fondo .
+Guarnire con arancia e fragola.",https://www.thecocktaildb.com/images/media/drink/szmj2d1504889961.jpg,vodka|creme de banane|grenadine|orange juice,4,"- 2 cl Vodka
+- 2 cl Creme de Banane
+- Granatina
+- Succo d'arancia"
+Space Odyssey,Ordinary Drink,Alcoholic,Highball glass,"Riempi il bicchiere con ghiaccio e aggiungi in dei bicchieri un pò di Bacardi e Malibu.
+Aggiungere una spruzzata di succo d'ananas e guarnire con succo d'arancia.
+Aggiungere la granatina per colorare e guarnire con le ciliegie.",https://www.thecocktaildb.com/images/media/drink/vxtjbx1504817842.jpg,151 proof rum|malibu rum|pineapple juice|orange juice|grenadine|cherries,6,"- 1 shot Bacardi 151 proof rum
+- 1 shot Malibu rum
+- 1 shot Succo d'ananas
+- Succo d'arancia
+- Granatina
+- Cherries"
+Sherry Eggnog,Ordinary Drink,Alcoholic,Collins glass,"Shakerare lo sherry, lo zucchero a velo e l'uovo con ghiaccio e filtrare in un bicchiere Collins.Riempi di latte e mescola.Cospargere di noce moscata e servire.",https://www.thecocktaildb.com/images/media/drink/xwrpsv1478820541.jpg,sherry|powdered sugar|egg|milk|nutmeg,5,"- 2 oz cream Sherry
+- 1 tsp Zucchero a velo
+- 1 whole Uovo
+- Latte
+- Nutmeg"
+Sweet Bananas,Shake,Non alcoholic,Highball Glass,"Mettere tutti gli ingredienti nella caraffa del frullatore - coprire e montare a velocità media fino a quando non sono ben amalgamati.Versare in un bicchiere alto, 2 medi o 3 piccoli e bere.",https://www.thecocktaildb.com/images/media/drink/sxpcj71487603345.jpg,milk|banana|honey,3,"- 2 cups Latte
+- 1 Banana
+- 1 tblsp Miele"
+Sweet Sangria,Punch / Party Drink,Alcoholic,Pitcher,"Sciogliere lo zucchero in acqua calda e raffreddare.
+Pelare gli agrumi e spezzarli a spicchi.
+Mescolare il vino, lo sciroppo di zucchero, la frutta e la Fresca in una caraffa e mettere in frigo per qualche ora.
+Servire in bicchieri alti con una cannuccia.",https://www.thecocktaildb.com/images/media/drink/uqqvsp1468924228.jpg,red wine|sugar|water|apple|orange|lime|lemon|fresca,8,"- 2 bottles Vino rosso
+- 1 cup Zucchero
+- 2 cups hot Acqua
+- 1 cup Apple
+- wedges Arancia
+- wedges Lime
+- Limone
+- Fresca"
+Thriller,Ordinary Drink,Alcoholic,Cocktail glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unire tutti gli ingredienti.Agitare bene.Filtrare in un bicchiere da cocktail.",https://www.thecocktaildb.com/images/media/drink/rvuswq1461867714.jpg,scotch|wine|orange juice,3,"- 1 1/2 oz Scotch
+- 1 oz Green Ginger Wine
+- 1 oz Succo d'arancia"
+The Galah,Cocktail,Alcoholic,Collins glass,Mescolare insieme le porzioni alcoliche e completare con succo di ananas e lime.,https://www.thecocktaildb.com/images/media/drink/sy7y6r1614775067.jpg,dark rum|campari|creme de banane|pineapple juice|lime juice,5,"- 1 shot Rum scuro
+- 1 shot Campari
+- 1/2 shot Creme De Banane
+- Top Succo d'ananas
+- Top Succo di lime"
+Tia-Maria,Homemade Liqueur,Alcoholic,Collins Glass,"Far bollire l'acqua, lo zucchero e il caffè per 10 minuti e lasciar raffreddare. Aggiungi rum e vaniglia. Mettere in bottiglie pulite e lasciare agire per 1 settimana prima dell'uso.",https://www.thecocktaildb.com/images/media/drink/sih81u1504367097.jpg,water|brown sugar|coffee|rum|vanilla extract,5,"- 1 cup Acqua
+- 3/4-1 cup Zucchero di canna
+- 4 tsp Caffè
+- 1 cup Rum
+- 4 tsp Vanilla extract"
+Tipperary,Cocktail,Alcoholic,Nick and Nora Glass,"Mescola sul ghiaccio.
+Filtrare in un bicchiere freddo.",https://www.thecocktaildb.com/images/media/drink/b522ek1521761610.jpg,irish whiskey|sweet vermouth|green chartreuse,3,"- 2 oz Irish Whiskey
+- 1 oz Vermouth rosso
+- 1/2 oz Green Chartreuse"
+Turkeyball,Shot,Alcoholic,Shot glass,Shakerare con ghiaccio e filtra in un bicchiere da shot,https://www.thecocktaildb.com/images/media/drink/rxurpr1441554292.jpg,wild turkey|amaretto|pineapple juice,3,"- 1 oz Wild Turkey
+- 3/4 oz Amaretto
+- 1 splash Succo d'ananas"
+Texas Sling,Shake,Alcoholic,Wine Glass,"Frullare con ghiaccio fino a che liscio.
+Servire in un bicchiere a tulipano, guarnire con panna montata.",https://www.thecocktaildb.com/images/media/drink/ypl13s1504890158.jpg,kahlua|irish cream|amaretto|151 proof rum|cream,5,"- 1/2 oz Kahlua
+- 1/2 oz Irish cream
+- 1/2 oz Amaretto
+- 1/2 oz Bacardi 151 proof rum
+- 1 oz Panna"
+Thai Coffee,Coffee / Tea,Non alcoholic,Highball glass,"Metti il caffè e le spezie nel cono del filtro della tua caffettiera.
+Prepara il caffè come al solito, lascialo raffreddare.
+In un bicchiere alto, sciogli 1 o 2 cucchiaini di zucchero in 30gr di caffè (è più facile da sciogliere che se lo metti sul ghiaccio).
+Aggiungere 5-6 cubetti di ghiaccio e versare il caffè a circa 1 pollice dalla parte superiore del bicchiere.
+Appoggia un cucchiaio sopra il caffè e versa lentamente la panna montata nel cucchiaio.
+In questo modo la crema galleggerà sul caffè anziché disperdersi subito.",https://www.thecocktaildb.com/images/media/drink/wquwxs1441247025.jpg,coffee|coriander|cardamom|sugar|whipping cream|ice,6,"- 6 tblsp ground Caffè
+- 1/4 tsp Coriander
+- 4-5 whole green Cardamom
+- Zucchero
+- Whipping cream
+- Ghiaccio"
+Tom Collins,Ordinary Drink,Alcoholic,Collins glass,"In uno shaker riempito a metà con cubetti di ghiaccio, unisci il gin, il succo di limone e lo zucchero.Mescolate e guarnite con la ciliegia e la fetta d'arancia.Filtrare in un bicchiere collins pieno di cubetti di ghiaccio.Aggiungi la soda club.Agitare bene.",https://www.thecocktaildb.com/images/media/drink/7cll921606854636.jpg,gin|lemon juice|sugar|club soda|maraschino cherry|orange,6,"- 2 oz Gin
+- 1 oz Succo di limone
+- 1 tsp superfine Zucchero
+- 3 oz Soda (acqua frizzante)
+- 1 Ciliegia al maraschino
+- 1 Arancia"
+Tomato Tang,Other / Unknown,Non alcoholic,Highball glass,"Mettere tutti gli ingredienti nella caraffa del frullatore - coprire e montare a velocità media fino a quando non sono ben amalgamati.Versare in un bicchiere alto, 2 medi o 3 piccoli e bere.",https://www.thecocktaildb.com/images/media/drink/869qr81487603278.jpg,tomato juice|lemon juice|celery salt,3,"- 2 cups Succo di pomodoro
+- 1-2 tblsp Succo di limone
+- 1 dash Celery salt"
+Talos Coffee,Coffee / Tea,Alcoholic,Brandy snifter,Aggiungi il Grand Marnier e poi aggiungi il tuo caffè.,https://www.thecocktaildb.com/images/media/drink/rswqpy1441246518.jpg,grand marnier|coffee,2,"- 3 parts Grand Marnier
+- 1 part Caffè"
+Tennesee Mud,Coffee / Tea,Alcoholic,Coffee Mug,"Mescola il caffè, Jack Daniels e Amaretto. Aggiungi la panna sopra.",https://www.thecocktaildb.com/images/media/drink/txruqv1441245770.jpg,coffee|jack daniels|amaretto|whipped cream,4,"- 8 oz Caffè
+- 4 oz Jack Daniels
+- 4 oz Amaretto
+- Whipped cream"
+Tequila Fizz,Ordinary Drink,Alcoholic,Collins glass,"Shakerare tutti gli ingredienti (eccetto ginger ale) con ghiaccio e filtrare in un bicchiere Collins con cubetti di ghiaccio.Riempi con ginger ale, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/2bcase1504889637.jpg,tequila|lemon juice|grenadine|egg white|ginger ale,5,"- 2 oz Tequila
+- 1 tblsp Succo di limone
+- 3/4 oz Granatina
+- 1 Albume d'uovo
+- Ginger ale"
+Tequila Sour,Ordinary Drink,Alcoholic,Whiskey sour glass,"Shakerare la tequila, il succo di limone e lo zucchero a velo con ghiaccio e filtrare in un bicchiere da whisky sour.Aggiungere la mezza fetta di limone, guarnire con la ciliegia e servire.",https://www.thecocktaildb.com/images/media/drink/ek0mlq1504820601.jpg,tequila|lemon|powdered sugar|cherry,4,"- 2 oz Tequila
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1/2 slice Limone
+- 1 Ciliegia"
+Thai Iced Tea,Coffee / Tea,Non alcoholic,Highball glass,"Combina il tè tailandese (la polvere), l'acqua bollente e il latte condensato zuccherato, mescolare fino a quando non si saranno amalgamati.
+Versare in 2 bicchieri alti pieni di cubetti di ghiaccio.
+Guarnire con foglie di menta.
+Per 2 porzioni.",https://www.thecocktaildb.com/images/media/drink/trvwpu1441245568.jpg,tea|water|condensed milk|ice|mint,5,"- 1/4 cup Thai Tea
+- 1/2 cup boiling Acqua
+- 2 tsp sweetened Condensed milk
+- cubes Ghiaccio
+- garnish Menta"
+The Last Word,Cocktail,Alcoholic,Cocktail glass,Shakerare con ghiaccio e filtrare in una coppetta da cocktail.,https://www.thecocktaildb.com/images/media/drink/91oule1513702624.jpg,green chartreuse|maraschino liqueur|lime juice|gin,4,"- 1 oz Green Chartreuse
+- 1 oz Maraschino Liqueur
+- 1 oz Succo di lime
+- 1 oz Gin"
+Turf Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,Mescolare tutti gli ingredienti (tranne la buccia d'arancia) con ghiaccio e filtrare in una coppetta da cocktail.Aggiungere la scorza d'arancia e servire.,https://www.thecocktaildb.com/images/media/drink/utypqq1441554367.jpg,dry vermouth|gin|anis|bitters|orange peel,5,"- 1 oz Vermouth secco
+- 1 oz Gin
+- 1/4 tsp Anis
+- 2 dashes Bitters
+- Twist of Scorza d'arancia"
+The Laverstoke,Cocktail,Alcoholic,Balloon Glass,"1) Spremere gli spicchi di lime in un bicchiere a palloncino, quindi aggiungere la fetta di radice di zenzero, Liquore ai fiori di sambuco St-Germain, MARTINI Bianco e Zaffiro Bombay
+2) Riempire completamente il bicchiere con cubetti di ghiaccio e mescolare per raffreddare.
+3) Completare con Fever-Tree Ginger Ale e mescolare di nuovo delicatamente per amalgamare.
+4) Guarnire con una fetta di zenzero spezzata e un rametto di menta risvegliato.",https://www.thecocktaildb.com/images/media/drink/6xfj5t1517748412.jpg,gin|elderflower cordial|rosso vermouth|tonic water|lime|ginger|mint,7,"- 50 ml Gin
+- 15 ml Elderflower cordial
+- 15 ml Rosso Vermouth
+- 75 ml Acqua tonica
+- 2 Wedges Lime
+- 1 Slice Zenzero
+- 1 Large Sprig Menta"
+Tequila Slammer,Shot,Alcoholic,Hurricane glass,Mescolare accuratamente per evitare di rilasciare la CO2 disciolta.,https://www.thecocktaildb.com/images/media/drink/43uhr51551451311.jpg,tequila|7-up,2,"- 1 shot Tequila
+- 1 part 7-up"
+Tequila Sunrise,Cocktail,Alcoholic,Highball glass,"Versare la tequila e il succo d'arancia in un bicchiere con ghiaccio.
+Aggiungere la granatina, che affonderà sul fondo.
+Mescola delicatamente per creare l'effetto alba.
+Guarnire e servire.",https://www.thecocktaildb.com/images/media/drink/quqyqp1480879103.jpg,tequila|orange juice|grenadine,3,"- 2 measures Tequila
+- Succo d'arancia
+- Granatina"
+The Philosopher,Cocktail,Alcoholic,Margarita glass,"Aggiungere tutti gli alcolici in uno shaker (meglio usare il gin Hendricks), gli arancioni e il succo di limone. Filtrare in un bicchiere Margarita, guarnire con Prosecco.",https://www.thecocktaildb.com/images/media/drink/sp8hkp1596017787.jpg,gin|melon liqueur|orange bitters|lemon juice|prosecco,5,"- 1 shot Gin
+- 1 shot Melon Liqueur
+- 1 dash Orange Bitters
+- 1 dash Succo di limone
+- Top Prosecco"
+Tuxedo Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,Mescolare tutti gli ingredienti con ghiaccio e filtrare in una coppetta da cocktail. Guarnire con una ciliegia e una scorza di limone grattugiata.,https://www.thecocktaildb.com/images/media/drink/4u0nbl1504352551.jpg,dry vermouth|gin|maraschino liqueur|anis|orange bitters|cherry,6,"- 1 1/2 oz Vermouth secco
+- 1 1/2 oz Gin
+- 1/4 tsp Maraschino liqueur
+- 1/4 tsp Anis
+- 2 dashes Orange bitters
+- 1 Ciliegia"
+Tequila Surprise,Shot,Alcoholic,Shot glass,"Riempi un bicchierino da shot con la tequila.
+Aggiungere le gocce di salsa Tabasco.",https://www.thecocktaildb.com/images/media/drink/8189p51504735581.jpg,tequila|tabasco sauce,2,"- full glass Tequila
+- About 8 drops Tabasco sauce"
+Thai Iced Coffee,Coffee / Tea,Non alcoholic,Highball glass,"Nel caffè macinato aggiungere 2 o 3 cialde di cardamomo appena macinate.
+Dolcificare quando è caldo, quindi raffreddare rapidamente.
+Servire in bicchiere highball con ghiaccio, con panna.
+Per ottenere l'effetto a strati, posiziona un cucchiaio sopra il caffè e versa il latte con attenzione nel cucchiaio in modo che galleggi sulla parte superiore del caffè.",https://www.thecocktaildb.com/images/media/drink/rqpypv1441245650.jpg,coffee|sugar|cream|cardamom,4,"- black Caffè
+- Zucchero
+- pods Panna
+- Cardamom"
+The Jimmy Conway,Cocktail,Alcoholic,Whiskey sour glass,Riempire il bicchiere con ghiaccio Versare The Irishman e Disaronno Riempire fino in cima con succo di mirtillo rosso Guarnire con una fetta di limone… Buon divertimento!,https://www.thecocktaildb.com/images/media/drink/wbcvyo1535794478.jpg,irish whiskey|amaretto|cranberry juice,3,"- 50 ml Irish Whiskey
+- 50 ml Amaretto
+- 4 oz Succo di mirtillo"
+Texas Rattlesnake,Shot,Alcoholic,Highball glass,"Mescolare tutti gli ingredienti e agitare bene.
+Dolce all'inizio, con un morso alla fine.",https://www.thecocktaildb.com/images/media/drink/rtohqp1504889750.jpg,yukon jack|cherry brandy|southern comfort|sweet and sour,4,"- 1 part Yukon Jack
+- 1/2 part Cherry brandy
+- 1 part Southern Comfort
+- 1 splash Sweet and sour"
+Vesper,Cocktail,Alcoholic,Cocktail glass,"Shakerare sul ghiaccio fino a quando non si sarà ben raffreddato, quindi filtrare in un calice profondo e guarnire con una fetta sottile di scorza di limone.",https://www.thecocktaildb.com/images/media/drink/mtdxpa1504374514.jpg,gin|vodka|lillet blanc,3,"- 6 cl Gin
+- 1.5 cl Vodka
+- 0.75 cl Lillet Blanc"
+Victor,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/voapgc1492976416.jpg,gin|sweet vermouth|brandy,3,"- 1 1/2 oz Gin
+- 1/2 oz Vermouth rosso
+- 1/2 oz Brandy"
+Vampiro,Ordinary Drink,Alcoholic,Old-Fashioned glass,"I vampiri possono essere realizzati in un bicchiere alto o in un bicchiere vecchio stile.
+I baristi possono prima ""bordare"" il bicchiere con il sale Kosher, che viene fatto mettendo uno strato di sale Kosher su un tagliere, inumidendo il bordo del bicchiere con succo di lime o acqua, quindi posizionando il bordo del vetro capovolto sul Kosher Sale, in modo che il sale si attacchi al bordo inumidito.
+Il secondo passo è riempire metà del bicchiere di ghiaccio e aggiungere uno o due bicchieri da shot pieni di Tequila di alta qualità.
+La fase successiva consiste nell'aggiungere gli elementi aromatizzanti.
+Questo viene fatto spremendo un lime fresco nel bicchiere, aggiungendo qualche granello di sale, aggiungendo soda pop aromatizzata agli agrumi, fino a quando il bicchiere non è pieno per 4/5, quindi aggiungere succo d'arancia/succo di lime.
+Il passaggio finale è mescolare gli ingredienti in modo che i sapori siano ben amalgamati.",https://www.thecocktaildb.com/images/media/drink/yfhn371504374246.jpg,tequila|tomato juice|orange juice|lime juice|sugar syrup|salt,6,"- 6 cl Tequila
+- 3 cl Succo di pomodoro
+- 3 cl Succo d'arancia
+- 1.5 cl Succo di lime
+- 1 dash Sciroppo di zucchero
+- 1 pinch Sale"
+Vesuvio,Ordinary Drink,Alcoholic,Old-fashioned glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in un bicchiere vecchio stile su cubetti di ghiaccio e servire.",https://www.thecocktaildb.com/images/media/drink/26cq601492976203.jpg,light rum|sweet vermouth|lemon|powdered sugar|egg white,5,"- 1 oz Rum bianco
+- 1/2 oz Vermouth rosso
+- Juice of 1/2 Limone
+- 1 tsp Zucchero a velo
+- 1 Albume d'uovo"
+Veteran,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare il rum e il brandy di ciliegie in un bicchiere vecchio stile riempito per 2/3 di cubetti di ghiaccio. Mescolare bene.,https://www.thecocktaildb.com/images/media/drink/iwml9t1492976255.jpg,dark rum|cherry brandy,2,"- 2 oz Rum scuro
+- 1/2 oz Cherry brandy"
+Van Vleet,Ordinary Drink,Alcoholic,Old-fashioned glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in un bicchiere vecchio stile su cubetti di ghiaccio e servire.",https://www.thecocktaildb.com/images/media/drink/fgq2bl1492975771.jpg,light rum|maple syrup|lemon juice,3,"- 3 oz Rum bianco
+- 1 oz Maple syrup
+- 1 oz Succo di limone"
+Vodka Fizz,Other / Unknown,Alcoholic,White wine glass,"Frullare tutti gli ingredienti, tranne la noce moscata.
+Versare in un grande bicchiere da vino bianco e cospargere di noce moscata.",https://www.thecocktaildb.com/images/media/drink/xwxyux1441254243.jpg,vodka|half-and-half|limeade|ice|nutmeg,5,"- 2 oz Vodka
+- 2 oz Half-and-half
+- 2 oz Limeade
+- Ghiaccio
+- Nutmeg"
+Vodka Lemon,Cocktail,Alcoholic,Highball glass,"La vodka lemon si prepara direttamente in un bicchiere highball o in un tumbler grande: mettete nel bicchiere 6-7 cubetti di ghiaccio, versate la vodka, la limonata e mescolate con un bar spoon. Infine decorate con una fetta di limone e, se preferite, aggiungete qualche fogliolina di menta. Il vostro vodka lemon è pronto per essere servito.",https://www.thecocktaildb.com/images/media/drink/mql55h1643820632.jpg,vodka|lemon juice|lemon peel|ice,4,"- 5 cl Vodka
+- 7 cl Succo di limone
+- 1 Slice Scorza di limone
+- cubes Ghiaccio"
+Vodka Slime,Cocktail,Alcoholic,Highball glass,"Riempire il bicchiere con ghiaccio. Aggiungi la vodka, 7-up e poi finisci con il succo di lime.",https://www.thecocktaildb.com/images/media/drink/apex461643588115.jpg,sprite|lime juice|vodka,3,"- 1 cup Sprite
+- 1/2 shot Succo di lime
+- 1 1/2 shot Vodka"
+Vodka Tonic,Cocktail,Alcoholic,Highball glass,"Lavate e tagliate 1 spicchio e 1 fetta di lime o limone.
+Colmate un tumbler con ghiaccio fresco.
+Versate la dose di vodka desiderata e colmate con la tonica.
+Strizzate lo spicchio di lime dentro il bicchiere e decorate con la fetta.
+Tutto qui, molto semplice: è solo la ricetta della felicità!",https://www.thecocktaildb.com/images/media/drink/9koz3f1643821062.jpg,vodka|tonic water|lemon peel,3,"- 4 cl Vodka
+- 10 cl Acqua tonica
+- 1 Slice Scorza di limone"
+Vodka Martini,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare la vodka e il vermouth insieme ad alcuni cubetti di ghiaccio, filtrare in una coppetta da cocktail, aggiungere l'oliva e servire.",https://www.thecocktaildb.com/images/media/drink/qyxrqw1439906528.jpg,vodka|dry vermouth|olive,3,"- 1 1/2 oz Vodka
+- 3/4 oz Vermouth secco
+- 1 Oliva"
+Vodka Russian,Ordinary Drink,Alcoholic,Collins Glass,"Versare tutti gli ingredienti in un bicchiere, mescola bene.",https://www.thecocktaildb.com/images/media/drink/rpttur1454515129.jpg,vodka|schweppes russchian,2,"- 2 oz Vodka
+- Schweppes Russchian"
+Vermouth Cassis,Ordinary Drink,Alcoholic,Highball glass,"Mescolare il vermouth e la creme de cassis in un bicchiere highball con cubetti di ghiaccio.Riempi con acqua gassata, mescola di nuovo e servi.",https://www.thecocktaildb.com/images/media/drink/tswpxx1441554674.jpg,dry vermouth|creme de cassis|carbonated water,3,"- 1 1/2 oz Vermouth secco
+- 3/4 oz Creme de Cassis
+- Carbonated water"
+Victory Collins,Ordinary Drink,Alcoholic,Collins glass,Shakerare tutti gli ingredienti (tranne la fetta d'arancia) con ghiaccio e filtrare in un bicchiere Collins con cubetti di ghiaccio.Aggiungere la fetta d'arancia e servire.,https://www.thecocktaildb.com/images/media/drink/lx0lvs1492976619.jpg,vodka|lemon juice|grape juice|powdered sugar|orange,5,"- 1 1/2 oz Vodka
+- 3 oz Succo di limone
+- 3 oz unsweetened Grape juice
+- 1 tsp Zucchero a velo
+- 1 slice Arancia"
+Vodka And Tonic,Ordinary Drink,Alcoholic,Highball glass,"Versare la vodka in un bicchiere highball sopra i cubetti di ghiaccio. Riempi con acqua tonica, mescola e servi.",https://www.thecocktaildb.com/images/media/drink/lmj2yt1504820500.jpg,vodka|tonic water,2,"- 2 oz Vodka
+- Acqua tonica"
+Valencia Cocktail,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/9myuc11492975640.jpg,apricot brandy|orange juice|orange bitters,3,"- 1 1/2 oz Apricot brandy
+- 1 tblsp Succo d'arancia
+- 2 dashes Orange bitters"
+Whisky Mac,Ordinary Drink,Alcoholic,Collins Glass,Versare entrambi gli ingredienti in un calice da vino senza ghiaccio.,https://www.thecocktaildb.com/images/media/drink/yvvwys1461867858.jpg,scotch|wine,2,"- 1 1/2 oz Scotch
+- 1 oz Green Ginger Wine"
+White Lady,Ordinary Drink,Alcoholic,Cocktail glass,Aggiungere tutti gli ingredienti in uno shaker pieno di ghiaccio.Shakerare bene e filtrare in una coppetta da cocktail grande.,https://www.thecocktaildb.com/images/media/drink/jofsaz1504352991.jpg,gin|triple sec|lemon juice,3,"- 4cl Gin
+- 3cl Triple Sec
+- 2cl Succo di limone"
+Wine Punch,Punch / Party Drink,Alcoholic,Collins Glass,Unisci tutti gli ingredienti e versa sopra un po’ di cubetti di ghiaccio.,https://www.thecocktaildb.com/images/media/drink/txustu1473344310.jpg,red wine|lemon|orange juice|orange|pineapple juice,5,"- 1 bottle Vino rosso
+- 2 Limone
+- 1 cup Succo d'arancia
+- 3 Arancia
+- 1 cup Succo d'ananas"
+Wine Cooler,Punch / Party Drink,Optional alcohol,Collins Glass,Mescolare vino e bibita. Aggiungi il ghiaccio. Versare nel bicchiere.,https://www.thecocktaildb.com/images/media/drink/yutxtv1473344210.jpg,red wine|lemon-lime soda|ice,3,"- 2 oz white or Vino rosso
+- 5 oz Lemon-lime soda
+- cubes Ghiaccio"
+Winter Rita,Beer,Alcoholic,Highball Glass,"Bordare il bicchiere con del sale. Unire tutti gli ingredienti, shakerare con ghiaccio e filtrare su ghiaccio fresco. ⠀",https://www.thecocktaildb.com/images/media/drink/fwpd0v1614006733.jpg,tequila|campari|lime juice|orange juice|rosemary syrup|salt,6,"- 1 2/3 oz Tequila
+- 1/4 oz Campari
+- 3/4 oz Succo di lime
+- 1/2 oz Succo d'arancia
+- 1/2 oz Rosemary Syrup
+- Dash Sale"
+Whiskey Sour,Ordinary Drink,Alcoholic,Old-fashioned glass,"Shakerare con ghiaccio.Filtrare in un bicchiere freddo, guarnire e servire.Se servito ""On the rocks"", filtra gli ingredienti in un bicchiere vecchio stile pieno di ghiaccio.",https://www.thecocktaildb.com/images/media/drink/hbkfsh1589574990.jpg,blended whiskey|lemon|powdered sugar|cherry,4,"- 2 oz Blended whiskey
+- Juice of 1/2 Limone
+- 1/2 tsp Zucchero a velo
+- 1 Ciliegia
+- 1/2 slice Limone"
+White Russian,Ordinary Drink,Alcoholic,Old-fashioned glass,Versare la vodka e il liquore al caffè sui cubetti di ghiaccio in un bicchiere vecchio stile.Farcite con crema leggera e servite.,https://www.thecocktaildb.com/images/media/drink/vsrupw1472405732.jpg,vodka|coffee liqueur|light cream,3,"- 2 oz Vodka
+- 1 oz Coffee liqueur
+- Panna leggera"
+Winter Paloma,Cocktail,Alcoholic,Highball glass,"Il Paloma preferito da tutti riceve un delizioso restyling indiano. Tequila reposado infuso con ""Timur Pepper"" che ha note agrumate e di pompelmo ed è coltivato ai piedi dell'Himalaya. Produce anche una sensazione leggermente intorpidita e formicolio sul labbro quando viene consumato. Abbiamo anche aromatizzato il succo di pompelmo fresco con la calda miscela di spezie dell'Himalaya. La combinazione di tutti questi elementi interessanti ci ha permesso di elevare la tua esperienza di sorseggiare Paloma.",https://www.thecocktaildb.com/images/media/drink/u5f0pz1614007748.jpg,tequila|grapefruit juice|lime juice|agave syrup|pepper,5,"- 2 shots Tequila
+- Top Succo di pompelmo
+- Juice of 1 Succo di lime
+- 1 tsp Agave Syrup
+- Dash Pepe"
+White Wine Sangria,Punch / Party Drink,Alcoholic,Pitcher,"Trita il limone, il lime e altri frutti a pezzi grandi. Riempite la brocca con il vino bianco e aggiungete il Brandy di mele. Versare a piacere l'acqua di seltz.",https://www.thecocktaildb.com/images/media/drink/hnuod91587851576.jpg,lime|lemon|white wine|strawberries|apple|apple brandy|soda water,7,"- 1 Lime
+- 1 Limone
+- 750 ml Vino bianco
+- 1 cup Fragole
+- 1 cup Apple
+- 3 shots Apple Brandy
+- Top Soda (acqua frizzante)"
+Whitecap Margarita,Other / Unknown,Alcoholic,Margarita/Coupette glass,Metti tutti gli ingredienti in un frullatore e frulla fino a che non diventa liscio.,https://www.thecocktaildb.com/images/media/drink/srpxxp1441209622.jpg,ice|tequila|cream of coconut|lime juice,4,"- 1 cup Ghiaccio
+- 2 oz Tequila
+- 1/4 cup Cream of coconut
+- 3 tblsp fresh Succo di lime"
+Waikiki Beachcomber,Ordinary Drink,Alcoholic,Cocktail glass,"Shakerare tutti gli ingredienti con ghiaccio, filtrare in una coppetta da cocktail e servire.",https://www.thecocktaildb.com/images/media/drink/ysuqus1441208583.jpg,triple sec|gin|pineapple juice,3,"- 3/4 oz Triple sec
+- 3/4 oz Gin
+- 1 tblsp Succo d'ananas"
+Yellow Bird,Cocktail,Alcoholic,Cocktail glass,Shakerare e filtrare in una coppetta da cocktail ghiacciata,https://www.thecocktaildb.com/images/media/drink/2t9r6w1504374811.jpg,white rum|galliano|triple sec|lime juice,4,"- 3 cl Rum bianco
+- 1.5 cl Galliano
+- 1.5 cl Triple Sec
+- 1.5 cl Succo di lime"
+Yoghurt Cooler,Other / Unknown,Non alcoholic,Highball Glass,"Mettere tutti gli ingredienti nella caraffa del frullatore - coprire e montare a velocità media fino a quando non sono ben amalgamati.Nota: usa molto ghiaccio in questo - ottimo nelle giornate calde!Versare in un bicchiere alto, 2 medi o 3 piccoli e bere.Per aggiungere il ghiaccio: rimuovere il centro del coperchio mentre il frullatore è acceso - far cadere 3 o 4 cubetti di ghiaccio e frullare fino a quando non saranno completamente schiacciati.",https://www.thecocktaildb.com/images/media/drink/trttrv1441254466.jpg,yoghurt|fruit|ice,3,"- 1 cup Yoghurt
+- 1 cup Fruit
+- Ghiaccio"
+Zorro,Coffee / Tea,Alcoholic,Coffee Mug,Aggiungere il tutto e versare il caffè nero e aggiungere sopra la panna montata.,https://www.thecocktaildb.com/images/media/drink/kvvd4z1485621283.jpg,sambuca|baileys irish cream|white creme de menthe,3,"- 2 cl Sambuca
+- 2 cl Baileys irish cream
+- 2 cl White Creme de Menthe"
+Zinger,Soft Drink,Alcoholic,Highball glass,Prendi un bicchierino e versa tre shot di grappa.,https://www.thecocktaildb.com/images/media/drink/iixv4l1485620014.jpg,peachtree schnapps|surge,2,"- 4 shots Peachtree schnapps
+- 4 shots Surge"
+Zoksel,Soft Drink,Alcoholic,Beer pilsner,"Nessuna istruzione di miscelazione specifica, versa ogni ingrediente in un bicchiere.",https://www.thecocktaildb.com/images/media/drink/ft8ed01485620930.jpg,beer|root beer|lemonade|coca-cola|7-up|creme de cassis|lemon,7,"- Birra
+- Root beer
+- Lemonade
+- slice Coca-Cola
+- 7-Up
+- Creme de Cassis
+- Limone"
+Zombie,Cocktail,Alcoholic,Hurricane glass,"Frullare ad alta velocità per non più di 5 secondi.
+Versare in un bicchiere, aggiungere i cubetti di ghiaccio per farcire, quindi aggiungere la guarnizione.
+* Preparato per Donn: porta a ebollizione 3 bastoncini di cannella tritati, 1 tazza di zucchero e 1 tazza di acqua, mescolando fino a quando lo zucchero si è sciolto.
+Cuocere a fuoco lento per 2 minuti, quindi togliere dal fuoco e lasciare riposare per almeno 2 ore prima di filtrare in una bottiglia di vetro pulita.
+Quindi aggiungere 1 parte di sciroppo e 2 parti di succo di pompelmo fresco insieme.",https://www.thecocktaildb.com/images/media/drink/2en3jk1509557725.jpg,rum|gold rum|151 proof rum|pernod|grenadine|lime juice|angostura bitters,7,"- 1 1/2 oz Rum
+- 1 1/2 oz Gold rum
+- 1 oz 151 proof rum
+- 1 tsp Pernod
+- 1 tsp Granatina
+- 1 tsp Succo di lime
+- 1 drop Angostura Bitters"
+Zambeer,Soft Drink,Alcoholic,Collins Glass,Mescolare la sambuca con la birra alla radice e mescolare. Aggiungi il ghiaccio,https://www.thecocktaildb.com/images/media/drink/bje5401485619578.jpg,sambuca|root beer|ice,3,"- 1 1/2 oz Sambuca
+- Add 10 oz Root beer
+- cubes Ghiaccio"
+Zorbatini,Cocktail,Alcoholic,Cocktail glass,"Versare tutti gli ingredienti nel mixing glass con cubetti di ghiaccio.
+Mescolare bene.
+Filtrare in una coppetta da cocktail Martini ghiacciata.
+Guarnisci con l'oliva.",https://www.thecocktaildb.com/images/media/drink/wtkqgb1485621155.jpg,vodka|ouzo,2,"- 1 1/4 oz Stoli Vodka
+- 1/4 oz Ouzo"
+Zenmeister,Ordinary Drink,Alcoholic,Collins Glass,Mescola e divertiti,https://www.thecocktaildb.com/images/media/drink/qyuvsu1479209462.jpg,jägermeister|root beer,2,"- 1/2 oz Jägermeister
+- 1/2 oz Root beer"
+Zipperhead,Shot,Alcoholic,Whiskey sour glass,"Riempi il bicchiere con il ghiaccio, aggiungi la cannuccia prima di aggiungere il liquore.",https://www.thecocktaildb.com/images/media/drink/r2qzhu1485620235.jpg,chambord raspberry liqueur|vodka|soda water,3,"- 1 shot Chambord raspberry liqueur
+- 1 shot Vodka
+- Fill with Soda (acqua frizzante)"
+Zima Blaster,Ordinary Drink,Alcoholic,Hurricane glass,"Riempi il bicchiere di ghiaccio.
+Versare Chambord, quindi farcire con Zima.
+Mescola e divertiti.",https://www.thecocktaildb.com/images/media/drink/1wifuv1485619797.jpg,zima|chambord raspberry liqueur,2,"- 12 oz Zima
+- 3 oz Chambord raspberry liqueur"
+Zizi Coin-coin,Punch / Party Drink,Alcoholic,Margarita/Coupette glass,"Versare 5 cl di Cointreau su ghiaccio, aggiungere 2 cl di succo di limone (o lime) fresco, mescolare delicatamente e infine aggiungere fettine di limone / lime in un bicchiere.",https://www.thecocktaildb.com/images/media/drink/0fbo2t1485620752.jpg,cointreau|lemon juice|ice|lemon,4,"- 5 cl Cointreau
+- 2 cl Succo di limone
+- cubes Ghiaccio
+- or lime Limone"
+Zimadori Zinger,Punch / Party Drink,Alcoholic,Collins glass,Versare Zima in un bicchiere Collins sopra ghiaccio e poi versare lo shot di Midori.,https://www.thecocktaildb.com/images/media/drink/bw8gzx1485619920.jpg,midori melon liqueur|zima,2,"- 1.5 oz Midori melon liqueur
+- 12 oz Zima"
+Zippy's Revenge,Cocktail,Alcoholic,Old-fashioned glass,"Mescolare Kool-Aid a piacere quindi aggiungere Rum e Amaretto.
+Agitare bene per sciogliere lo zucchero nel Kool-Aid.
+Servire freddo",https://www.thecocktaildb.com/images/media/drink/1sqm7n1485620312.jpg,amaretto|rum|kool-aid,3,"- 2 oz Amaretto
+- 2 oz Rum
+- 4 oz Grape Kool-Aid"
+Ziemes Martini Apfelsaft,Ordinary Drink,Alcoholic,Collins Glass,"Servire senza ghiaccio.
+Almeno il succo dovrebbe avere la temperatura ambiente.",https://www.thecocktaildb.com/images/media/drink/xnzr2p1485619687.jpg,vermouth|apple juice,2,"- 4 cl Vermouth
+- 16 cl Succo di mela"
+155 Belmont,Cocktail,Alcoholic,White wine glass,"Miscela con ghiaccio.
+Servire in un bicchiere da vino.
+Guarnire con una carota.",https://www.thecocktaildb.com/images/media/drink/yqvvqs1475667388.jpg,dark rum|light rum|vodka|orange juice,4,"- 1 shot Rum scuro
+- 2 shots Rum bianco
+- 1 shot Vodka
+- 1 shot Succo d'arancia"
+110 in the shade,Beer,Alcoholic,Beer Glass,"Riempi un bicchierino di tequila.
+Riempi un boccale di birra con la birra chiara.
+Metti il bicchierino nella birra e bevi velocemente.",https://www.thecocktaildb.com/images/media/drink/xxyywq1454511117.jpg,lager|tequila,2,"- 16 oz Birra lager
+- 1.5 oz Tequila"
+151 Florida Bushwacker,Shake,Alcoholic,Beer mug,"Combina tutti gli ingredienti.
+Frulla fino a che è liscio.
+Guarnire con scaglie di cioccolato se lo si desidera.",https://www.thecocktaildb.com/images/media/drink/rvwrvv1468877323.jpg,malibu rum|light rum|151 proof rum|dark creme de cacao|cointreau|milk|coconut liqueur|vanilla ice-cream,8,"- 1/2 oz Malibu rum
+- 1/2 oz Rum bianco
+- 1/2 oz Bacardi 151 proof rum
+- 1 oz Dark Creme de Cacao
+- 1 oz Cointreau
+- 3 oz Latte
+- 1 oz Coconut liqueur
+- 1 cup Vanilla ice-cream"
+252,Shot,Alcoholic,Shot glass,"Aggiungi entrambi gli ingredienti al bicchierino, bevi e ubriacati velocemente",https://www.thecocktaildb.com/images/media/drink/rtpxqw1468877562.jpg,151 proof rum|wild turkey,2,"- 1/2 shot Bacardi 151 proof rum
+- 1/2 shot Wild Turkey"
+24k nightmare,Shot,Alcoholic,Shot glass,"Aggiungere gli ingredienti dopo aver versato un po’ di ghiaccio, agitare e versare.",https://www.thecocktaildb.com/images/media/drink/yyrwty1468877498.jpg,goldschlager|jägermeister|rumple minze|151 proof rum,4,"- 1/2 oz Goldschlager
+- 1/2 oz Jägermeister
+- 1/2 oz Rumple Minze
+- 1/2 oz Bacardi 151 proof rum"
+3 Wise Men,Shot,Alcoholic,Collins glass,mettetele in un bicchiere ... E buona fortuna!,https://www.thecocktaildb.com/images/media/drink/wxqpyw1468877677.jpg,jack daniels|johnnie walker|jim beam,3,"- 1/3 oz Jack Daniels
+- 1/3 oz Johnnie Walker
+- 1/3 oz Jim Beam"
+3-Mile Long Island Iced Tea,Ordinary Drink,Alcoholic,Collins Glass,Riempi un bicchiere da almeno 400ml con ghiaccio e alcol. Riempire i restanti 2/3 di bicchiere di cola e il resto di bevanda sweet & sour. Completare con un pizzico di bitter e uno spicchio di limone.,https://www.thecocktaildb.com/images/media/drink/rrtssw1472668972.jpg,gin|light rum|tequila|triple sec|vodka|coca-cola|sweet and sour|bitters|lemon,9,"- 1/2 oz Gin
+- 1/2 oz Rum bianco
+- 1/2 oz Tequila
+- 1/2 oz Triple sec
+- 1/2 oz Vodka
+- 1/2 oz Coca-Cola
+- 1-2 dash Sweet and sour
+- 1 wedge Bitters
+- Garnish with Limone"
+410 Gone,Ordinary Drink,Alcoholic,Collins Glass,Versa in un bicchiere tutti gli ingredienti. Agitare bene,https://www.thecocktaildb.com/images/media/drink/xtuyqv1472669026.jpg,peach vodka|coca-cola,2,"- 2-3 oz Peach Vodka
+- Coca-Cola"
+50/50,Ordinary Drink,Alcoholic,Collins Glass,"Riempire un bicchiere con ghiaccio tritato.
+Aggiungi la vodka.
+Aggiungi un tocco di grand-Marnier.
+Riempi di succo d'arancia",https://www.thecocktaildb.com/images/media/drink/wwpyvr1461919316.jpg,vanilla vodka|grand marnier|orange juice,3,"- 2 1/2 oz Vanilla vodka
+- 1 splash Grand Marnier
+- Fill with Succo d'arancia"
+501 Blue,Ordinary Drink,Alcoholic,Collins Glass,Mescolare quantità uguali in un bicchiere con ghiaccio.,https://www.thecocktaildb.com/images/media/drink/ywxwqs1461867097.jpg,blue curacao|blueberry schnapps|vodka|sour mix|7-up,5,"- Blue Curacao
+- Blueberry schnapps
+- Vodka
+- Sour mix
+- 7-Up"
+57 Chevy with a White License Plate,Cocktail,Alcoholic,Highball glass,"1. Riempi un bicchiere di tipo highball con ghiaccio
+2. Aggiungere la crema di cacao bianca e la vodka
+3. mescolare",https://www.thecocktaildb.com/images/media/drink/qyyvtu1468878544.jpg,creme de cacao|vodka,2,"- 1 oz white Creme de Cacao
+- 1 oz Vodka"
+69 Special,Ordinary Drink,Alcoholic,Collins Glass,"Versare 60ml di Gin.
+Aggiungi 120ml di  7 Up/Sprite.
+Aggiungi il succo di limone per insaporire.
+Se sei debole, rabbocca il bicchiere con più 7-Up/Sprite.",https://www.thecocktaildb.com/images/media/drink/vqyxqx1472669095.jpg,gin|7-up|lemon juice,3,"- 2 oz dry Gin
+- 4 oz 7-Up
+- 0.75 oz Succo di limone"
+747,Shot,Alcoholic,Shot glass,"Versa Kahlua, Baileys e poi Frangelico.",https://www.thecocktaildb.com/images/media/drink/xxsxqy1472668106.jpg,kahlua|baileys irish cream|frangelico,3,"- 1/3 part Kahlua
+- 1/3 part Baileys irish cream
+- 1/3 part Frangelico"
+747 Drink,Cocktail,Alcoholic,Highball glass,"Riempi un bicchiere Collins di ghiaccio.
+Versare la vodka, lo sciroppo di lime e il succo di mirtillo rosso.
+Riempi con Sprite.
+Guarnire con una fetta di lime o dei mirtilli rossi",https://www.thecocktaildb.com/images/media/drink/i9suxb1582474926.jpg,vodka|roses sweetened lime juice|cranberry juice|sprite,4,"- 1 oz Vodka
+- 1 oz Roses sweetened lime juice
+- 1 oz Succo di mirtillo
+- Top Sprite"
+9 1/2 Weeks,Cocktail,Alcoholic,Cocktail glass,"Unisci tutti gli ingredienti in una planetaria.
+Raffredda e versa in un bicchiere da cocktail.
+Guarnire con la fragola a fette.",https://www.thecocktaildb.com/images/media/drink/xvwusr1472669302.jpg,absolut citron|orange curacao|strawberry liqueur|orange juice,4,"- 2 oz Absolut Citron
+- 1/2 oz Orange Curacao
+- 1 splash Strawberry liqueur
+- 1 oz Succo d'arancia"

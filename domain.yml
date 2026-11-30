@@ -1,0 +1,206 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - ask_capabilities
+  - out_of_scope
+  - stop
+  - affirm
+  - deny
+  - ask_cocktail_recipe
+  - ask_by_spirit
+  - ask_mocktails
+  - start_pantry_match
+  - provide_ingredients
+  - start_recommendation
+  - provide_max_ingredients
+
+entities:
+  - cocktail_name
+  - ingredient
+  - max_ingredients
+
+slots:
+  cocktail_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: cocktail_name
+
+  spirit:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: ingredient
+
+  user_ingredients:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        not_intent:
+          - stop
+        conditions:
+          - active_loop: pantry_match_form
+            requested_slot: user_ingredients
+
+  is_alcoholic:
+    type: categorical
+    values:
+      - Alcoholic
+      - Non alcoholic
+      - Any
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        not_intent:
+          - stop
+        conditions:
+          - active_loop: pantry_match_form
+            requested_slot: is_alcoholic
+      - type: from_text
+        not_intent:
+          - stop
+        conditions:
+          - active_loop: recommend_cocktail_form
+            requested_slot: is_alcoholic
+
+  category:
+    type: categorical
+    values:
+      - Cocktail
+      - Ordinary Drink
+      - Shot
+      - Any
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        not_intent:
+          - stop
+        conditions:
+          - active_loop: recommend_cocktail_form
+            requested_slot: category
+
+  max_ingredients:
+    type: float
+    min_value: 1
+    max_value: 15
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: max_ingredients
+        conditions:
+          - active_loop: recommend_cocktail_form
+            requested_slot: max_ingredients
+      - type: from_text
+        not_intent:
+          - stop
+        conditions:
+          - active_loop: recommend_cocktail_form
+            requested_slot: max_ingredients
+
+  fallback_count:
+    type: float
+    initial_value: 0.0
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+forms:
+  pantry_match_form:
+    required_slots:
+      - user_ingredients
+      - is_alcoholic
+
+  recommend_cocktail_form:
+    required_slots:
+      - is_alcoholic
+      - category
+      - max_ingredients
+
+responses:
+  utter_greet:
+    - text: >-
+        Ciao! 🍸 Sono **BarmanBot**, il tuo assistente mixologist personale.
+        Chiedimi la ricetta di un cocktail, cosa preparare con gli ingredienti che hai in casa,
+        oppure fatti consigliare un drink per stasera!
+        (Scrivi *"Cosa sai fare?"* per vedere tutte le mie funzioni.)
+
+  utter_goodbye:
+    - text: "Alla prossima! Cin cin 🥂 e bevi responsabilmente!"
+    - text: "Ciao! Se ti serve un'altra ricetta sono sempre dietro il bancone 🍸"
+
+  utter_capabilities:
+    - text: |-
+        Ecco cosa posso fare per te 🍸:
+        1️⃣ **Ricette e foto**: chiedimi *"Come si fa il Mojito?"* (funziona anche con piccoli errori di battitura!).
+        2️⃣ **Ricerca per distillato/ingrediente**: chiedimi *"Che cocktail posso fare con il gin?"*.
+        3️⃣ **Mocktail analcolici**: chiedimi *"Dammi dei cocktail analcolici"*.
+        4️⃣ **Cosa ho in casa (Dispensa)**: dimmi *"Cosa posso preparare con quello che ho in casa?"* e calcolerò i cocktail migliori in base ai tuoi ingredienti.
+        5️⃣ **Consiglio personalizzato**: dimmi *"Consigliami un cocktail"* per filtrare per alcolico/analcolico, categoria e numero massimo di ingredienti.
+
+        In qualsiasi momento durante un questionario puoi scrivere **"stop"** o **"annulla"** per uscire.
+
+  utter_out_of_scope:
+    - text: >-
+        Mi dispiace, sono un barman digitale 🍸: me ne intendo solo di cocktail, ricette e ingredienti!
+        Chiedimi pure una ricetta, un mocktail oppure cosa preparare con quello che hai in casa.
+
+  utter_form_cancelled:
+    - text: "Nessun problema, ho annullato l'operazione! 🍸 Dimmi pure cos'altro posso fare per te."
+
+  utter_ask_pantry_match_form_user_ingredients:
+    - text: >-
+        Elencami gli ingredienti che hai in casa separati da virgola
+        (es. *gin, tonica, limone* oppure *rum bianco, menta, lime, zucchero*):
+
+  utter_ask_pantry_match_form_is_alcoholic:
+    - text: "Preferisci un drink alcolico, analcolico o è indifferente?"
+      buttons:
+        - title: "🍸 Alcolico"
+          payload: "Alcoholic"
+        - title: "🍹 Analcolico"
+          payload: "Non alcoholic"
+        - title: "🤷 Indifferente"
+          payload: "Any"
+
+  utter_ask_recommend_cocktail_form_is_alcoholic:
+    - text: "Vuoi un cocktail alcolico o analcolico?"
+      buttons:
+        - title: "🍸 Alcolico"
+          payload: "Alcoholic"
+        - title: "🍹 Analcolico"
+          payload: "Non alcoholic"
+
+  utter_ask_recommend_cocktail_form_category:
+    - text: "Che categoria di drink preferisci?"
+      buttons:
+        - title: "🍸 Classico/Cocktail"
+          payload: "Cocktail"
+        - title: "🥃 Ordinary Drink"
+          payload: "Ordinary Drink"
+        - title: "🥃 Shot"
+          payload: "Shot"
+        - title: "🤷 Qualsiasi"
+          payload: "Any"
+
+  utter_ask_recommend_cocktail_form_max_ingredients:
+    - text: "Quanti ingredienti al massimo vuoi usare? (Inserisci un numero da 2 a 15, es. 4)"
+
+actions:
+  - action_ask_cocktail_recipe
+  - action_ask_by_spirit
+  - action_ask_mocktails
+  - validate_pantry_match_form
+  - action_submit_pantry_match
+  - validate_recommend_cocktail_form
+  - action_submit_recommend_cocktail
+  - action_default_fallback
+  - action_reset_slots
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,108 @@
+version: "3.1"
+
+rules:
+  - rule: Saluta l'utente
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Saluta alla fine
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Spiega le funzionalità del bot
+    steps:
+      - intent: ask_capabilities
+      - action: utter_capabilities
+
+  - rule: Gestisci domande fuori contesto
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  - rule: Gestisci NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: action_default_fallback
+
+  - rule: Chiedi ricetta di un cocktail
+    steps:
+      - intent: ask_cocktail_recipe
+      - action: action_ask_cocktail_recipe
+
+  - rule: Cerca cocktail per distillato o ingrediente
+    steps:
+      - intent: ask_by_spirit
+      - action: action_ask_by_spirit
+
+  - rule: Mostra cocktail analcolici (mocktail)
+    steps:
+      - intent: ask_mocktails
+      - action: action_ask_mocktails
+
+  # --- FORM 1: pantry_match_form ---
+  - rule: Attiva pantry_match_form
+    steps:
+      - intent: start_pantry_match
+      - action: pantry_match_form
+      - active_loop: pantry_match_form
+
+  - rule: Invia pantry_match_form al completamento
+    condition:
+      - active_loop: pantry_match_form
+    steps:
+      - action: pantry_match_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_submit_pantry_match
+
+  - rule: Interrompi pantry_match_form su richiesta stop
+    condition:
+      - active_loop: pantry_match_form
+    steps:
+      - intent: stop
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_slots
+      - action: utter_form_cancelled
+
+  # --- FORM 2: recommend_cocktail_form ---
+  - rule: Attiva recommend_cocktail_form
+    steps:
+      - intent: start_recommendation
+      - action: recommend_cocktail_form
+      - active_loop: recommend_cocktail_form
+
+  - rule: Invia recommend_cocktail_form al completamento
+    condition:
+      - active_loop: recommend_cocktail_form
+    steps:
+      - action: recommend_cocktail_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_submit_recommend_cocktail
+
+  - rule: Interrompi recommend_cocktail_form su richiesta stop
+    condition:
+      - active_loop: recommend_cocktail_form
+    steps:
+      - intent: stop
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_slots
+      - action: utter_form_cancelled
+
+  - rule: Gestisci stop fuori dai form
+    condition:
+      - active_loop: null
+    steps:
+      - intent: stop
+      - action: action_reset_slots
+      - action: utter_form_cancelled

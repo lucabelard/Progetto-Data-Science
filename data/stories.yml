@@ -1,0 +1,84 @@
+version: "3.1"
+
+stories:
+  - story: Saluto, richiesta ricetta e saluto finale
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_cocktail_recipe
+        entities:
+          - cocktail_name: "Mojito"
+      - action: action_ask_cocktail_recipe
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Richiesta capacità, ricerca per distillato e mocktail
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_capabilities
+      - action: utter_capabilities
+      - intent: ask_by_spirit
+        entities:
+          - ingredient: "gin"
+      - action: action_ask_by_spirit
+      - intent: ask_mocktails
+      - action: action_ask_mocktails
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Flusso completo pantry_match_form
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: start_pantry_match
+      - action: pantry_match_form
+      - active_loop: pantry_match_form
+      - active_loop: null
+      - action: action_submit_pantry_match
+      - intent: affirm
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Flusso completo recommend_cocktail_form seguito da ricetta
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: start_recommendation
+      - action: recommend_cocktail_form
+      - active_loop: recommend_cocktail_form
+      - active_loop: null
+      - action: action_submit_recommend_cocktail
+      - intent: ask_cocktail_recipe
+        entities:
+          - cocktail_name: "Negroni"
+      - action: action_ask_cocktail_recipe
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Interruzione pantry_match_form e richiesta mocktail
+    steps:
+      - intent: start_pantry_match
+      - action: pantry_match_form
+      - active_loop: pantry_match_form
+      - intent: stop
+      - action: action_deactivate_loop
+      - active_loop: null
+      - action: action_reset_slots
+      - action: utter_form_cancelled
+      - intent: ask_mocktails
+      - action: action_ask_mocktails
+
+  - story: Domanda out of scope seguita da consiglio cocktail
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+      - intent: ask_capabilities
+      - action: utter_capabilities
+      - intent: start_recommendation
+      - action: recommend_cocktail_form
+      - active_loop: recommend_cocktail_form
+      - active_loop: null
+      - action: action_submit_recommend_cocktail
+      - intent: goodbye
+      - action: utter_goodbye
