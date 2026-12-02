@@ -188,9 +188,6 @@ Dalla Figura \ref{fig:feature_importance} si evince chiaramente quali siano i fa
 % =========================================================================
 \subsection{Evoluzione del Modello: Classificazione Gerarchica e Modelli Specialisti}
 
-\noindent\textit{Nota metodologica sui riferimenti visivi: Si precisa preliminarmente che tutti i grafici e gli elaborati diagnostici presentati e discussi all'interno della presente sezione sono consultabili e archiviati nella cartella \texttt{figures\_contu} del repository di progetto.}
-
-\vspace{0.3cm}
 L'analisi critica condotta nelle sezioni precedenti ha posto in luce un'evidenza empirica di fondamentale rilievo: sebbene l'architettura di Ensemble Learning (Voting e Stacking Classifier) abbia permesso di raggiungere un'accuratezza ragguardevole del \textbf{68.90\%} sui 15 generi musicali di partenza (a fronte di una baseline probabilistica casuale del $6.67\%$), l'esame approfondito della matrice di confusione (Figura \ref{fig:confusion_matrix}) rivela che gli errori di classificazione non sono distribuiti in maniera casuale né uniforme nello spazio ipersferico delle classi. Al contrario, la quasi totalità dei falsi positivi e dei falsi negativi si manifesta sistematicamente all'interno di cluster di sottogeneri caratterizzati da un'evidente parentela stilistica e produttiva, quali le costanti intersezioni tra \textit{Rap}, \textit{Underground Rap}, \textit{Dark Trap} e \textit{Trap Metal}, oppure le sovrapposizioni tra i sottogeneri del clubbing elettronico.
 
 Tale riscontro dimostra che l'approccio ``piatto'' (\textit{flat multiclass classification}) soffre di un limite concettuale: costringere un singolo modello a tracciare contemporaneamente superfici decisionali che separino macro-universi sonori radicalmente eterogenei (ad esempio un brano Drum and Bass da una traccia Pop) e, al contempo, micro-differenze sottili tra sottogeneri stilisticamente contigui genera una complessa interferenza di confine (\textit{boundary confusion}). 
@@ -216,7 +213,7 @@ Su tale configurazione a 4 classi è stato riaddestrato il modello d'insieme (Vo
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{figures_contu/fig08_confusion_matrix_macro.png}
-    \caption{Matrice di confusione normalizzata del Voting Classifier sulle 4 Macro-Famiglie (archivio \texttt{figures\_contu/fig08\_confusion\_matrix\_macro.png}).}
+    \caption{Matrice di confusione normalizzata del Voting Classifier sulle 4 Macro-Famiglie.}
     \label{fig:confusion_matrix_macro}
 \end{figure}
 
@@ -231,7 +228,7 @@ L'analisi della Figura \ref{fig:confusion_matrix_macro} evidenzia una concentraz
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{figures_contu/fig10_roc_curves_macro.png}
-    \caption{Curve ROC One-vs-Rest per le 4 Macro-Famiglie, con un AUC medio globale pari a 0.98 (archivio \texttt{figures\_contu/fig10\_roc\_curves\_macro.png}).}
+    \caption{Curve ROC One-vs-Rest per le 4 Macro-Famiglie, con un AUC medio globale pari a 0.98.}
     \label{fig:roc_macro}
 \end{figure}
 
@@ -240,7 +237,7 @@ L'eccellenza discriminante al Livello 1 è pienamente corroborata dall'analisi d
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures_contu/fig13_feature_importance_macro.png}
-    \caption{Importanza relativa delle feature per lo scenario a Macro-Generi calcolata da Random Forest e XGBoost (archivio \texttt{figures\_contu/fig13\_feature\_importance\_macro.png}).}
+    \caption{Importanza relativa delle feature per lo scenario a Macro-Generi calcolata da Random Forest e XGBoost.}
     \label{fig:feature_importance_macro}
 \end{figure}
 
@@ -288,7 +285,7 @@ Le matrici di confusione normalizzate prodotte dai quattro specialisti sul Test 
         \caption{Specialista Urban/Rap (evidente overlap acustico).}
         \label{fig:sp_urban_rap}
     \end{subfigure}
-    \caption{Matrici di confusione dei 4 classificatori specialisti XGBoost di Livello 2 addestrati sulle singole macro-famiglie (file della suite \texttt{figures\_contu}).}
+    \caption{Matrici di confusione dei 4 classificatori specialisti XGBoost di Livello 2 addestrati sulle singole macro-famiglie.}
     \label{fig:specialist_confusion_matrices}
 \end{figure}
 
@@ -318,7 +315,7 @@ Nel momento in cui nel segnale acustico sono presenti differenze timbriche, spet
 
 Alla luce di questa constatazione, il drastico crollo delle performance riscontrato nello specialista \textit{Urban/Rap} non può e non deve essere interpretato come un limite matematico dei modelli predittivi, né come una carenza nel processo di tuning degli iperparametri o nella formulazione del training set. Al contrario, tale esito costituisce la \textbf{formale dimostrazione empirica che i sottogeneri del macro-universo Urban/Rap condividono la medesima, identica impronta e firma acustica}.
 
-Dal punto di vista dell'elaborazione del segnale e dell'estrazione delle caratteristiche sonore (BPM, danceability, energy, loudness, tempo e valence), una traccia classificata da Spotify come \textit{Rap}, \textit{Hiphop} o \textit{Underground Rap} non possiede alcuna differenziazione fisico-armonica misurabile. Le etichette attribuite dalla piattaforma per questa specifica famiglia non riflettono caratteristiche acustiche oggettive, bensì possiedono una valenza prettamente \textbf{culturale, sociologica, contestuale e di marketing editoriale}:
+Dal punto di vista dell'elaborazione del segnale e dell'estrazione delle caratteristiche sonore (tempo in BPM, danceability, energy, loudness e valence), una traccia classificata da Spotify come \textit{Rap}, \textit{Hiphop} o \textit{Underground Rap} non possiede alcuna differenziazione fisico-armonica misurabile. Le etichette attribuite dalla piattaforma per questa specifica famiglia non riflettono caratteristiche acustiche oggettive, bensì possiedono una valenza prettamente \textbf{culturale, sociologica, contestuale e di marketing editoriale}:
 \begin{itemize}
     \item La qualifica di \textit{Underground} rispetto a \textit{Rap} commerciale è determinata dal canale di distribuzione indipendente, dalla notorietà dell'artista e dal target del pubblico, non dal timbro della base musicale;
     \item La demarcazione tematica tra \textit{Dark Trap}, \textit{Trap Metal} o \textit{Hiphop} convenzionale risiede prevalentemente nel contenuto semantico dei testi, nel messaggio sociopolitico e nella crudezza verbale delle rime.
