@@ -123,42 +123,109 @@ forms:
 
 responses:
   utter_greet:
-    - text: >-
-        Ciao! 🍸 Sono **BarmanBot**, il tuo assistente mixologist personale.
-        Chiedimi la ricetta di un cocktail, cosa preparare con gli ingredienti che hai in casa,
-        oppure fatti consigliare un drink per stasera!
-        (Scrivi *"Cosa sai fare?"* per vedere tutte le mie funzioni.)
+    - text: |-
+        Ciao! 🍸 Sono BarmanBot, il tuo barman personale.
+
+        Posso aiutarti a trovare la ricetta di un cocktail, scoprire cosa preparare con gli ingredienti che hai in casa oppure consigliarti qualcosa di buono da bere stasera.
+
+        Scegli un'opzione qui sotto oppure scrivimi liberamente!
+      button_type: vertical
+      buttons:
+        - title: "🏠 Cosa ho in casa"
+          payload: "/start_pantry_match"
+        - title: "🎲 Consigliami un cocktail"
+          payload: "/start_recommendation"
+        - title: "🍹 Cocktail analcolici"
+          payload: "/ask_mocktails"
+        - title: "🥃 Cerca per distillato"
+          payload: "/ask_by_spirit"
+        - title: "📖 Cerca una ricetta"
+          payload: "/ask_cocktail_recipe"
 
   utter_goodbye:
-    - text: "Alla prossima! Cin cin 🥂 e bevi responsabilmente!"
-    - text: "Ciao! Se ti serve un'altra ricetta sono sempre dietro il bancone 🍸"
+    - text: "Alla prossima! Cin cin 🥂 e mi raccomando, bevi responsabilmente!"
+      button_type: vertical
+      buttons:
+        - title: "🏠 Torna al menu principale"
+          payload: "/greet"
+    - text: "Ciao! Quando hai voglia di un altro drink, io sono sempre qui dietro il bancone 🍸"
+      button_type: vertical
+      buttons:
+        - title: "🏠 Torna al menu principale"
+          payload: "/greet"
 
   utter_capabilities:
     - text: |-
-        Ecco cosa posso fare per te 🍸:
-        1️⃣ **Ricette e foto**: chiedimi *"Come si fa il Mojito?"* (funziona anche con piccoli errori di battitura!).
-        2️⃣ **Ricerca per distillato/ingrediente**: chiedimi *"Che cocktail posso fare con il gin?"*.
-        3️⃣ **Mocktail analcolici**: chiedimi *"Dammi dei cocktail analcolici"*.
-        4️⃣ **Cosa ho in casa (Dispensa)**: dimmi *"Cosa posso preparare con quello che ho in casa?"* e calcolerò i cocktail migliori in base ai tuoi ingredienti.
-        5️⃣ **Consiglio personalizzato**: dimmi *"Consigliami un cocktail"* per filtrare per alcolico/analcolico, categoria e numero massimo di ingredienti.
+        Ecco tutto quello che posso fare per te 🍸
 
-        In qualsiasi momento durante un questionario puoi scrivere **"stop"** o **"annulla"** per uscire.
+        1️⃣ Ricette e foto: scrivimi il nome di un cocktail (per esempio "Come si fa il Mojito?") e ti mando dosi, preparazione e foto. Funziona anche se sbagli a scrivere qualche lettera!
+        2️⃣ Ricerca per distillato: dimmi un ingrediente base, come "gin" o "rum", e ti propongo diversi drink.
+        3️⃣ Cocktail analcolici: ti mostro una selezione di drink senza alcol.
+        4️⃣ Dispensa di casa: dimmi cosa hai in casa e trovo i drink migliori che puoi preparare subito.
+        5️⃣ Consiglio su misura: ti faccio tre domande veloci per trovare il cocktail giusto per te.
+
+        Scegli pure qui sotto da dove iniziare!
+      button_type: vertical
+      buttons:
+        - title: "🏠 Cosa ho in casa"
+          payload: "/start_pantry_match"
+        - title: "🎲 Consigliami un cocktail"
+          payload: "/start_recommendation"
+        - title: "🍹 Cocktail analcolici"
+          payload: "/ask_mocktails"
+        - title: "🥃 Cerca per distillato"
+          payload: "/ask_by_spirit"
+        - title: "📖 Cerca una ricetta"
+          payload: "/ask_cocktail_recipe"
 
   utter_out_of_scope:
-    - text: >-
-        Mi dispiace, sono un barman digitale 🍸: me ne intendo solo di cocktail, ricette e ingredienti!
-        Chiedimi pure una ricetta, un mocktail oppure cosa preparare con quello che hai in casa.
+    - text: |-
+        Mi dispiace, sono solo un barman digitale 🍸: me ne intendo soltanto di cocktail, ricette e ingredienti!
+
+        Scegli pure qui sotto come posso aiutarti:
+      button_type: vertical
+      buttons:
+        - title: "🏠 Cosa ho in casa"
+          payload: "/start_pantry_match"
+        - title: "🎲 Consigliami un cocktail"
+          payload: "/start_recommendation"
+        - title: "🍹 Cocktail analcolici"
+          payload: "/ask_mocktails"
+        - title: "🥃 Cerca per distillato"
+          payload: "/ask_by_spirit"
+        - title: "📖 Cerca una ricetta"
+          payload: "/ask_cocktail_recipe"
 
   utter_form_cancelled:
-    - text: "Nessun problema, ho annullato l'operazione! 🍸 Dimmi pure cos'altro posso fare per te."
+    - text: |-
+        Nessun problema, ho annullato tutto! 🍸
+
+        Da dove vuoi ripartire?
+      button_type: vertical
+      buttons:
+        - title: "🏠 Cosa ho in casa"
+          payload: "/start_pantry_match"
+        - title: "🎲 Consigliami un cocktail"
+          payload: "/start_recommendation"
+        - title: "🍹 Cocktail analcolici"
+          payload: "/ask_mocktails"
+        - title: "🥃 Cerca per distillato"
+          payload: "/ask_by_spirit"
+        - title: "📖 Cerca una ricetta"
+          payload: "/ask_cocktail_recipe"
 
   utter_ask_pantry_match_form_user_ingredients:
-    - text: >-
-        Elencami gli ingredienti che hai in casa separati da virgola
-        (es. *gin, tonica, limone* oppure *rum bianco, menta, lime, zucchero*):
+    - text: |-
+        Dimmi quali ingredienti hai in casa, separati da una virgola.
+        Per esempio: gin, tonica, limone oppure rum bianco, menta, lime, zucchero.
+      button_type: vertical
+      buttons:
+        - title: "🏠 Annulla e torna al menu"
+          payload: "/stop"
 
   utter_ask_pantry_match_form_is_alcoholic:
-    - text: "Preferisci un drink alcolico, analcolico o è indifferente?"
+    - text: "Perfetto! Lo preferisci alcolico, analcolico o per te è indifferente?"
+      button_type: vertical
       buttons:
         - title: "🍸 Alcolico"
           payload: "Alcoholic"
@@ -166,29 +233,59 @@ responses:
           payload: "Non alcoholic"
         - title: "🤷 Indifferente"
           payload: "Any"
+        - title: "⬅️ Cambia ingredienti"
+          payload: "__back__"
+        - title: "🏠 Torna al menu"
+          payload: "/stop"
 
   utter_ask_recommend_cocktail_form_is_alcoholic:
-    - text: "Vuoi un cocktail alcolico o analcolico?"
+    - text: |-
+        Ottimo, troviamo il drink giusto per te!
+        Lo preferisci alcolico o analcolico?
+      button_type: vertical
       buttons:
         - title: "🍸 Alcolico"
           payload: "Alcoholic"
         - title: "🍹 Analcolico"
           payload: "Non alcoholic"
+        - title: "🏠 Torna al menu"
+          payload: "/stop"
 
   utter_ask_recommend_cocktail_form_category:
-    - text: "Che categoria di drink preferisci?"
+    - text: "Che tipo di drink ti ispira di più?"
+      button_type: vertical
       buttons:
-        - title: "🍸 Classico/Cocktail"
+        - title: "🍸 Cocktail classico"
           payload: "Cocktail"
-        - title: "🥃 Ordinary Drink"
+        - title: "🥃 Drink tradizionale"
           payload: "Ordinary Drink"
         - title: "🥃 Shot"
           payload: "Shot"
         - title: "🤷 Qualsiasi"
           payload: "Any"
+        - title: "⬅️ Torna indietro"
+          payload: "__back__"
+        - title: "🏠 Torna al menu"
+          payload: "/stop"
 
   utter_ask_recommend_cocktail_form_max_ingredients:
-    - text: "Quanti ingredienti al massimo vuoi usare? (Inserisci un numero da 2 a 15, es. 4)"
+    - text: |-
+        Quanti ingredienti vuoi usare al massimo?
+        Scegli un'opzione qui sotto oppure scrivi un numero da 2 a 15.
+      button_type: vertical
+      buttons:
+        - title: "✨ Semplice (massimo 3 ingredienti)"
+          payload: "3"
+        - title: "🍸 Medio (massimo 5 ingredienti)"
+          payload: "5"
+        - title: "👨‍🍳 Ricercato (massimo 8 ingredienti)"
+          payload: "8"
+        - title: "🤷 Non importa (fino a 15)"
+          payload: "15"
+        - title: "⬅️ Torna indietro"
+          payload: "__back__"
+        - title: "🏠 Torna al menu"
+          payload: "/stop"
 
 actions:
   - action_ask_cocktail_recipe

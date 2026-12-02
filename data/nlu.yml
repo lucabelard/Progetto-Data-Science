@@ -21,6 +21,11 @@ nlu:
       - hola
       - hello
       - hi
+      - menu
+      - torna al menu
+      - menu principale
+      - home
+      - inizio
 
   - intent: goodbye
     examples: |
