@@ -1,0 +1,3 @@
+Modello,Accuracy,Precision,Recall,F1-Score
+"FastText (Supervised, wordNgrams=2)",0.9021,0.8954,0.9114,0.9033
+Word2Vec + Conv1D-BiLSTM,0.8655,0.9139,0.8081,0.8578

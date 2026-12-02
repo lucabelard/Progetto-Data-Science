@@ -20,6 +20,14 @@ models/
 .rasa/
 *.tar.gz
 
+# Dataset pesanti e file temporanei NLP
+IMDB Dataset.csv
+train.ft.txt
+test.ft.txt
+*.bin
+*.h5
+*.keras
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,0 +1,352 @@
+{
+  "eda": {
+    "initial_rows": 50000,
+    "initial_cols": 2,
+    "null_counts": {
+      "review": 0,
+      "sentiment": 0
+    },
+    "duplicates_removed": 418,
+    "clean_rows": 49582,
+    "class_counts": {
+      "positive": 24884,
+      "negative": 24698
+    },
+    "word_count_stats": {
+      "positive": {
+        "mean": 233.09,
+        "median": 172.0,
+        "p90": 466.0,
+        "max": 2470
+      },
+      "negative": {
+        "mean": 229.6,
+        "median": 174.0,
+        "p90": 438.0,
+        "max": 1522
+      }
+    }
+  },
+  "preprocessing_examples": [
+    {
+      "sentiment": "negative",
+      "original": "Forget what I said about Emeril. Rachael Ray is the most irritating personality on the Food Network AND all of television. If you've never seen 30 Minute Meals, then you cannot possibly begin to comprehend how unfathomably annoying she is. I really truly meant that you can't even begin to be boggled",
+      "cleaned": "forget said emeril rachael ray irritating personality food network television never seen minute meal cannot possibly begin comprehend unfathomably annoying really truly meant cannot even begin boggled viewed show twice even word intelligent thought fail problem mostly mannerism might guessed ray goo"
+    },
+    {
+      "sentiment": "negative",
+      "original": "Former private eye-turned-security guard ditches his latest droning job and is immediately offered a chance to return to his previous profession. His assignment: to tail a mysterious French woman newly arrived in California...and apparently wanted by suit-and-tie racketeers. Unsuccessful attempt to ",
+      "cleaned": "former private eye turned security guard ditch latest droning job immediately offered chance return previous profession assignment tail mysterious french woman newly arrived california apparently wanted suit tie racketeer unsuccessful attempt update film noir genre without enough sting wit involving"
+    },
+    {
+      "sentiment": "negative",
+      "original": "Mann photographs the Alberta Rocky Mountains in a superb fashion, and Jimmy Stewart and Walter Brennan give enjoyable performances as they always seem to do. <br /><br />But come on Hollywood - a Mountie telling the people of Dawson City, Yukon to elect themselves a marshal (yes a marshal!) and to e",
+      "cleaned": "mann photograph alberta rocky mountain superb fashion jimmy stewart walter brennan give enjoyable performance always seem come hollywood mountie telling people dawson city yukon elect marshal yes marshal enforce law gunfighters battling street control town nothing even remotely resembling happened c"
+    }
+  ],
+  "top20_words": {
+    "positive": [
+      [
+        "not",
+        52117
+      ],
+      [
+        "film",
+        49549
+      ],
+      [
+        "movie",
+        44637
+      ],
+      [
+        "one",
+        28174
+      ],
+      [
+        "like",
+        18129
+      ],
+      [
+        "time",
+        16251
+      ],
+      [
+        "good",
+        15036
+      ],
+      [
+        "story",
+        14146
+      ],
+      [
+        "character",
+        13965
+      ],
+      [
+        "would",
+        13204
+      ],
+      [
+        "great",
+        12937
+      ],
+      [
+        "see",
+        12881
+      ],
+      [
+        "well",
+        12788
+      ],
+      [
+        "make",
+        11200
+      ],
+      [
+        "get",
+        11149
+      ],
+      [
+        "also",
+        10761
+      ],
+      [
+        "really",
+        10707
+      ],
+      [
+        "scene",
+        10022
+      ],
+      [
+        "life",
+        9862
+      ],
+      [
+        "show",
+        9613
+      ]
+    ],
+    "negative": [
+      [
+        "not",
+        67684
+      ],
+      [
+        "movie",
+        57864
+      ],
+      [
+        "film",
+        43264
+      ],
+      [
+        "one",
+        26863
+      ],
+      [
+        "like",
+        22659
+      ],
+      [
+        "would",
+        17826
+      ],
+      [
+        "no",
+        15898
+      ],
+      [
+        "even",
+        15096
+      ],
+      [
+        "time",
+        14957
+      ],
+      [
+        "good",
+        14629
+      ],
+      [
+        "bad",
+        14563
+      ],
+      [
+        "character",
+        14161
+      ],
+      [
+        "get",
+        13316
+      ],
+      [
+        "make",
+        12848
+      ],
+      [
+        "really",
+        12221
+      ],
+      [
+        "scene",
+        11276
+      ],
+      [
+        "could",
+        11259
+      ],
+      [
+        "see",
+        10985
+      ],
+      [
+        "story",
+        10966
+      ],
+      [
+        "much",
+        9977
+      ]
+    ]
+  },
+  "textblob": {
+    "positive": {
+      "polarity_mean": 0.1846,
+      "subjectivity_mean": 0.5285
+    },
+    "negative": {
+      "polarity_mean": -0.0046,
+      "subjectivity_mean": 0.5246
+    }
+  },
+  "word2vec_sanity_check": {
+    "movie": [
+      [
+        "film",
+        0.8998
+      ],
+      [
+        "atleast",
+        0.8311
+      ],
+      [
+        "gymkata",
+        0.8292
+      ],
+      [
+        "therefor",
+        0.8264
+      ],
+      [
+        "noroi",
+        0.8257
+      ]
+    ],
+    "boring": [
+      [
+        "dull",
+        0.8937
+      ],
+      [
+        "uneventful",
+        0.8468
+      ],
+      [
+        "uninspiring",
+        0.8253
+      ],
+      [
+        "snooze",
+        0.8241
+      ],
+      [
+        "uninteresting",
+        0.8227
+      ]
+    ],
+    "masterpiece": [
+      [
+        "kurosawa",
+        0.7728
+      ],
+      [
+        "classic",
+        0.757
+      ],
+      [
+        "masterwork",
+        0.7569
+      ],
+      [
+        "suspiria",
+        0.7509
+      ],
+      [
+        "oldboy",
+        0.7341
+      ]
+    ]
+  },
+  "models": [
+    {
+      "Modello": "FastText (Supervised, wordNgrams=2)",
+      "Accuracy": 0.9021,
+      "Precision": 0.8954,
+      "Recall": 0.9114,
+      "F1-Score": 0.9033
+    },
+    {
+      "Modello": "Word2Vec + Conv1D-BiLSTM",
+      "Accuracy": 0.8655,
+      "Precision": 0.9139,
+      "Recall": 0.8081,
+      "F1-Score": 0.8578
+    }
+  ],
+  "best_model": "FastText (Supervised, wordNgrams=2)",
+  "dl_epochs_trained": 3,
+  "error_analysis": [
+    {
+      "rank": 1,
+      "true_label": "positive",
+      "pred_label": "negative",
+      "prob_positive": -0.0,
+      "original_review": "This movie has everything that makes a bad movie worth watching - sloppy editing, little to no continuity, insane dialog, bad (you might even say non-existent) acting, pointless story lines, shots that go on FAR too long...and it's perfect for MST3K-style riffing, not to mention the \"Corpse Eaters Drinking Game\": Scribble on forms...take a shot - Sign your name...take a shot - Catch a bad Foley edit...take many, many shots.<br /><br />The only re",
+      "cleaned_review": "movie everything make bad movie worth watching sloppy editing little no continuity insane dialog bad might even say non existent acting pointless story line shot go far long perfect mst style riffing not mention corpse eater drinking game scribble form take shot sign name take shot catch bad foley edit take many many shot reason not rate higher not"
+    },
+    {
+      "rank": 2,
+      "true_label": "positive",
+      "pred_label": "negative",
+      "prob_positive": -0.0,
+      "original_review": "The movie was a big Car Commercial. :-)<br /><br />But who cares? I went to the theater to view the Shelby Cobra, Angelina & Cage.<br /><br />So I guess it was a good movie. *bg*<br /><br />",
+      "cleaned_review": "movie big car commercial care went theater view shelby cobra angelina cage guess good movie bg"
+    },
+    {
+      "rank": 3,
+      "true_label": "negative",
+      "pred_label": "positive",
+      "prob_positive": 1.0,
+      "original_review": "This film has the language, the style and the attitude down ... plus greats rides from Occy (a world champ) and the great Jerry Lopez. John Philbin as Turtle has the surf pidgin down, and the surfing scenes are still the best ever. A true classic that can be seen many times. Nia Peeples is a babe, and Laird Hamilton shows the early stuff that has made him the world's number one extreme surfer.",
+      "cleaned_review": "film language style attitude plus great ride occy world champ great jerry lopez john philbin turtle surf pidgin surfing scene still best ever true classic seen many time nia peeples babe laird hamilton show early stuff made world number one extreme surfer"
+    },
+    {
+      "rank": 4,
+      "true_label": "negative",
+      "pred_label": "positive",
+      "prob_positive": 1.0,
+      "original_review": "I really liked this quirky movie. The characters are not the bland beautiful people that show up in so many movies and on TV. It has a realistic edge, with a captivating story line. The main title sequence alone makes this movie fun to watch.",
+      "cleaned_review": "really liked quirky movie character not bland beautiful people show many movie tv realistic edge captivating story line main title sequence alone make movie fun watch"
+    },
+    {
+      "rank": 5,
+      "true_label": "negative",
+      "pred_label": "positive",
+      "prob_positive": 1.0,
+      "original_review": "Everything this film tried to do is done better - and superbly in \"Run Lola Run\". The Red Haired Hip Cutie, the critical deadline(s), The Lover in jeopardy, and the \"Crime Pays-Sometimes\" message. BUT, unlike \"Lola\", it just isn't believable or well put together. It is a labored knock off that might have worked for me if I had seen it before \"Lola\" - but it pales in comparison. Yes! The Falling Beetle was nice! But that was about the only surpris",
+      "cleaned_review": "everything film tried done better superbly run lola run red haired hip cutie critical deadline lover jeopardy crime pay sometimes message unlike lola not believable well put together labored knock might worked seen lola pale comparison yes falling beetle nice surprise film favor see real mccoy real hip red head run lola run"
+    }
+  ],
+  "total_runtime_seconds": 1269.2
+}
