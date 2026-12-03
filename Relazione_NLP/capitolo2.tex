@@ -1,0 +1,81 @@
+% =========================================================================
+% CAPITOLO 2: DATASET IMDB 50K E ANALISI ESPLORATIVA (EDA)
+% =========================================================================
+\section{Il dataset IMDB 50K e l'analisi esplorativa}
+\label{sec:dataset_eda}
+
+Per valutare in modo affidabile modelli di classificazione testuale e reti neurali serve un corpus sufficientemente ampio, pulito nelle etichette e realistico nella varietà stilistica. Abbiamo scelto il benchmark \textbf{IMDB Dataset of 50K Movie Reviews} (originariamente raccolto da Maas et al.\ e reso disponibile su Kaggle e HuggingFace come \texttt{stanfordnlp/imdb}).
+
+Rispetto a dataset di micro-blogging (come tweet da 100--140 caratteri), le recensioni cinematografiche di IMDB sono testi articolati, spesso lunghi diversi paragrafi, in cui l'autore mescola trama, giudizi parziali e commenti ironici prima di esprimere il verdetto finale. Questo rende il task molto più interessante dal punto di vista modellistico.
+
+\subsection{Struttura dei dati e pulizia strutturale}
+
+Il file di partenza (\texttt{IMDB Dataset.csv}) contiene esattamente \textbf{50.000 righe} e \textbf{2 colonne}, descritte nella Tabella \ref{tab:imdb_schema}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Struttura delle colonne del dataset \texttt{IMDB Dataset.csv}.}
+\label{tab:imdb_schema}
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Colonna} & \textbf{Tipo} & \textbf{Descrizione} \\
+\midrule
+\texttt{review} & Stringa (\texttt{object}) & Testo integrale della recensione in lingua inglese, comprensivo di punteggiatura e tag HTML residui (es.\ \texttt{<br />}). \\
+\texttt{sentiment} & Categoriale (\texttt{object}) & Etichetta binaria del giudizio complessivo espresso dall'utente: \texttt{positive} oppure \texttt{negative}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Prima di qualunque analisi lessicale abbiamo controllato l'integrità strutturale del file:
+\begin{itemize}
+    \item \textbf{Valori nulli:} nessuna cella mancante né su \texttt{review} né su \texttt{sentiment} (\texttt{0} valori nulli).
+    \item \textbf{Record duplicati:} l'ispezione tramite \texttt{duplicated().sum()} ha individuato \textbf{418 recensioni duplicate esatte}. Le abbiamo rimosse subito (\texttt{drop\_duplicates}) prima dello split, scendendo a \textbf{49.582 recensioni uniche}. Eliminare i duplicati a monte è indispensabile: in caso contrario le stesse recensioni finirebbero sia nel training set sia nel test set, introducendo \textit{data leakage} e gonfiando artificialmente le metriche di valutazione.
+\end{itemize}
+
+\subsection{Bilanciamento delle classi}
+
+Una volta rimossi i 418 duplicati, il dataset mantiene un bilanciamento quasi perfetto tra le due classi target:
+\begin{itemize}
+    \item \textbf{Recensioni positive:} \textbf{24.884} ($50{,}19\%$);
+    \item \textbf{Recensioni negative:} \textbf{24.698} ($49{,}81\%$).
+\end{itemize}
+
+Come confermato visivamente dalla Figura \ref{fig:class_balance}, non è necessario ricorrere a tecniche di ribilanciamento sintetico (come SMOTE o undersampling) e l'\textit{Accuracy} sul test set può essere interpretata in modo diretto accanto a Precision, Recall e F1-Score.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.68\textwidth]{01_class_balance.png}
+    \caption{Distribuzione delle classi target nel dataset IMDB dopo la rimozione dei 418 duplicati ($N = 49.582$).}
+    \label{fig:class_balance}
+\end{figure}
+
+\subsection{Distribuzione della lunghezza delle recensioni}
+
+Per dimensionare correttamente la lunghezza massima delle sequenze (\texttt{maxlen}) richiesta dalla rete neurale, abbiamo estratto due feature esplorative sul testo grezzo: il numero di caratteri (\texttt{char\_count}) e il numero di parole (\texttt{word\_count}). La Tabella \ref{tab:length_stats} riassume le statistiche descrittive per classe.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Statistiche descrittive della lunghezza delle recensioni (in caratteri e parole grezze) suddivise per classe.}
+\label{tab:length_stats}
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Classe} & \textbf{Media caratteri} & \textbf{Media parole} & \textbf{Mediana parole} & \textbf{90° percentile parole} & \textbf{Massimo parole} \\
+\midrule
+\texttt{positive} & 1.326,3 & 233,09 & 172,0 & 466,0 & 2.470 \\
+\texttt{negative} & 1.294,7 & 229,60 & 174,0 & 438,0 & 1.522 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+I due grafici in Figura \ref{fig:review_lengths} mostrano una distribuzione fortemente asimmetrica a destra (\textit{right-skewed}) e praticamente sovrapponibile tra recensioni positive e negative: la lunghezza del testo, da sola, non è quindi un segnale discriminante del sentiment. La mediana si colloca attorno a 172--174 parole grezze, mentre la media è vicina a 230 parole; tenendo conto che la successiva rimozione delle \textit{stop words} riduce la lunghezza di ciascun documento di circa il 40--45\%, fissare \texttt{maxlen = 250} token per la rete neurale permette di coprire integralmente la grande maggioranza delle recensioni pulite senza appesantire inutilmente il calcolo con padding eccessivo.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.96\textwidth]{02_review_length_distribution.png}
+    \caption{Distribuzione della lunghezza in parole delle recensioni (istogramma con curva KDE a sinistra e boxplot senza outlier estremi a destra) con indicazione della soglia \texttt{maxlen = 250}.}
+    \label{fig:review_lengths}
+\end{figure}

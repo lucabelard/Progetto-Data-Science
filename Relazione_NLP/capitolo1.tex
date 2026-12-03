@@ -1,0 +1,36 @@
+% =========================================================================
+% CAPITOLO 1: INTRODUZIONE AL NLP E OBIETTIVI DEL PROGETTO
+% =========================================================================
+\section{Introduzione al Natural Language Processing e obiettivi dello studio}
+\label{sec:intro}
+
+L'elaborazione del linguaggio naturale (\textit{Natural Language Processing}, NLP) è il ramo dell'intelligenza artificiale che studia come far analizzare, interpretare e produrre testo umano a un calcolatore. A differenza dei dati tabellari classici, il testo libero è intrinsecamente non strutturato: contiene ambiguità lessicali, espressioni idiomatiche, negazioni, ironia e un vocabolario di dimensioni molto elevate.
+
+All'interno dell'NLP convivono tre livelli operativi strettamente legati tra loro:
+\begin{itemize}
+    \item \textbf{Pre-elaborazione testuale (\textit{core processing}):} l'insieme delle trasformazioni che ripuliscono il testo grezzo (rimozione di markup HTML, normalizzazione ortografica, tokenizzazione, filtraggio delle \textit{stop words} e lemmatizzazione) per renderlo gestibile dagli algoritmi.
+    \item \textbf{Comprensione del linguaggio (\textit{Natural Language Understanding}, NLU):} i compiti orientati a estrarre significato o struttura dal testo, tra cui il riconoscimento di entità (NER), la classificazione tematica e la \textbf{Sentiment Analysis}.
+    \item \textbf{Generazione del linguaggio (\textit{Natural Language Generation}, NLG):} la sintesi automatica di nuovo testo coerente, usata ad esempio nella traduzione automatica, nei riassunti e nei sistemi conversazionali.
+\end{itemize}
+
+\subsection{Dalla rappresentazione simbolica ai Word Embeddings}
+
+Il problema centrale di qualunque modello di classificazione testuale è tradurre le parole in vettori numerici senza perdere l'informazione semantica. Le rappresentazioni classiche come \textit{One-Hot Encoding} o \textit{Bag-of-Words} trattano ogni termine come una dimensione ortogonale indipendente: in questo modo parole semanticamente vicine (come \textit{boring} e \textit{dull}) risultano distanti quanto parole del tutto scollegate, e la dimensionalità cresce linearmente con la grandezza del vocabolario.
+
+Per superare questo limite si ricorre ai \textbf{Word Embeddings}, rappresentazioni dense in uno spazio continuo a bassa dimensionalità (tipicamente tra 50 e 300 dimensioni) apprese direttamente dal contesto d'uso dei termini. In questo lavoro abbiamo messo a confronto due paradigmi rappresentativi di questa famiglia:
+\begin{enumerate}
+    \item \textbf{FastText (classificatore supervisionato):} sviluppato da Facebook AI Research, combina embedding lineari con informazioni di \textit{n-grammi} di parole e sottoparole. Risulta particolarmente rapido da addestrare e molto efficace quando la polarità dipende da combinazioni locali di due parole (come \textit{``not good''} o \textit{``waste time''}).
+    \item \textbf{Word2Vec (Skip-gram) + Rete Neurale Profonda:} i vettori semantici appresi in modo non supervisionato da Word2Vec inizializzano lo strato di \textit{Embedding} di una rete neurale composta da uno strato convoluzionale monodimensionale (\texttt{Conv1D}) e una rete ricorrente bidirezionale (\texttt{Bidirectional LSTM}), progettata per catturare sia pattern locali sia dipendenze a lungo raggio lungo l'intera recensione.
+\end{enumerate}
+
+\subsection{Obiettivi e organizzazione della relazione}
+
+L'obiettivo del progetto è costruire una pipeline completa e riproducibile di \textbf{Sentiment Analysis binaria} (classificazione di recensioni cinematografiche in \textit{positive} e \textit{negative}) sul dataset \textbf{IMDB 50K Movie Reviews}, fissando i semi casuali (\texttt{seed = 42}) su tutte le librerie impiegate (\texttt{random}, \texttt{NumPy} e \texttt{TensorFlow}).
+
+Il lavoro è articolato in cinque passaggi:
+\begin{itemize}
+    \item \textbf{Sezione \ref{sec:dataset_eda}:} descrizione del dataset IMDB 50K, pulizia strutturale (rimozione duplicati) e analisi esplorativa della distribuzione delle classi e della lunghezza dei testi.
+    \item \textbf{Sezione \ref{sec:preprocessing_lexical}:} progettazione della pipeline di pre-processing testuale (con attenzione esplicita alla gestione delle negazioni), analisi visiva tramite WordCloud e frequenze lessicali, e confronto con un approccio lessicale non supervisionato basato su \texttt{TextBlob}.
+    \item \textbf{Sezione \ref{sec:modellazione}:} suddivisione stratificata 80/20, addestramento e valutazione diagnostica separata di FastText e di Word2Vec + Conv1D-BiLSTM.
+    \item \textbf{Sezione \ref{sec:confronto_conclusioni}:} confronto quantitativo tra i due approcci su tutte le metriche principali, \textit{Error Analysis} qualitativa sui casi più difficili (ironia, confronti e \textit{label noise}) e considerazioni conclusive.
+\end{itemize}

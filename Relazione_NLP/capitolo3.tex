@@ -1,0 +1,120 @@
+% =========================================================================
+% CAPITOLO 3: PRE-PROCESSING AVANZATO E ANALISI LESSICALE
+% =========================================================================
+\section{Pre-processing del testo ed esplorazione lessicale}
+\label{sec:preprocessing_lexical}
+
+I testi estratti dal web presentano molto rumore che può disperdere il vocabolario e peggiorare la generalizzazione dei modelli: nelle recensioni IMDB ricorrono di continuo tag HTML come \texttt{<br /><br />}, forme contratte inglesi (\textit{can't}, \textit{you've}, \textit{wasn't}), punteggiatura enfatica e allungamenti grafici.
+
+\subsection{Pipeline di pulizia testuale (\texttt{clean\_text})}
+
+Abbiamo implementato una funzione modulare \texttt{clean\_text(text)} applicata in ordine rigoroso a tutte le 49.582 recensioni (tempo complessivo di elaborazione: 25,8 secondi, grazie anche al caching del lemmatizzatore):
+\begin{enumerate}
+    \item \textbf{Rimozione markup HTML:} parsing tramite \texttt{BeautifulSoup} (quando presenti tag \texttt{<...>}) e decodifica delle entità HTML (\texttt{html.unescape}), eliminando i frequentissimi \texttt{<br />}.
+    \item \textbf{Rimozione di URL e menzioni:} eliminazione di eventuali link (\texttt{http\textbackslash S+|www\textbackslash S+}) e riferimenti \texttt{@utente}.
+    \item \textbf{Espansione delle contrazioni:} tramite la libreria \texttt{contractions} prima di togliere la punteggiatura, così che \textit{don't} diventi \textit{do not} e \textit{can't} diventi \textit{cannot} invece di perdere il significato negativo.
+    \item \textbf{Lowercasing:} conversione integrale in minuscolo per non trattare \textit{Movie} e \textit{movie} come due token distinti.
+    \item \textbf{Normalizzazione dei caratteri ripetuti:} riduzione degli allungamenti enfatici tramite regex (\texttt{r'(.)\textbackslash 1\{2,\}'} $\rightarrow$ \texttt{r'\textbackslash 1\textbackslash 1'}, es.\ \textit{goooood} $\rightarrow$ \textit{good}).
+    \item \textbf{Filtraggio alfabetico:} rimozione di punteggiatura e numeri mantenendo solo lettere \texttt{[a-z]} e spazi.
+    \item \textbf{Rimozione stop words con preservazione delle negazioni:} si filtra l'elenco standard inglese di NLTK (\texttt{stopwords.words('english')}), ma \textbf{preservando deliberatamente 14 negazioni chiave} (\texttt{not}, \texttt{no}, \texttt{never}, \texttt{nor}, \texttt{neither}, \texttt{cannot}, \texttt{none}, \texttt{nothing}, \texttt{nowhere}, \texttt{hardly}, \texttt{barely}, \texttt{scarcely}, \texttt{against}, \texttt{without}). Scartare \texttt{not} o \texttt{never} in un problema di Sentiment Analysis sarebbe controproducente, perché trasformerebbe \textit{``not good''} in \textit{``good''}, ribaltandone completamente la polarità.
+    \item \textbf{Lemmatizzazione:} applicazione di \texttt{WordNetLemmatizer} per ricondurre i termini flessi alla loro forma canonica (es.\ \textit{movies} $\rightarrow$ \textit{movie}, \textit{characters} $\rightarrow$ \textit{character}).
+\end{enumerate}
+
+Il Listato \ref{lst:clean_text} riporta l'implementazione effettiva della funzione di pulizia, mentre la Tabella \ref{tab:preprocessing_examples} mostra tre esempi reali estratti dal dataset prima e dopo la trasformazione.
+
+\begin{figure}[!htb]
+\centering
+\begin{carbonwindow}{sentiment\_analysis\_imdb.py --- clean\_text}
+def clean_text(text: str) -> str:
+    if "<" in text and ">" in text:
+        text = BeautifulSoup(text, "html.parser").get_text(separator=" ")
+    text = html.unescape(HTML_TAG_RE.sub(" ", text))
+    text = URL_RE.sub(" ", text)
+    text = MENTION_RE.sub(" ", text)
+    text = contractions.fix(text)
+    text = text.lower()
+    text = REPEAT_CHAR_RE.sub(r"\1\1", text)
+    text = NON_ALPHA_RE.sub(" ", text)
+    text = MULTISPACE_RE.sub(" ", text).strip()
+    tokens = [
+        lemmatize_cached(tok)
+        for tok in text.split()
+        if tok not in stop_words and len(tok) > 1
+    ]
+    return " ".join(tokens)
+\end{carbonwindow}
+\captionof{lstlisting}{Funzione modulare \texttt{clean\_text} utilizzata per la normalizzazione del corpus IMDB.}
+\label{lst:clean_text}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Confronto affiancato tra testo originale e testo pulito su tre recensioni reali del dataset.}
+\label{tab:preprocessing_examples}
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{c X X}
+\toprule
+\textbf{\#} & \textbf{Testo Originale (estratto)} & \textbf{Testo Pulito (\texttt{cleaned\_review})} \\
+\midrule
+1 & \textit{``Forget what I said about Emeril. Rachael Ray is the most irritating personality on the Food Network AND all of television. If you've never seen 30 Minute Meals, then you cannot possibly begin to comprehend...''} & \texttt{forget said emeril rachael ray irritating personality food network television never seen minute meal cannot possibly begin comprehend...} \\
+\midrule
+2 & \textit{``Former private eye-turned-security guard ditches his latest droning job... Unsuccessful attempt to update the film noir genre without enough sting...''} & \texttt{former private eye turned security guard ditch latest droning job... unsuccessful attempt update film noir genre without enough sting...} \\
+\midrule
+3 & \textit{``Mann photographs the Alberta Rocky Mountains in a superb fashion... \texttt{<br /><br />}But come on Hollywood - a Mountie telling the people... nothing even remotely resembling...''} & \texttt{mann photograph alberta rocky mountain superb fashion... come hollywood mountie telling people... nothing even remotely resembling...} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Si può verificare subito dagli estratti come i tag \texttt{<br />} vengano rimossi senza fondere le parole adiacenti, le contrazioni come \textit{you've} e \textit{can't} vengano espanse e le negazioni decisive (\texttt{never}, \texttt{cannot}, \texttt{without}, \texttt{nothing}) restino intatte nel testo pulito.
+
+\subsection{Analisi visiva e frequenze lessicali (WordCloud e Top 20)}
+
+Una volta ripulito il corpus, abbiamo costruito la \textbf{WordCloud generale} (Figura \ref{fig:wc_general}) e due \textbf{WordCloud comparative} separate per recensioni positive e negative (Figura \ref{fig:wc_comparative}), affiancate dai grafici a barre delle 20 parole più frequenti per ciascuna classe (Figura \ref{fig:top20_words}).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{03_wordcloud_general.png}
+    \caption{WordCloud generale costruita sulle frequenze dell'intero corpus IMDB pulito.}
+    \label{fig:wc_general}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.98\textwidth]{04_wordcloud_comparative.png}
+    \caption{WordCloud comparative affiancate: recensioni positive (sinistra, palette blu-verde) e recensioni negative (destra, palette rosso-arancio).}
+    \label{fig:wc_comparative}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.96\textwidth]{05_top20_words_per_class.png}
+    \caption{Le 20 parole più frequenti nelle recensioni positive (sinistra) e negative (destra).}
+    \label{fig:top20_words}
+\end{figure}
+
+Dall'ispezione congiunta delle nuvole di parole e delle frequenze emergono tre indicazioni concrete:
+\begin{itemize}
+    \item \textbf{Dominanza del lessico di dominio:} termini neutri legati al cinema (\texttt{film}, \texttt{movie}, \texttt{one}, \texttt{character}, \texttt{story}, \texttt{scene}, \texttt{time}) compaiono in cima a entrambe le classifiche. Un modello efficace dovrà quindi pesare poco questi termini comuni e concentrarsi sugli aggettivi valutativi e sui bigrammi.
+    \item \textbf{Ruolo decisivo delle negazioni:} la parola \texttt{not} è il termine più frequente in assoluto in entrambe le classi, ma con uno scarto molto marcato verso le recensioni negative (\textbf{67.684} occorrenze contro \textbf{52.117} nelle positive, $+29{,}9\%$), affiancata da \texttt{no} (\textbf{15.898} occorrenze nella Top 20 negativa). Ciò conferma a posteriori la validità della scelta di non rimuovere le negazioni nel pre-processing.
+    \item \textbf{Divergenza sugli aggettivi di polarità:} tra le prime 20 parole positive spiccano \texttt{great} (12.937) e \texttt{well} (12.788), mentre tra le negative emerge in modo netto \texttt{bad} (14.563). È inoltre interessante osservare che \texttt{good} compare in entrambe le liste (15.036 vs 14.629): nelle recensioni negative ricorre quasi sempre negato (\textit{``not good''}), motivo per cui i bigrammi (\texttt{wordNgrams=2}) e i modelli sequenziali diventano essenziali.
+\end{itemize}
+
+\subsection{Analisi lessicale non supervisionata con TextBlob}
+
+Prima di passare ai modelli addestrati sulle etichette IMDB, abbiamo valutato quanto un analizzatore lessicale pronto all'uso (\texttt{TextBlob}, basato su un dizionario statico di polarità) riesca a separare le due classi. Su un campione stratificato di \textbf{10.000 recensioni} (5.000 positive e 5.000 negative) abbiamo calcolato \texttt{polarity} (da $-1$ a $+1$) e \texttt{subjectivity} (da $0$ a $1$). I risultati sono riportati nella Figura \ref{fig:textblob}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.96\textwidth]{06_textblob_polarity_subjectivity.png}
+    \caption{Analisi TextBlob su campione stratificato ($N = 10.000$): relazione tra polarità e soggettività (sinistra) e confronto della polarità rispetto alle etichette reali IMDB (destra).}
+    \label{fig:textblob}
+\end{figure}
+
+I numeri sintetici confermano sia l'utilità esplorativa sia i limiti strutturali di un approccio puramente lessicale:
+\begin{itemize}
+    \item \textbf{Polarità media:} \textbf{$+0{,}1846$} per le recensioni positive contro \textbf{$-0{,}0046$} per quelle negative. La separazione tra le due distribuzioni è netta in media, ma il boxplot di destra mostra una fascia di sovrapposizione ampia attorno allo zero: molte recensioni negative usano comunque parole con polarità positiva (sarcasmo, citazioni di altri film, complimenti a singoli attori) che ingannano un dizionario statico.
+    \item \textbf{Soggettività media:} quasi identica nelle due classi (\textbf{$0{,}5285$} positive, \textbf{$0{,}5246$} negative), dato del tutto atteso perché sia chi elogia sia chi stronca un film esprime opinioni personali con un grado analogo di soggettività.
+\end{itemize}
+
+Questo risultato motiva direttamente il passaggio a modelli supervisionati addestrati sul dominio cinematografico specifico.

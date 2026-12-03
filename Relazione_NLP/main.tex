@@ -1,0 +1,231 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{inter}
+\usepackage[scaled=0.88]{beramono}
+\usepackage{microtype}
+\usepackage[italian]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}{./img/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{float}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{titletoc}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins}
+\usepackage[hypertexnames=false,plainpages=false,pdfpagelabels=true]{hyperref}
+
+\onehalfspacing
+
+\geometry{
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm
+}
+
+% =========================================================================
+% PALETTE COLORI (Deep Navy & Steel Blue)
+% =========================================================================
+\definecolor{NavyBlueTheme}{RGB}{26, 54, 93}
+\definecolor{SteelBlueTheme}{RGB}{43, 108, 176}
+\definecolor{SlateGrayTheme}{RGB}{74, 85, 104}
+
+% Palette Carbon per i listati Python
+\definecolor{CarbonBg}{RGB}{15, 32, 54}
+\definecolor{CarbonFg}{RGB}{241, 245, 249}
+\definecolor{CarbonNumber}{RGB}{100, 128, 156}
+\definecolor{CarbonDef}{RGB}{96, 165, 250}
+\definecolor{CarbonTypes}{RGB}{125, 211, 252}
+\definecolor{CarbonString}{RGB}{167, 243, 208}
+\definecolor{CarbonComment}{RGB}{130, 155, 180}
+\definecolor{CarbonDotRed}{RGB}{255, 95, 86}
+\definecolor{CarbonDotYellow}{RGB}{255, 189, 46}
+\definecolor{CarbonDotGreen}{RGB}{39, 201, 63}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=SteelBlueTheme,
+    urlcolor=SteelBlueTheme,
+    citecolor=SteelBlueTheme
+}
+
+% Stile indice
+\titlecontents{section}[0em]
+  {\addvspace{0.45em}\bfseries\hypersetup{linkcolor=NavyBlueTheme}\color{NavyBlueTheme}}
+  {\thecontentslabel\quad}
+  {}
+  {\hfill\contentspage}
+
+\titlecontents{subsection}[2em]
+  {\addvspace{0.15em}\normalfont\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+\titlecontents{subsubsection}[4.2em]
+  {\normalfont\footnotesize\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+% Stile caption
+\captionsetup{
+    labelfont={bf,color=NavyBlueTheme},
+    textfont={small},
+    labelsep=colon,
+    skip=8pt
+}
+
+% Stile titoli di sezione
+\titleformat{\section}
+  {\Large\bfseries\color{NavyBlueTheme}}
+  {\thesection}{1em}{}[\color{SteelBlueTheme}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{NavyBlueTheme}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{SlateGrayTheme}}
+  {\thesubsubsection}{1em}{}
+
+% Configurazione listati Python
+\lstdefinestyle{carbonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize\color{CarbonFg},
+    backgroundcolor=\color{CarbonBg},
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny\color{CarbonNumber},
+    numbersep=12pt,
+    keywordstyle=[1]\color{CarbonDef}\bfseries,
+    keywordstyle=[2]\color{CarbonTypes}\bfseries,
+    morekeywords=[1]{def,class,return,import,from,as},
+    morekeywords=[2]{True,False,None},
+    commentstyle=\color{CarbonComment}\itshape,
+    stringstyle=\color{CarbonString},
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=1.8em,
+    framexleftmargin=1.2em
+}
+\lstset{style=carbonstyle}
+\renewcommand{\lstlistingname}{Listato}
+
+\newtcblisting{carbonwindow}[1]{
+    enhanced,
+    arc=7pt,
+    boxrule=0pt,
+    colback=CarbonBg,
+    colframe=CarbonBg,
+    left=4mm,
+    right=4mm,
+    top=10mm,
+    bottom=4mm,
+    listing only,
+    listing style=carbonstyle,
+    overlay={
+        \fill[CarbonDotRed] ([xshift=8mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \fill[CarbonDotYellow] ([xshift=13mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \fill[CarbonDotGreen] ([xshift=18mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \node[anchor=north, font=\sffamily\scriptsize\color{CarbonNumber}] at ([yshift=-3.2mm]frame.north) {#1};
+    }
+}
+
+\begin{document}
+
+% =========================================================================
+% FRONTESPIZIO ISTITUZIONALE UNIVPM
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{-1.0cm}
+    {\sffamily\bfseries\Large UNIVERSITÀ POLITECNICA DELLE MARCHE}\\[0.15cm]
+    {\sffamily\bfseries\large FACOLTÀ DI INGEGNERIA}\\[0.12cm]
+    {\sffamily\normalsize Dipartimento di Ingegneria dell'Informazione}\\[0.12cm]
+    {\sffamily\small Corso di Laurea Magistrale in Ingegneria Informatica e dell'Automazione}\\[0.25cm]
+    \rule{\linewidth}{0.8pt}\\[0.5cm]
+
+    \includegraphics[width=0.27\textwidth]{logo_univpm.jpg}\\[0.5cm]
+
+    {\sffamily\bfseries\large PROGETTO DI DATA SCIENCE --- MODULO NLP}\\[0.4cm]
+
+    {\sffamily\bfseries\LARGE Sentiment Analysis su IMDB 50K Movie Reviews}\\[0.25cm]
+    {\sffamily\normalsize\color{SlateGrayTheme} Analisi esplorativa, pre-processing del linguaggio naturale e confronto sperimentale tra FastText e Word2Vec con rete neurale Conv1D-BiLSTM}
+
+    \vfill
+
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedright
+        {\sffamily\bfseries Docenti:}\\[0.2cm]
+        {\sffamily Prof. Ursino Domenico}\\[0.12cm]
+        {\sffamily Dott. Buratti Christopher}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedleft
+        {\sffamily\bfseries A cura di:}\\[0.2cm]
+        {\sffamily Altieri Andrea}\\[0.12cm]
+        {\sffamily Belardinelli Luca}\\[0.12cm]
+        {\sffamily Contursi Andrea}\\[0.12cm]
+        {\sffamily Flaiani Andrea}
+    \end{minipage}
+
+    \vspace{0.8cm}
+    \rule{\linewidth}{0.8pt}\\[0.25cm]
+    {\sffamily\bfseries\small ANNO ACCADEMICO 2026/2027}
+    \vspace*{-0.4cm}
+\end{titlepage}
+
+% =========================================================================
+% INDICE
+% =========================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{capitolo1.tex}
+\clearpage
+\input{capitolo2.tex}
+\clearpage
+\input{capitolo3.tex}
+\clearpage
+\input{capitolo4.tex}
+\clearpage
+\input{capitolo5.tex}
+
+% =========================================================================
+% ELENCO DELLE FIGURE E DELLE TABELLE
+% =========================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Elenco delle figure}
+\listoffigures
+
+\vspace{0.8cm}
+\phantomsection
+\addcontentsline{toc}{section}{Elenco delle tabelle}
+\listoftables
+
+\end{document}

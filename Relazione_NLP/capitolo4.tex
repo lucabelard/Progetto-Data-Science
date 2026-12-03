@@ -1,0 +1,125 @@
+% =========================================================================
+% CAPITOLO 4: MODELLAZIONE (FASTTEXT vs WORD2VEC + CONV1D-BiLSTM)
+% =========================================================================
+\section{Modellazione: FastText e Word2Vec con rete neurale}
+\label{sec:modellazione}
+
+\subsection{Suddivisione stratificata Train / Test}
+
+La variabile target è stata codificata in formato binario (\texttt{positive} $\rightarrow 1$, \texttt{negative} $\rightarrow 0$). Le 49.582 recensioni pulite sono state poi divise mediante \texttt{train\_test\_split} con campionamento stratificato (\texttt{stratify=y}, \texttt{random\_state=42}) in:
+\begin{itemize}
+    \item \textbf{Training Set (80\%):} \textbf{39.665 recensioni} (19.907 positive, 19.758 negative);
+    \item \textbf{Test Set (20\%):} \textbf{9.917 recensioni} (4.977 positive, 4.940 negative).
+\end{itemize}
+
+Tutte le trasformazioni che apprendono parametri dai dati (il vocabolario di Word2Vec, il \texttt{Tokenizer} di Keras e il classificatore FastText) sono state fittate \textbf{esclusivamente sul Training Set}, mantenendo il Test Set completamente isolato fino alla valutazione finale.
+
+\subsection{Approccio 1: Classificazione supervisionata con FastText}
+
+FastText modella la classificazione testuale come una rete neurale lineare molto snella: ciascuna parola (e ciascun $n$-gramma di parole) viene mappata in un vettore denso, i vettori del documento vengono mediati in un'unica rappresentazione di frase e passati a uno strato di uscita \texttt{softmax}. Nonostante la semplicità architetturale, l'uso dei bigrammi (\texttt{wordNgrams=2}) consente al modello di distinguere direttamente coppie opposte come \textit{``not good''} e \textit{``very good''}.
+
+I dati di training e test sono stati convertiti nel formato richiesto dalla libreria ufficiale \texttt{fasttext} (\texttt{\_\_label\_\_1 testo\_pulito} e \texttt{\_\_label\_\_0 testo\_pulito}) e il modello è stato addestrato con i parametri riportati nel Listato \ref{lst:fasttext_train}: \texttt{lr=0.5}, \texttt{epoch=25}, \texttt{wordNgrams=2}, \texttt{dim=100}, \texttt{loss="softmax"}. L'intero addestramento sulle 39.665 recensioni ha richiesto appena pochi secondi su CPU.
+
+\begin{figure}[!htb]
+\centering
+\begin{carbonwindow}{sentiment\_analysis\_imdb.py --- FastText}
+ft_model = fasttext.train_supervised(
+    input=str(train_ft_path),
+    lr=0.5,
+    epoch=25,
+    wordNgrams=2,
+    dim=100,
+    loss="softmax",
+    verbose=0,
+)
+\end{carbonwindow}
+\captionof{lstlisting}{Configurazione di addestramento del classificatore supervisionato FastText con bigrammi.}
+\label{lst:fasttext_train}
+\end{figure}
+
+Sul Test Set da 9.917 recensioni, FastText raggiunge un'\textbf{Accuracy del 90,21\%} e un \textbf{F1-Score dello 0,9033} (Precision \textbf{0,8954}, Recall \textbf{0,9114}). La matrice di confusione in Figura \ref{fig:cm_fasttext} evidenzia un comportamento molto equilibrato tra falsi positivi e falsi negativi.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.62\textwidth]{07_confusion_matrix_fasttext.png}
+    \caption{Matrice di confusione ottenuta da FastText (\texttt{wordNgrams=2}) sul Test Set ($N = 9.917$).}
+    \label{fig:cm_fasttext}
+\end{figure}
+
+\subsection{Approccio 2: Word2Vec (Skip-gram) + Rete Neurale Conv1D-BiLSTM}
+
+Il secondo approccio separa l'apprendimento della rappresentazione semantica dalla classificazione sequenziale profonda, articolandosi in quattro fasi.
+
+\subsubsection{Addestramento Word2Vec e sanity check semantico}
+
+Sulle sole sequenze tokenizzate del Training Set abbiamo addestrato un modello \texttt{gensim.models.Word2Vec} con architettura \textbf{Skip-gram} (\texttt{sg=1}), dimensione vettoriale \texttt{vector\_size=100}, finestra contestuale \texttt{window=5}, soglia minima di frequenza \texttt{min\_count=2} e 5 epoche. Prima di collegare gli embedding alla rete neurale, abbiamo eseguito un \textit{sanity check} interrogando le 5 parole più vicine tramite similarità del coseno (\texttt{wv.most\_similar}) per tre termini rappresentativi del dominio cinematografico (Tabella \ref{tab:w2v_sanity}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Sanity check su Word2Vec (Skip-gram): top 5 parole più simili per similarità del coseno.}
+\label{tab:w2v_sanity}
+\vspace{0.15cm}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Termine query} & \textbf{Top 5 vicini più prossimi (coseno)} \\
+\midrule
+\texttt{movie} & \texttt{film} (0,8998), \texttt{atleast} (0,8311), \texttt{gymkata} (0,8292), \texttt{therefor} (0,8264), \texttt{noroi} (0,8257) \\
+\texttt{boring} & \texttt{dull} (0,8937), \texttt{uneventful} (0,8468), \texttt{uninspiring} (0,8253), \texttt{snooze} (0,8241), \texttt{uninteresting} (0,8227) \\
+\texttt{masterpiece} & \texttt{kurosawa} (0,7728), \texttt{classic} (0,7570), \texttt{masterwork} (0,7569), \texttt{suspiria} (0,7509), \texttt{oldboy} (0,7341) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La qualità semantica appresa è immediatamente leggibile: \texttt{boring} si circonda di sinonimi diretti come \texttt{dull}, \texttt{uneventful}, \texttt{uninspiring} e \texttt{snooze}, mentre \texttt{masterpiece} richiama sia sinonimi (\texttt{classic}, \texttt{masterwork}) sia autori e titoli celebri frequentemente associati al termine nelle recensioni (\texttt{kurosawa}, \texttt{suspiria}, \texttt{oldboy}).
+
+\subsubsection{Tokenizzazione Keras, padding ed Embedding Matrix}
+
+Abbiamo fittato il \texttt{Tokenizer} di Keras (\texttt{num\_words=20000}, \texttt{oov\_token="<OOV>"}) solo sul Training Set, convertito le recensioni in sequenze di indici interi e uniformato la lunghezza con \texttt{pad\_sequences(maxlen=250, padding="post", truncating="post")}.
+
+Da questi indici è stata costruita la matrice di embedding di dimensione $20.000 \times 100$, inizializzando ogni riga con il corrispondente vettore Word2Vec appreso (le parole non presenti nel dizionario Word2Vec restano inizializzate a zero e vengono apprese durante il fine-tuning).
+
+\subsubsection{Architettura Conv1D-BiLSTM e addestramento}
+
+Il modello neurale (Listato \ref{lst:dl_arch}) combina un livello \texttt{Embedding} sbloccato per il fine-tuning (\texttt{trainable=True}), uno strato convoluzionale \texttt{Conv1D} (128 filtri, kernel 5, attivazione ReLU) per estrarre pattern locali di $n$-grammi, uno strato \texttt{Bidirectional(LSTM(64))} per leggere la sequenza sia in avanti sia all'indietro, e un blocco denso regolarizzato tramite doppio \texttt{Dropout} ($0{,}5$ e $0{,}3$) fino all'uscita sigmoidea.
+
+\begin{figure}[!htb]
+\centering
+\begin{carbonwindow}{sentiment\_analysis\_imdb.py --- Conv1D-BiLSTM}
+dl_model = Sequential([
+    Embedding(input_dim=vocab_size, output_dim=100,
+              weights=[embedding_matrix], input_length=250, trainable=True),
+    Conv1D(filters=128, kernel_size=5, activation="relu"),
+    Bidirectional(LSTM(64, return_sequences=False)),
+    Dropout(0.5),
+    Dense(32, activation="relu"),
+    Dropout(0.3),
+    Dense(1, activation="sigmoid"),
+])
+dl_model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+\end{carbonwindow}
+\captionof{lstlisting}{Architettura della rete neurale \texttt{Conv1D-BiLSTM} inizializzata con gli embedding Word2Vec.}
+\label{lst:dl_arch}
+\end{figure}
+
+L'addestramento è stato configurato con ottimizzatore \texttt{Adam}, \texttt{binary\_crossentropy}, \texttt{batch\_size=128}, \texttt{validation\_split=0.15}, fino a 10 epoche e callback \texttt{EarlyStopping(monitor="val\_loss", patience=2, restore\_best\_weights=True)}.
+
+\subsubsection{Curve di apprendimento e valutazione sul Test Set}
+
+Il meccanismo di \texttt{EarlyStopping} ha arrestato l'addestramento alla \textbf{terza epoca} ripristinando i pesi migliori prima che la \textit{validation loss} iniziasse a risalire (Figura \ref{fig:dl_curves}), contenendo efficacemente l'overfitting.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.96\textwidth]{08_dl_learning_curves.png}
+    \caption{Curve di apprendimento (Training vs Validation Loss e Accuracy) della rete Word2Vec + Conv1D-BiLSTM.}
+    \label{fig:dl_curves}
+\end{figure}
+
+Sul Test Set la rete ottiene un'\textbf{Accuracy dell'86,55\%} e un \textbf{F1-Score dello 0,8578}, con una Precision molto elevata sulla classe positiva (\textbf{0,9139}) ma una Recall più contenuta (\textbf{0,8081}), segno di una soglia leggermente conservativa nell'assegnare la classe positiva (come visibile dalla matrice di confusione in Figura \ref{fig:cm_dl}).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.62\textwidth]{09_confusion_matrix_w2v_bilstm.png}
+    \caption{Matrice di confusione ottenuta dalla rete Word2Vec + Conv1D-BiLSTM sul Test Set ($N = 9.917$).}
+    \label{fig:cm_dl}
+\end{figure}
