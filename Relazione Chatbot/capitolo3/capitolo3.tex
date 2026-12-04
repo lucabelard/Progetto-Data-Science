@@ -1,0 +1,153 @@
+\section{Comprensione del linguaggio naturale e gestione del dialogo}
+
+\subsection{Pipeline di Rasa NLU}
+
+La qualità della classificazione degli intent e dell'estrazione delle entità dipende dall'ordine sequenziale dei componenti dichiarati nel file \texttt{config.yml} (Listato~\ref{lst:ch3_config}), poiché ciascuno stadio arricchisce il messaggio con nuove feature passate in ingresso allo stadio successivo. Dopo aver impostato la lingua italiana (\texttt{language: it}), il testo grezzo viene suddiviso in token separati da spazi tramite \texttt{WhitespaceTokenizer}, scelta leggera ed efficace che non richiede modelli linguistici pesanti pre-addestrati.
+
+L'estrazione delle rappresentazioni numeriche combina quattro estrattori complementari: \texttt{RegexFeaturizer} sfrutta i pattern generati dalle lookup table per segnalare la presenza di nomi di drink o ingredienti noti; \texttt{LexicalSyntacticFeaturizer} cattura proprietà lessicali e di contesto locale tra token adiacenti; il primo \texttt{CountVectorsFeaturizer} costruisce una rappresentazione \textit{bag-of-words} a livello di intera parola, mentre il secondo opera a livello di n-grammi di caratteri entro i confini di parola (\texttt{char\_wb}, da 1 a 4 caratteri), rendendo il modello robusto rispetto a declinazioni plurali, varianti ortografiche e piccoli errori di digitazione.
+
+\begin{carbonwindow}{config.yml - Configurazione della pipeline NLU e delle policy Core}
+language: it
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  - name: DIETClassifier
+    epochs: 100
+    constrain_similarities: true
+  - name: EntitySynonymMapper
+  - name: FallbackClassifier
+    threshold: 0.4
+    ambiguity_threshold: 0.1
+
+policies:
+  - name: MemoizationPolicy
+  - name: RulePolicy
+    core_fallback_threshold: 0.3
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: true
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 100
+    constrain_similarities: true
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Pipeline di elaborazione NLU e politiche decisionali configurate per BarmanBot.}
+\label{lst:ch3_config}
+\vspace{0.3cm}
+
+Tutte le feature confluiscono nella rete neurale multi-task \texttt{DIETClassifier} (\textit{Dual Intent and Entity Transformer}), addestrata per 100 epoche con \texttt{constrain\_similarities: true} per predire congiuntamente la distribuzione di probabilità sugli intent e i confini delle entità nel testo. In coda alla pipeline, \texttt{EntitySynonymMapper} converte le varianti lessicali estratte nella loro forma canonica inglese e \texttt{FallbackClassifier} intercetta gli input incerti: se la confidenza massima scende sotto \texttt{0.4} oppure lo scarto tra i primi due intent candidati è inferiore a \texttt{0.1} (\texttt{ambiguity\_threshold}), viene emesso automaticamente l'intent di sicurezza \texttt{nlu\_fallback}. L'intero flusso di elaborazione di un messaggio attraverso i componenti descritti è sintetizzato nella Figura~\ref{fig:ch3_pipeline_nlu}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{capitolo3/img/fig03b_pipeline_nlu.png}
+    \caption{Flusso di esecuzione della pipeline Rasa NLU su un messaggio di esempio.}
+    \label{fig:ch3_pipeline_nlu}
+\end{figure}
+
+\subsection{Progettazione di intent, entità, sinonimi e lookup table}
+
+Il file \texttt{data/nlu.yml} raccoglie complessivamente 265 frasi supervisionate suddivise su 14 intent, progettati per coprire sia il controllo della conversazione sia le interrogazioni specifiche sul ricettario (Tabella~\ref{tab:ch3_intents}). Come mostrato nella Figura~\ref{fig:ch3_nlu_dist}, particolare cura è stata dedicata al bilanciamento degli esempi tra le classi (media di 18,9 esempi per intent, con un intervallo ristretto compreso tra 16 e 28 frasi), evitando così fenomeni di sbilanciamento che degraderebbero la precisione del classificatore sulle classi meno rappresentate. L'intent \texttt{ask\_cocktail\_recipe} conta 28 esempi per includere espressamente anche titoli alfanumerici atipici presenti nel catalogo, come \textit{410 Gone}, \textit{747} o \textit{B-52}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Catalogo dei 14 intent implementati in \texttt{data/nlu.yml} con entità associate.}
+\label{tab:ch3_intents}
+\rowcolors{2}{TableRowEven}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l c l >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{TableHeaderBg}
+\textcolor{TableHeaderFg}{\normalfont\bfseries Intent} & \textcolor{TableHeaderFg}{Esempi} & \textcolor{TableHeaderFg}{Entità} & \textcolor{TableHeaderFg}{Funzione conversazionale} \\
+\midrule
+greet & 23 & -- & Avvio chat (\texttt{/start}) o ritorno al menu principale. \\
+goodbye & 18 & -- & Saluto conclusivo e chiusura cordiale della sessione. \\
+ask\_capabilities & 18 & -- & Richiesta della guida rapida alle funzioni del bot. \\
+out\_of\_scope & 18 & -- & Domande estranee al dominio mixology (meteo, cucina, calcio). \\
+stop & 18 & -- & Interruzione immediata di un form attivo e pulizia stato. \\
+affirm / deny & 18 / 18 & -- & Conferma o rifiuto esplicito nei turni intermedi. \\
+ask\_cocktail\_recipe & 28 & \texttt{cocktail\_name} & Ricerca diretta di ingredienti, dosi, foto e preparazione. \\
+ask\_by\_spirit & 20 & \texttt{ingredient} & Ricerca di cocktail filtrati per distillato o ingrediente. \\
+ask\_mocktails & 18 & -- & Richiesta di proposte analcoliche (\textit{mocktail}). \\
+start\_pantry\_match & 18 & -- & Attivazione del form dispensa (\texttt{pantry\_match\_form}). \\
+provide\_ingredients & 16 & -- & Inserimento libero di una lista di ingredienti domestici. \\
+start\_recommendation & 18 & -- & Attivazione del form consigli (\texttt{recommend\_cocktail\_form}). \\
+provide\_max\_ingredients & 16 & \texttt{max\_ingredients} & Indicazione del limite massimo di ingredienti desiderato. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{capitolo3/img/fig04_distribuzione_esempi_intent.png}
+    \caption{Distribuzione bilanciata delle 265 frasi di addestramento sui 14 intent del modello NLU.}
+    \label{fig:ch3_nlu_dist}
+\end{figure}
+
+Per colmare il divario linguistico tra le richieste in italiano dell'utente e i nomi inglesi del dataset senza moltiplicare artificialmente le frasi di training, \texttt{data/nlu.yml} integra 11 blocchi \texttt{synonym} (ad esempio mappando \textit{tonica}, \textit{acqua tonica} e \textit{schweppes} su \texttt{tonic water}, oppure \textit{rum bianco} e \textit{rum chiaro} su \texttt{light rum}) e due \textbf{lookup table} dedicate alle entità \texttt{cocktail\_name} (441 voci) e \texttt{ingredient} (57 distillati e mixer principali), che alimentano direttamente il \texttt{RegexFeaturizer}.
+
+\subsection{Dominio, slot, form e politiche di Rasa Core}
+
+Il file \texttt{domain.yml} definisce la memoria di lavoro del bot attraverso 7 \textbf{slot} tipizzati, descritti nella Tabella~\ref{tab:ch3_slots}. Per ciascuno slot il parametro \texttt{influence\_conversation} è stato impostato a \texttt{false}: in questo modo il flusso del dialogo dipende unicamente dalla presenza o meno dei valori richiesti dai form, delegando l'intera logica di filtraggio al codice Python delle custom action ed evitando una proliferazione combinatoria delle storie di addestramento.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Configurazione dei 7 slot definiti in \texttt{domain.yml} e relative strategie di mappatura.}
+\label{tab:ch3_slots}
+\rowcolors{2}{TableRowEven}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l l l >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{TableHeaderBg}
+\textcolor{TableHeaderFg}{\normalfont\bfseries Slot} & \textcolor{TableHeaderFg}{Tipo} & \textcolor{TableHeaderFg}{Mapping} & \textcolor{TableHeaderFg}{Vincoli e utilizzo nel dialogo} \\
+\midrule
+cocktail\_name & \texttt{text} & \texttt{from\_entity} & Memorizza l'entità \texttt{cocktail\_name} per la ricerca ricetta. \\
+spirit & \texttt{text} & \texttt{from\_entity} & Riceve l'entità \texttt{ingredient} per il filtro per distillato. \\
+user\_ingredients & \texttt{text} & \texttt{from\_text} & Attivo solo in \texttt{pantry\_match\_form} (\texttt{not\_intent: stop}). \\
+is\_alcoholic & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Alcoholic}, \texttt{Non alcoholic}, \texttt{Any}; condiviso dai due form. \\
+category & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Cocktail}, \texttt{Ordinary Drink}, \texttt{Shot}, \texttt{Any} nel Form 2. \\
+max\_ingredients & \texttt{float} & \texttt{entity / text} & Range $[1, 15]$, attivo in \texttt{recommend\_cocktail\_form}. \\
+fallback\_count & \texttt{float} & \texttt{custom} & Valore iniziale \texttt{0.0}; conta gli errori consecutivi di comprensione. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La raccolta sequenziale di più parametri (\textit{slot filling}) è affidata a due \textbf{form}: \texttt{pantry\_match\_form} (che richiede \texttt{user\_ingredients} e \texttt{is\_alcoholic}) e \texttt{recommend\_cocktail\_form} (che richiede \texttt{is\_alcoholic}, \texttt{category} e \texttt{max\_ingredients}). Come visibile nel Listato~\ref{lst:ch3_domain_rules}, tutte le mappature \texttt{from\_text} dei form includono la clausola \texttt{not\_intent: stop} e il vincolo sul \texttt{requested\_slot}: così facendo, se durante la compilazione l'utente digita \textit{annulla} o preme il pulsante di ritorno al menu, Rasa non cattura la parola come ingrediente o categoria ma lascia scattare la regola di interruzione definita in \texttt{data/rules.yml}.
+
+\begin{carbonwindow}{domain.yml e data/rules.yml - Mappatura condizionata e gestione ciclo form}
+# Estratto da domain.yml
+user_ingredients:
+  type: text
+  influence_conversation: false
+  mappings:
+    - type: from_text
+      not_intent:
+        - stop
+      conditions:
+        - active_loop: pantry_match_form
+          requested_slot: user_ingredients
+
+# Estratto da data/rules.yml
+- rule: Interrompi pantry_match_form su richiesta stop
+  condition:
+    - active_loop: pantry_match_form
+  steps:
+    - intent: stop
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_reset_slots
+    - action: utter_form_cancelled
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Protezione degli slot testuali tramite \texttt{not\_intent} e regola di uscita anticipata dal form.}
+\label{lst:ch3_domain_rules}
+\vspace{0.3cm}
+
+Sul fronte decisionale, Rasa Core combina in parallelo tre \textbf{dialogue policy} selezionando a ogni turno l'azione predetta con confidenza maggiore: \texttt{RulePolicy} applica in modo deterministico le 14 regole di \texttt{data/rules.yml} (saluti, comandi diretti, attivazione, invio e cancellazione dei due form, oltre al fallback Core con soglia \texttt{0.3}); \texttt{MemoizationPolicy} riproduce con precisione massima i frammenti esatti presenti nelle 6 storie multi-turno di \texttt{data/stories.yml}; infine \texttt{TEDPolicy} (\textit{Transformer Embedding Dialogue Policy}), configurata con \texttt{max\_history: 5} e 100 epoche, sfrutta un meccanismo di attenzione basato su transformer sugli ultimi cinque turni per generalizzare in modo fluido alle transizioni conversazionali non lineari.

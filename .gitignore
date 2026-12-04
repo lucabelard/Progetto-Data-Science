@@ -10,18 +10,35 @@ venv/
 ENV/
 
 # Jupyter Notebooks
-.ipynb_checkpoints
+.ipynb_checkpoints/
 
 # Ambienti / Segreti
 .env
+credentials.yml
 
 # Rasa
 models/
 .rasa/
 *.tar.gz
 
+# LaTeX (file ausiliari e PDF compilati)
+*.aux
+*.log
+*.out
+*.toc
+*.toc1
+*.toc2
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.listing
+*.plf
+*.plt
+*.ptc
+*.pdf
+
 # OS
 .DS_Store
 Thumbs.db
-
-Rasa.pdf

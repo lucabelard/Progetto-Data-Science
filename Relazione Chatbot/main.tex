@@ -1,0 +1,356 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% =========================================================================
+% FONT UNIFORME MODERNO (Inter su tutto il documento)
+% =========================================================================
+\usepackage[default]{inter}
+\usepackage[scaled=0.88]{beramono}
+\usepackage{microtype}
+\usepackage[italian]{babel}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{./}{./Relazione Chatbot/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{float}
+% Evita pagine con sole immagini e favorisce il posizionamento insieme al testo
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{etoolbox}
+\usepackage{titletoc}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins}
+\usepackage[hypertexnames=false,plainpages=false,pdfpagelabels=true]{hyperref}
+
+\onehalfspacing
+
+\geometry{
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.5cm,
+  right=2.5cm
+}
+
+% =========================================================================
+% PALETTE COLORI (Deep Navy & Modern Tech Accents)
+% =========================================================================
+\definecolor{NavyBlueTheme}{RGB}{26, 54, 93}       % #1A365D - Deep Navy istituzionale
+\definecolor{SteelBlueTheme}{RGB}{43, 108, 176}    % #2B6CB0 - Steel Blue
+\definecolor{SlateGrayTheme}{RGB}{74, 85, 104}     % #4A5568 - Slate Gray
+\definecolor{LightBgTheme}{RGB}{247, 250, 252}     % #F7FAFC - Light Background
+
+% Colori per tabelle moderne
+\definecolor{TableHeaderBg}{RGB}{26, 54, 93}       % Intestazione Navy scuro
+\definecolor{TableHeaderFg}{RGB}{255, 255, 255}    % Testo intestazione bianco
+\definecolor{TableRowEven}{RGB}{248, 250, 252}     % Riga pari alternata azzurro chiarissimo
+\definecolor{TableLineColor}{RGB}{203, 213, 225}   % Linee di separazione sottili
+
+% =========================================================================
+% TAVOLOZZA CARBON + SINTASSI VS CODE DARK+
+% =========================================================================
+\definecolor{CarbonBg}{RGB}{15, 32, 54}             % #0F2036 - Sfondo invariato armonizzato con NavyBlueTheme
+\definecolor{CarbonFg}{RGB}{212, 212, 212}          % #D4D4D4 - Testo e identificatori (VS Code)
+\definecolor{CarbonNumber}{RGB}{110, 118, 129}      % #6E7681 - Numeri di riga discreti (VS Code)
+\definecolor{VSCodeBlue}{RGB}{86, 156, 214}         % #569CD6 - Keyword dichiarative e chiavi YAML (def, class, self)
+\definecolor{VSCodePurple}{RGB}{197, 134, 192}      % #C586C0 - Control flow (if, else, for, return, import, try)
+\definecolor{VSCodeTeal}{RGB}{78, 201, 176}         % #4EC9B0 - Tipi, classi, componenti Rasa, booleani
+\definecolor{VSCodeYellow}{RGB}{220, 220, 170}      % #DCDCAA - Funzioni e metodi
+\definecolor{CarbonString}{RGB}{206, 145, 120}      % #CE9178 - Stringhe (VS Code)
+\definecolor{CarbonComment}{RGB}{106, 153, 85}      % #6A9955 - Commenti (VS Code)
+\definecolor{VSCodeNumber}{RGB}{181, 206, 168}      % #B5CEA8 - Numeri letterali (VS Code)
+\definecolor{VSCodeParen}{RGB}{255, 215, 0}         % #FFD700 - Parentesi tonde ()
+\definecolor{VSCodeBracket}{RGB}{218, 112, 214}     % #DA70D6 - Parentesi quadre []
+\definecolor{VSCodeBrace}{RGB}{23, 159, 255}        % #179FFF - Parentesi graffe {}
+\definecolor{CarbonDotRed}{RGB}{255, 95, 86}       % Pallino rosso Mac
+\definecolor{CarbonDotYellow}{RGB}{255, 189, 46}   % Pallino giallo Mac
+\definecolor{CarbonDotGreen}{RGB}{39, 201, 63}     % Pallino verde Mac
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,            % Link generici di default neri
+    filecolor=SteelBlueTheme,
+    urlcolor=SteelBlueTheme,
+    citecolor=SteelBlueTheme
+}
+
+% =========================================================================
+% STILE INDICE TITLETOC (Capitoli in blu Navy, sezioni e sottosezioni in nero)
+% =========================================================================
+\titlecontents{section}[0em]
+  {\addvspace{0.45em}\bfseries\hypersetup{linkcolor=NavyBlueTheme}\color{NavyBlueTheme}}
+  {\thecontentslabel\quad}
+  {}
+  {\hfill\contentspage}
+
+\titlecontents{subsection}[2em]
+  {\addvspace{0.15em}\normalfont\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+\titlecontents{subsubsection}[4.2em]
+  {\normalfont\footnotesize\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+% Stile titletoc per Figure e Tabelle
+\titlecontents{figure}[0em]
+  {\addvspace{0.25em}\normalfont\small\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+\titlecontents{table}[0em]
+  {\addvspace{0.25em}\normalfont\small\hypersetup{linkcolor=black}\color{black}}
+  {\thecontentslabel\quad}
+  {}
+  {\dotfill\contentspage}
+
+% =========================================================================
+% FORMATTAZIONE CAPTION (Figure, Tabelle, Listati)
+% Label in grassetto e colorata con NavyBlueTheme (\color{NavyBlueTheme}\bfseries)
+% =========================================================================
+\captionsetup{
+    labelfont={bf,color=NavyBlueTheme},
+    textfont={small},
+    labelsep=colon,
+    skip=8pt
+}
+
+% =========================================================================
+% FORMATTAZIONE TITOLI E SEZIONI
+% =========================================================================
+\titleformat{\section}
+  {\Large\bfseries\color{NavyBlueTheme}}
+  {\thesection}{1em}{}[\color{SteelBlueTheme}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{NavyBlueTheme}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{SlateGrayTheme}}
+  {\thesubsubsection}{1em}{}
+
+% =========================================================================
+% CONFIGURAZIONE LISTATI DI CODICE STILE VS CODE DARK+
+% Sfondo CarbonBg invariato; sintassi, funzioni e parentesi stile VS Code
+% =========================================================================
+\lstdefinestyle{carbonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize\color{CarbonFg},
+    backgroundcolor=\color{CarbonBg},
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny\color{CarbonNumber},
+    numbersep=12pt,
+    keywordstyle=[1]\color{VSCodeBlue},
+    keywordstyle=[2]\color{VSCodePurple},
+    keywordstyle=[3]\color{VSCodeTeal},
+    keywordstyle=[4]\color{VSCodeYellow},
+    keywords=[1]{def,class,lambda,async,await,self,cls,global,nonlocal,del,pass,is,in,not,and,or,version,recipe,language,pipeline,policies,intents,entities,slots,forms,responses,actions,rules,stories,steps,condition,examples,mappings,telegram,name,epochs,threshold,ambiguity_threshold,constrain_similarities,max_history,type,influence_conversation,required_slots,rule,story,intent,action,slot_was_set,active_loop,from_entity,from_text,bot_token,verify,webhook_url,analyzer,min_ngram,max_ngram,core_fallback_threshold,core_fallback_action_name,enable_fallback_prediction},
+    keywords=[2]{if,else,elif,for,while,return,import,from,as,try,except,finally,with,yield,raise,break,continue,assert},
+    keywords=[3]{True,False,None,true,false,null,str,int,float,bool,list,dict,set,tuple,Any,Text,Dict,List,Optional,Action,FormValidationAction,Tracker,CollectingDispatcher,DomainDict,WhitespaceTokenizer,RegexFeaturizer,LexicalSyntacticFeaturizer,CountVectorsFeaturizer,DIETClassifier,EntitySynonymMapper,FallbackClassifier,MemoizationPolicy,RulePolicy,TEDPolicy,requests,re,os,json,logging,rasa,ngrok},
+    keywords=[4]{print,len,isinstance,strip,lower,upper,split,get,append,extend,join,format,run,utter_message,get_slot,SlotSet,FollowupAction,ActiveLoop,normalize_ingredient,translate_category,translate_glass,format_recipe,fetch_drinks,make_spirit_payload,validate_ingredient,validate_is_alcoholic,validate_category,validate_glass,open,range,enumerate,sorted,min,max,any,all,next,items,keys,values},
+    commentstyle=\color{CarbonComment}\itshape,
+    stringstyle=\color{CarbonString},
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=1.8em,
+    framexleftmargin=1.2em,
+    literate=*{0}{{\textcolor{VSCodeNumber}{0}}}{1}%
+             {1}{{\textcolor{VSCodeNumber}{1}}}{1}%
+             {2}{{\textcolor{VSCodeNumber}{2}}}{1}%
+             {3}{{\textcolor{VSCodeNumber}{3}}}{1}%
+             {4}{{\textcolor{VSCodeNumber}{4}}}{1}%
+             {5}{{\textcolor{VSCodeNumber}{5}}}{1}%
+             {6}{{\textcolor{VSCodeNumber}{6}}}{1}%
+             {7}{{\textcolor{VSCodeNumber}{7}}}{1}%
+             {8}{{\textcolor{VSCodeNumber}{8}}}{1}%
+             {9}{{\textcolor{VSCodeNumber}{9}}}{1}%
+             {(}{{\textcolor{VSCodeParen}{(}}}{1}%
+             {)}{{\textcolor{VSCodeParen}{)}}}{1}%
+             {[}{{\textcolor{VSCodeBracket}{[}}}{1}%
+             {]}{{\textcolor{VSCodeBracket}{]}}}{1}%
+             {\{}{{\textcolor{VSCodeBrace}{\{}}}{1}%
+             {\}}{{\textcolor{VSCodeBrace}{\}}}}{1}%
+             {à}{{\`a}}{1}%
+             {è}{{\`e}}{1}%
+             {é}{{\'e}}{1}%
+             {ì}{{\`i}}{1}%
+             {ò}{{\`o}}{1}%
+             {ù}{{\`u}}{1}%
+             {À}{{\`A}}{1}%
+             {È}{{\`E}}{1}
+}
+
+\lstset{
+    style=carbonstyle
+}
+\renewcommand{\lstlistingname}{Listato}
+
+% Riquadro personalizzato tcolorbox con finestra stile Mac Carbon (pallini rimpiccioliti)
+\newtcblisting{carbonwindow}[1]{
+    enhanced,
+    arc=7pt,
+    boxrule=0pt,
+    colback=CarbonBg,
+    colframe=CarbonBg,
+    left=4mm,
+    right=4mm,
+    top=10mm,
+    bottom=4mm,
+    listing only,
+    listing style=carbonstyle,
+    overlay={
+        % Barra superiore finestra con i tre pallini Mac stile Carbon
+        \fill[CarbonDotRed] ([xshift=8mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \fill[CarbonDotYellow] ([xshift=13mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \fill[CarbonDotGreen] ([xshift=18mm, yshift=-4.5mm]frame.north west) circle (1.3mm);
+        \node[anchor=north, font=\sffamily\scriptsize\color{CarbonNumber}] at ([yshift=-3.2mm]frame.north) {#1};
+    }
+}
+
+% =========================================================================
+% BOX SEGNAPOSTO PER SCREENSHOT TELEGRAM / TERMINALE DA INSERIRE
+% =========================================================================
+\newcommand{\screenshotplaceholder}[2]{%
+    \begin{tcolorbox}[
+        enhanced,
+        width=0.86\textwidth,
+        center,
+        arc=6pt,
+        colback=LightBgTheme,
+        colframe=SteelBlueTheme,
+        boxrule=1pt,
+        borderline={1pt}{0pt}{SteelBlueTheme,dashed},
+        top=6mm,
+        bottom=6mm,
+        left=6mm,
+        right=6mm
+    ]
+        \centering
+        {\sffamily\bfseries\small\color{NavyBlueTheme} SEGNAPOSTO SCREENSHOT}\\[0.2cm]
+        {\ttfamily\footnotesize\color{SteelBlueTheme} #1}\\[0.25cm]
+        {\sffamily\footnotesize\color{SlateGrayTheme} #2}
+    \end{tcolorbox}%
+}
+
+% =========================================================================
+% MACRO FRONTESPIZIO ISTITUZIONALE UNIVPM
+% Conforme al modello ufficiale con stemma UnivPM e logo opzionale del dominio
+% =========================================================================
+\newcommand{\makePartTitlePage}[4]{
+    \begin{titlepage}
+        \centering
+        \vspace*{-1.2cm}
+        {\sffamily\bfseries\Large UNIVERSITÀ POLITECNICA DELLE MARCHE}\\[0.15cm]
+        {\sffamily\bfseries\large FACOLTÀ DI INGEGNERIA}\\[0.12cm]
+        {\sffamily\normalsize Dipartimento di Ingegneria dell'Informazione}\\[0.12cm]
+        {\sffamily\small Corso di Laurea Magistrale in Ingegneria Informatica e dell'Automazione}\\[0.25cm]
+        \rule{\linewidth}{0.8pt}\\[0.45cm]
+
+        % Sigillo / Stemma UnivPM centrato
+        \includegraphics[width=0.27\textwidth]{logo_univpm.jpg}\\[0.35cm]
+
+        {\sffamily\bfseries\large PROGETTO DI DATA SCIENCE}\\[0.35cm]
+
+        {\sffamily\bfseries\Large #1}\\[0.15cm]
+        {\sffamily\normalsize\color{SlateGrayTheme} #2}
+
+        % Centratura verticale del logo tematico (se fornito)
+        \vfill
+        \ifstrempty{#3}{}{%
+            \includegraphics[height=4.2cm, width=0.84\textwidth, keepaspectratio]{#3}%
+        }
+        \vfill
+
+        \begin{minipage}[t]{0.48\textwidth}
+            \raggedright
+            {\sffamily\bfseries Docenti:}\\[0.2cm]
+            {\sffamily Prof. Ursino Domenico}\\[0.12cm]
+            {\sffamily Dott. Buratti Christopher}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.48\textwidth}
+            \raggedleft
+            {\sffamily\bfseries A cura di:}\\[0.2cm]
+            {\sffamily Altieri Andrea}\\[0.12cm]
+            {\sffamily Belardinelli Luca}\\[0.12cm]
+            {\sffamily Contursi Andrea}\\[0.12cm]
+            {\sffamily Flaiani Andrea}
+        \end{minipage}
+
+        \vspace{0.7cm}
+        \rule{\linewidth}{0.8pt}\\[0.25cm]
+        {\sffamily\bfseries\small ANNO ACCADEMICO 2026/2027}
+        \vspace*{-0.5cm}
+    \end{titlepage}
+}
+
+\begin{document}
+
+% =========================================================================
+% PROGETTO CHATBOT CONVERSAZIONALE (BARMANBOT)
+% =========================================================================
+\setcounter{page}{1}
+\makePartTitlePage%
+    {Implementazione di un chatbot per la mixology tramite il framework Rasa}%
+    {Comprensione del linguaggio naturale in italiano, gestione del dialogo tramite form, algoritmi di fuzzy e set-matching su dati TheCocktailDB e integrazione con Telegram}%
+    {logo_barmanbot.png}%
+    {}
+
+\startcontents[chatbot]
+\startlist[chatbot]{lof}
+\startlist[chatbot]{lot}
+\section*{\color{NavyBlueTheme}Indice}
+\vspace{0.2cm}
+\printcontents[chatbot]{}{1}{}
+\newpage
+
+\input{capitolo1/capitolo1.tex}
+\clearpage
+\input{capitolo2/capitolo2.tex}
+\clearpage
+\input{capitolo3/capitolo3.tex}
+\clearpage
+\input{capitolo4/capitolo4.tex}
+\clearpage
+\input{capitolo5/capitolo5.tex}
+\clearpage
+\input{capitolo6/capitolo6.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Elenco delle figure}
+\stoplist[chatbot]{lof}
+\section*{\color{NavyBlueTheme}Elenco delle figure}
+\vspace{0.2cm}
+\printlist[chatbot]{lof}{}{}{}
+
+\vspace{0.8cm}
+\phantomsection
+\addcontentsline{toc}{section}{Elenco delle tabelle}
+\stoplist[chatbot]{lot}
+\section*{\color{NavyBlueTheme}Elenco delle tabelle}
+\vspace{0.2cm}
+\printlist[chatbot]{lot}{}{}{}
+\stopcontents[chatbot]
+
+\end{document}

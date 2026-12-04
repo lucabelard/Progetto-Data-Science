@@ -1,0 +1,121 @@
+\section{Esecuzione su server locale, collegamento a Telegram e test}
+
+\subsection{Addestramento e collaudo nell'ambiente locale}
+
+Una volta attivato l'ambiente virtuale Python \texttt{3.10} e generato il catalogo pulito tramite \texttt{python dataset/preprocess.py}, il ciclo di verifica e addestramento del modello su server locale si articola in tre comandi principali mostrati nel Listato~\ref{lst:ch5_cli}. L'istruzione \texttt{rasa data validate} controlla preliminarmente l'assenza di conflitti tra regole e storie, la coerenza tra gli intent dichiarati in \texttt{domain.yml} e quelli presenti in \texttt{data/nlu.yml} e la correttezza delle mappature degli slot; il comando successivo \texttt{rasa train} addestra congiuntamente la pipeline NLU (\texttt{DIETClassifier}) e le politiche Core (\texttt{TEDPolicy}), salvando il pacchetto compresso \texttt{.tar.gz} nella directory \texttt{models/}.
+
+\begin{carbonwindow}{Terminale PowerShell - Validazione, training ed esecuzione locale}
+# 1. Preprocessing del dataset e validazione dei file YAML
+python dataset/preprocess.py
+rasa data validate
+
+# 2. Addestramento congiunto dei modelli Rasa NLU e Rasa Core
+rasa train
+
+# 3. Collaudo diagnostico NLU o avvio su server locale (REST + Action Server)
+rasa shell nlu
+rasa run actions
+rasa run --enable-api --cors "*" --credentials credentials_local.yml
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Comandi per la validazione dei dati, il training del modello e il test in locale.}
+\label{lst:ch5_cli}
+\vspace{0.3cm}
+
+In fase di sviluppo è possibile ispezionare l'output grezzo del classificatore tramite \texttt{rasa shell nlu}, verificando l'ordinamento di confidenza (\texttt{intent\_ranking}) e le entità estratte per ciascuna frase di prova, oppure avviare l'Action Server e il server Rasa sul canale REST definito in \texttt{credentials\_local.yml} utilizzando l'interfaccia web \texttt{chat\_locale.html} (connessa a \texttt{http://localhost:5005/webhooks/rest/webhook}) per controllare rapidamente formattazione dei testi, immagini e pulsanti.
+
+\subsection{Collegamento a Telegram tramite server locale e ngrok}
+
+Per rendere BarmanBot accessibile da dispositivi mobili e desktop attraverso \textbf{Telegram} mantenendo l'esecuzione interamente su server locale, si utilizza il meccanismo dei \textbf{webhook} protetti su protocollo HTTPS. Il primo passo consiste nella registrazione del bot su Telegram avviando una conversazione con \texttt{@BotFather} ed eseguendo il comando \texttt{/newbot}: assegnati il nome visualizzato e lo username univoco, \texttt{@BotFather} rilascia il token segreto di autenticazione (\texttt{access\_token}).
+
+Poiché il server Rasa locale è in ascolto sulla porta HTTP \texttt{5005} non esposta direttamente su rete pubblica, si ricorre a \textbf{ngrok} (\texttt{ngrok http 5005}), che instaura un tunnel sicuro fornendo un dominio pubblico temporaneo HTTPS inoltrato verso \texttt{localhost:5005}. L'URL pubblico così ottenuto viene inserito insieme alle credenziali del bot nel file \texttt{credentials.yml}, affiancato dalla configurazione dell'Action Server in \texttt{endpoints.yml} (Listato~\ref{lst:ch5_creds}).
+
+\begin{carbonwindow}{credentials.yml ed endpoints.yml - Configurazione canale Telegram e Action Server}
+# credentials.yml
+rest:
+
+telegram:
+  access_token: "<TELEGRAM_BOT_ACCESS_TOKEN>"
+  verify: "<USERNAME_BOT>"
+  webhook_url: "https://<DOMINIO_NGROK>.ngrok-free.app/webhooks/telegram/webhook"
+
+# endpoints.yml
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Parametri di collegamento al webhook di Telegram e all'endpoint delle azioni personalizzate.}
+\label{lst:ch5_creds}
+\vspace{0.3cm}
+
+L'esecuzione completa del sistema richiede quindi tre terminali attivi in parallelo sulla macchina locale: il primo dedicato all'Action Server (\texttt{rasa run actions} sulla porta \texttt{5055}), il secondo al tunnel HTTPS (\texttt{ngrok http 5005}, mostrato nella Figura~\ref{fig:ch5_ngrok}) e il terzo al server principale (\texttt{rasa run -{}-enable-api} sulla porta \texttt{5005}), che all'avvio registra automaticamente il proprio webhook presso i server di Telegram.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen01\_ngrok\_session.png}{Inserire qui lo screenshot del terminale con la sessione \texttt{ngrok http 5005} attiva (URL HTTPS di forwarding verso \texttt{http://localhost:5005}).}
+    \caption{Sessione attiva del tunnel HTTPS \texttt{ngrok} verso la porta locale \texttt{5005} di Rasa.}
+    \label{fig:ch5_ngrok}
+\end{figure}
+
+\subsection{Scenari di test conversazionali}
+
+Per verificare la correttezza funzionale e la solidità di BarmanBot rispetto a input incompleti, errori ortografici e cambi di contesto, sono stati definiti sette scenari di test sull'applicazione Telegram.
+
+Il primo scenario (Figura~\ref{fig:ch5_test_avvio}) verifica l'accoglienza dell'utente all'invio del comando \texttt{/start} (o di un saluto in testo libero) e la richiesta delle capacità del sistema (\texttt{ask\_capabilities}): il bot presenta in modo ordinato le proprie cinque aree operative accompagnate dalla pulsantiera verticale del menu principale.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen02\_avvio\_capabilities.png}{Inserire qui lo screenshot Telegram del messaggio di benvenuto (\texttt{/start}) con i 5 bottoni principali e della risposta a ``Cosa sai fare?''.}
+    \caption{Avvio della conversazione su Telegram e visualizzazione delle funzionalità del bot.}
+    \label{fig:ch5_test_avvio}
+\end{figure}
+
+Il secondo scenario (Figura~\ref{fig:ch5_test_ricetta_fuzzy}) collauda la ricerca diretta delle ricette sia con nome esatto sia in presenza di un errore di battitura (ad esempio \textit{Come si fa il Mojto?}): grazie alla soglia impostata in \texttt{rapidfuzz}, il bot segnala il titolo corretto (\textit{Mojito}), invia la fotografia del drink e riporta categoria, bicchiere consigliato, dosi tradotte in italiano e istruzioni di preparazione.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen03\_ricetta\_e\_fuzzy.png}{Inserire qui lo screenshot Telegram di una richiesta ricetta con errore di battitura (es. ``Come si fa il Mojto?'') corretta tramite fuzzy matching con foto e dosi.}
+    \caption{Ricerca di una ricetta su Telegram con correzione automatica dell'errore di digitazione.}
+    \label{fig:ch5_test_ricetta_fuzzy}
+\end{figure}
+
+Il terzo scenario (Figura~\ref{fig:ch5_test_spirit_mocktail}) riguarda le esplorazioni rapide per ingrediente base (\texttt{ask\_by\_spirit}, ad esempio chiedendo cocktail a base di \textit{gin}) e per proposte analcoliche (\texttt{ask\_mocktails}), verificando sia l'estrazione casuale delle cinque proposte sia l'apertura immediata della scheda ricetta tramite i pulsanti inline generati dinamicamente.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen04\_distillato\_e\_mocktail.png}{Inserire qui lo screenshot Telegram della ricerca per distillato (es. cocktail con il gin) e della selezione di mocktail analcolici con foto.}
+    \caption{Ricerca di cocktail per distillato di base e consultazione delle proposte analcoliche.}
+    \label{fig:ch5_test_spirit_mocktail}
+\end{figure}
+
+Il quarto e il quinto scenario testano il flusso completo (\textit{happy path}) dei due form. Nella Figura~\ref{fig:ch5_test_pantry} l'utente avvia \texttt{pantry\_match\_form}, inserisce una lista di ingredienti domestici in italiano (ad esempio \textit{gin, tonica, limone} oppure \textit{rum bianco, menta, lime}), seleziona la preferenza alcolica e riceve la classifica Top-3 ordinata per copertura percentuale con l'indicazione puntuale degli eventuali ingredienti mancanti. Nella Figura~\ref{fig:ch5_test_recommend} viene invece completato \texttt{recommend\_cocktail\_form} combinando grado alcolico, categoria e numero massimo di ingredienti.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen05\_pantry\_match\_form.png}{Inserire qui lo screenshot Telegram dell'esecuzione completa di ``Cosa ho in casa'' (\texttt{pantry\_match\_form}) con foto del miglior match e percentuali di copertura.}
+    \caption{Esecuzione completa del form dispensa con calcolo della copertura e degli ingredienti mancanti.}
+    \label{fig:ch5_test_pantry}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen06\_recommend\_form.png}{Inserire qui lo screenshot Telegram del form ``Consigliami un cocktail'' (\texttt{recommend\_cocktail\_form}) con selezione dei tre filtri e lista dei drink consigliati.}
+    \caption{Compilazione guidata del form di raccomandazione su misura e consultazione dei risultati.}
+    \label{fig:ch5_test_recommend}
+\end{figure}
+
+Gli ultimi due scenari verificano infine i meccanismi difensivi. La Figura~\ref{fig:ch5_test_validazione_stop} mostra la reazione del validatore all'inserimento di un numero di ingredienti non valido (ad esempio \texttt{25} o una stringa alfabetica), il ritorno allo step precedente mediante il pulsante \textit{Torna indietro} (\texttt{\_\_back\_\_}) e l'uscita pulita dal form con \texttt{/stop}. La Figura~\ref{fig:ch5_test_fallback} documenta invece la risposta alle domande fuori dominio (\texttt{out\_of\_scope}) e l'intervento progressivo di \texttt{ActionDefaultFallback} fino al ripristino automatico del menu principale al terzo messaggio incomprensibile consecutivo.
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen07\_validazione\_back\_stop.png}{Inserire qui lo screenshot Telegram che mostra l'errore di validazione su \texttt{max\_ingredients}, l'uso del pulsante ``Torna indietro'' e l'annullamento con ``Torna al menu'' (\texttt{/stop}).}
+    \caption{Controllo degli errori di validazione negli slot, navigazione all'indietro e annullamento del form.}
+    \label{fig:ch5_test_validazione_stop}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \screenshotplaceholder{capitolo5/img/screen08\_out\_of\_scope\_fallback.png}{Inserire qui lo screenshot Telegram di una domanda fuori contesto (\texttt{out\_of\_scope}) e dei 3 messaggi incomprensibili consecutivi che attivano il reset del fallback.}
+    \caption{Gestione delle richieste fuori contesto e attivazione del fallback progressivo a tre livelli.}
+    \label{fig:ch5_test_fallback}
+\end{figure}
