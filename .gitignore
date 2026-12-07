@@ -38,6 +38,7 @@ models/
 *.plt
 *.ptc
 *.pdf
+!Relazione Chatbot/main.pdf
 
 # OS
 .DS_Store
