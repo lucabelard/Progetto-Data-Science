@@ -58,111 +58,125 @@ Per mettere online il bot servono quindi tre terminali aperti in parallelo: \tex
     \label{fig:ch5_ngrok}
 \end{figure}
 
+\clearpage
 \subsection{Scenari di test su Telegram}
 
-Per verificare il comportamento reale del bot sono stati eseguiti sette scenari completi su Telegram, documentati nelle figure seguenti.
+Per verificare il comportamento reale del bot sono stati eseguiti sette scenari completi su Telegram, presentati singolarmente nelle pagine seguenti.
 
-\paragraph{1. Avvio e guida alle funzionalità} All'invio di \texttt{/start} il bot presenta il messaggio di benvenuto con i 6 pulsanti principali (Figura~\ref{fig:ch5_test_avvio}); chiedendo \textit{``Cosa sai fare?''} elenca le proprie aree operative.
+\subsubsection{Avvio e guida alle funzionalità}
+All'invio di \texttt{/start} il bot presenta il messaggio di benvenuto con i 6 pulsanti principali (Figura~\ref{fig:ch5_test_avvio}); chiedendo \textit{``Cosa sai fare?''} elenca le proprie aree operative.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen02_avvio_a.png}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen02_avvio_a.png}
     \caption{Avvio della conversazione su Telegram con \texttt{/start} e menu principale.}
     \label{fig:ch5_test_avvio}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
     \caption{Risposta del bot alla richiesta sulle funzionalità (\textit{``Cosa sai fare?''}).}
 \end{figure}
 
-\paragraph{2. Ricerca ricetta con correzione refusi} Scrivendo \textit{``Come si fa il mojto?''} con un errore di battitura, \texttt{rapidfuzz} riconosce \textit{Mojito}, invia la foto e mostra dosi tradotte e preparazione (Figura~\ref{fig:ch5_test_ricetta_fuzzy}).
+\clearpage
+\subsubsection{Ricerca ricetta con correzione refusi}
+Scrivendo \textit{``Come si fa il mojto?''} con un errore di battitura, \texttt{rapidfuzz} riconosce \textit{Mojito}, invia la foto e mostra dosi tradotte e preparazione (Figura~\ref{fig:ch5_test_ricetta_fuzzy}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
     \caption{Richiesta di una ricetta con refuso (\textit{mojto}), correzione automatica e foto del drink.}
     \label{fig:ch5_test_ricetta_fuzzy}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen03_ricetta_b.png}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen03_ricetta_b.png}
     \caption{Scheda ricetta completa con ingredienti tradotti in italiano, dosi e preparazione.}
 \end{figure}
 
-\paragraph{3. Estrazione casuale (\textit{Sorprendimi})} Premendo \textit{Sorprendimi (casuale)}, il bot estrae un cocktail a sorpresa completo di fotografia, ricetta e pulsante per ripetere l'estrazione (Figura~\ref{fig:ch5_test_spirit_mocktail}).
+\clearpage
+\subsubsection{Estrazione casuale (\textit{Sorprendimi})}
+Premendo \textit{Sorprendimi (casuale)}, il bot estrae un cocktail a sorpresa completo di fotografia, ricetta e pulsante per ripetere l'estrazione (Figura~\ref{fig:ch5_test_spirit_mocktail}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
     \caption{Selezione del comando \textit{Sorprendimi (casuale)} dal menu principale.}
     \label{fig:ch5_test_spirit_mocktail}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
     \caption{Ricetta estratta casualmente completa di foto e pulsante di riestrazione.}
 \end{figure}
 
-\paragraph{4. Form dispensa (\texttt{pantry\_match\_form})} Inserendo gli ingredienti disponibili in casa (\textit{Gin, Lemon soda, Coca cola, Campari}) e scegliendo \textit{Alcolico}, il bot restituisce i 3 migliori cocktail ordinati per percentuale di copertura (Figura~\ref{fig:ch5_test_pantry}).
+\clearpage
+\subsubsection{Form dispensa (\texttt{pantry\_match\_form})}
+Inserendo gli ingredienti disponibili in casa (\textit{Gin, Lemon soda, Coca cola, Campari}) e scegliendo \textit{Alcolico}, il bot restituisce i 3 migliori cocktail ordinati per percentuale di copertura (Figura~\ref{fig:ch5_test_pantry}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
     \caption{Inserimento degli ingredienti disponibili in casa e scelta del filtro alcolico in \texttt{pantry\_match\_form}.}
     \label{fig:ch5_test_pantry}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
     \caption{Classifica Top-3 restituita dal form dispensa con foto, percentuali di copertura e ingredienti mancanti.}
 \end{figure}
 
-\paragraph{5. Form di raccomandazione (\texttt{recommend\_cocktail\_form})} Selezionando i tre filtri guidati, il bot propone fino a 5 cocktail adatti alle preferenze scelte con foto e pulsanti ricetta (Figura~\ref{fig:ch5_test_recommend}).
+\clearpage
+\subsubsection{Form di raccomandazione (\texttt{recommend\_cocktail\_form})}
+Selezionando i tre filtri guidati, il bot propone fino a 5 cocktail adatti alle preferenze scelte con foto e pulsanti ricetta (Figura~\ref{fig:ch5_test_recommend}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
     \caption{Selezione sequenziale dei tre filtri guidati in \texttt{recommend\_cocktail\_form}.}
     \label{fig:ch5_test_recommend}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
     \caption{Lista dei cinque cocktail consigliati con foto d'anteprima e bottoni ricetta.}
 \end{figure}
 
-\paragraph{6. Validazione, ritorno indietro e uscita} Inserendo \texttt{25} al posto di un numero tra 2 e 15, il validatore rifiuta l'input; premendo \textit{Torna indietro} e poi \textit{Torna al menu}, il form si chiude in modo pulito (Figura~\ref{fig:ch5_test_validazione_stop}).
+\clearpage
+\subsubsection{Validazione, ritorno indietro e uscita}
+Inserendo \texttt{25} al posto di un numero tra 2 e 15, il validatore rifiuta l'input; premendo \textit{Torna indietro} e poi \textit{Torna al menu}, il form si chiude in modo pulito (Figura~\ref{fig:ch5_test_validazione_stop}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
     \caption{Rifiuto dell'input non valido (\texttt{25}) da parte del validatore di \texttt{max\_ingredients}.}
     \label{fig:ch5_test_validazione_stop}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen07_validazione_b.png}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen07_validazione_b.png}
     \caption{Ritorno allo step precedente tramite \textit{Torna indietro} e annullamento pulito del form (\texttt{/stop}).}
 \end{figure}
 
-\paragraph{7. Richieste fuori dominio e fallback} Alla domanda \textit{``Che tempo fa domani?''} interviene \texttt{out\_of\_scope}, mentre su messaggi incomprensibili si attiva \texttt{ActionDefaultFallback} guidando l'utente verso il menu principale (Figura~\ref{fig:ch5_test_fallback}).
+\clearpage
+\subsubsection{Richieste fuori dominio e fallback}
+Alla domanda \textit{``Che tempo fa domani?''} interviene \texttt{out\_of\_scope}, mentre su messaggi incomprensibili si attiva \texttt{ActionDefaultFallback} guidando l'utente verso il menu principale (Figura~\ref{fig:ch5_test_fallback}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
     \caption{Gestione di una richiesta fuori dominio (\texttt{out\_of\_scope}) con ritorno alle opzioni del bot.}
     \label{fig:ch5_test_fallback}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
+    \includegraphics[width=0.76\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
     \caption{Intervento del fallback progressivo su messaggi incomprensibili.}
 \end{figure}
