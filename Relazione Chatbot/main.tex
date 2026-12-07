@@ -33,7 +33,7 @@
 \usepackage{etoolbox}
 \usepackage{titletoc}
 \usepackage{tcolorbox}
-\tcbuselibrary{listings,skins}
+\tcbuselibrary{listings,skins,breakable}
 \usepackage[hypertexnames=false,plainpages=false,pdfpagelabels=true]{hyperref}
 
 \onehalfspacing
@@ -211,10 +211,12 @@
 % Riquadro personalizzato tcolorbox con finestra stile Mac Carbon (pallini rimpiccioliti)
 \newtcblisting{carbonwindow}[1]{
     enhanced,
+    breakable,
     arc=7pt,
     boxrule=0pt,
     colback=CarbonBg,
     colframe=CarbonBg,
+    colupper=CarbonFg,
     left=4mm,
     right=4mm,
     top=10mm,
@@ -315,8 +317,8 @@
 \setcounter{page}{1}
 \makePartTitlePage%
     {Implementazione di un chatbot per la mixology tramite il framework Rasa}%
-    {Comprensione del linguaggio naturale in italiano, gestione del dialogo tramite form, algoritmi di fuzzy e set-matching su dati TheCocktailDB e integrazione con Telegram}%
-    {logo_barmanbot.png}%
+    {Assistente conversazionale in italiano per la ricerca e il consiglio di cocktail su Telegram}%
+    {}%
     {}
 
 \startcontents[chatbot]

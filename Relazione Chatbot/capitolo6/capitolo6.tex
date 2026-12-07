@@ -2,12 +2,20 @@
 
 \subsection{Conclusioni}
 
-Lo sviluppo di \textbf{BarmanBot} ha permesso di progettare e realizzare un agente conversazionale \textit{goal-oriented} completo in lingua italiana, integrando il framework \textbf{Rasa} (\texttt{3.6.6}) con una base di conoscenza strutturata di 441 ricette e 300 ingredienti estratta da \textit{TheCocktailDB}. L'impostazione ibrida basata su rete neurale \texttt{DIETClassifier} per la comprensione del linguaggio naturale e sull'azione congiunta di \texttt{RulePolicy}, \texttt{MemoizationPolicy} e \texttt{TEDPolicy} per il governo del dialogo ha garantito interazioni naturali ma rigorosamente controllate, eliminando qualsiasi rischio di allucinazione su ingredienti, dosi e procedimenti.
+Il progetto \textbf{BarmanBot} ha permesso di realizzare un assistente conversazionale completo in lingua italiana basato su \textbf{Rasa} (\texttt{3.6.6}) e integrato su \textbf{Telegram}. L'architettura \textit{goal-oriented}, basata su \texttt{DIETClassifier} per la comprensione del testo e sulle tre policy di Rasa Core per il dialogo, si è dimostrata ideale per un dominio in cui ingredienti e dosi devono essere sempre precisi e privi di allucinazioni.
 
-Dal punto di vista ingegneristico, la qualità dell'esperienza d'uso su \textbf{Telegram} è stata consolidata da tre scelte progettuali mirate: la normalizzazione bilingue bidirezionale affiancata dal \textit{fuzzy matching} (\texttt{rapidfuzz}) per assorbire varianti lessicali ed errori di battitura; l'algoritmo insiemistico di \textit{set-matching} nel form dispensa, capace di distinguere gli ingredienti base sempre presenti in casa e le equivalenze tra distillati per stimare in modo realistico copertura percentuale e acquisti mancanti; infine, una gestione difensiva dello stato conversazionale dotata di navigazione all'indietro nei form (\texttt{\_\_back\_\_}), interruzione sicura (\texttt{/stop}) e fallback progressivo su tre livelli.
+Dal punto di vista pratico, tre accorgimenti hanno reso l'esperienza su Telegram fluida e robusta:
+\begin{itemize}
+    \item la traduzione bilingue affiancata dal \textit{fuzzy matching} (\texttt{rapidfuzz}) per tollerare refusi e varianti colloquiali;
+    \item l'algoritmo di \textit{set-matching} nel form dispensa, che esclude le scorte base come ghiaccio e acqua e riconosce le equivalenze tra distillati;
+    \item la gestione sicura dei form con navigazione indietro (\texttt{\_\_back\_\_}), uscita immediata (\texttt{/stop}) e fallback progressivo.
+\end{itemize}
 
 \subsection{Sviluppi futuri}
 
-La modularità dell'architettura realizzata su server locale si presta a diverse estensioni evolutive. Un primo ampliamento naturale consiste nella sostituzione del \texttt{TrackerStore} in memoria volatile con un database persistente (ad esempio PostgreSQL o SQLite), così da memorizzare per ciascun identificativo utente di Telegram una lista personale di cocktail preferiti e una dispensa domestica salvata tra sessioni successive.
-
-Una seconda direttrice riguarda l'arricchimento semantico del catalogo con informazioni sul tenore alcolico stimato (\textit{ABV}), sull'apporto calorico e sugli eventuali allergeni (come latticini, albume d'uovo o frutta a guscio), introducendo vincoli di esclusione dedicati all'interno di \texttt{recommend\_cocktail\_form}. Infine, a partire dall'insieme $D = E \setminus M$ degli ingredienti mancanti già calcolato da \texttt{ActionSubmitPantryMatch}, il bot potrebbe generare su richiesta una lista della spesa riepilogativa per preparare più cocktail affini ottimizzando gli acquisti.
+La struttura modulare del progetto permette di estendere facilmente il bot in tre direzioni:
+\begin{itemize}
+    \item \textbf{Memoria persistente per utente}: sostituire il \texttt{TrackerStore} in memoria con un database (es.\ SQLite o PostgreSQL) per salvare i cocktail preferiti e la dispensa personale di ciascun utente Telegram.
+    \item \textbf{Gradazione alcolica e allergeni}: arricchire il catalogo con stime di contenuto alcolico (\textit{ABV}), calorie e allergeni (latticini, albume, frutta a guscio), aggiungendo filtri di esclusione nel form di raccomandazione.
+    \item \textbf{Lista della spesa}: sfruttare l'insieme degli ingredienti mancanti già calcolato da \texttt{ActionSubmitPantryMatch} per generare una lista della spesa riepilogativa su più cocktail affini.
+\end{itemize}

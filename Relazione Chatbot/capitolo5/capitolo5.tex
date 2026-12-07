@@ -1,8 +1,8 @@
 \section{Esecuzione su server locale, collegamento a Telegram e test}
 
-\subsection{Addestramento e collaudo nell'ambiente locale}
+\subsection{Validazione e training in locale}
 
-Una volta attivato l'ambiente virtuale Python \texttt{3.10} e generato il catalogo pulito tramite \texttt{python dataset/preprocess.py}, il ciclo di verifica e addestramento del modello su server locale si articola in tre comandi principali mostrati nel Listato~\ref{lst:ch5_cli}. L'istruzione \texttt{rasa data validate} controlla preliminarmente l'assenza di conflitti tra regole e storie, la coerenza tra gli intent dichiarati in \texttt{domain.yml} e quelli presenti in \texttt{data/nlu.yml} e la correttezza delle mappature degli slot; il comando successivo \texttt{rasa train} addestra congiuntamente la pipeline NLU (\texttt{DIETClassifier}) e le politiche Core (\texttt{TEDPolicy}), salvando il pacchetto compresso \texttt{.tar.gz} nella directory \texttt{models/}.
+Dopo aver attivato l'ambiente Python \texttt{3.10} e generato il dataset pulito, la verifica e l'addestramento del bot si eseguono con i comandi del Listato~\ref{lst:ch5_cli}. In particolare, \texttt{rasa data validate} controlla che non ci siano conflitti tra regole, storie e dominio, mentre \texttt{rasa train} salva il modello addestrato nella cartella \texttt{models/}. Per prove rapide prima di passare a Telegram sono disponibili anche \texttt{rasa shell nlu} e il client web locale \texttt{chat\_locale.html}.
 
 \begin{carbonwindow}{Terminale PowerShell - Validazione, training ed esecuzione locale}
 # 1. Preprocessing del dataset e validazione dei file YAML
@@ -22,13 +22,14 @@ rasa run --enable-api --cors "*" --credentials credentials_local.yml
 \label{lst:ch5_cli}
 \vspace{0.3cm}
 
-In fase di sviluppo è possibile ispezionare l'output grezzo del classificatore tramite \texttt{rasa shell nlu}, verificando l'ordinamento di confidenza (\texttt{intent\_ranking}) e le entità estratte per ciascuna frase di prova, oppure avviare l'Action Server e il server Rasa sul canale REST definito in \texttt{credentials\_local.yml} utilizzando l'interfaccia web \texttt{chat\_locale.html} (connessa a \texttt{http://localhost:5005/webhooks/rest/webhook}) per controllare rapidamente formattazione dei testi, immagini e pulsanti.
-
 \subsection{Collegamento a Telegram tramite server locale e ngrok}
 
-Per rendere BarmanBot accessibile da dispositivi mobili e desktop attraverso \textbf{Telegram} mantenendo l'esecuzione interamente su server locale, si utilizza il meccanismo dei \textbf{webhook} protetti su protocollo HTTPS. Il primo passo consiste nella registrazione del bot su Telegram avviando una conversazione con \texttt{@BotFather} ed eseguendo il comando \texttt{/newbot}: assegnati il nome visualizzato e lo username univoco, \texttt{@BotFather} rilascia il token segreto di autenticazione (\texttt{access\_token}).
-
-Poiché il server Rasa locale è in ascolto sulla porta HTTP \texttt{5005} non esposta direttamente su rete pubblica, si ricorre a \textbf{ngrok} (\texttt{ngrok http 5005}), che instaura un tunnel sicuro fornendo un dominio pubblico temporaneo HTTPS inoltrato verso \texttt{localhost:5005}. L'URL pubblico così ottenuto viene inserito insieme alle credenziali del bot nel file \texttt{credentials.yml}, affiancato dalla configurazione dell'Action Server in \texttt{endpoints.yml} (Listato~\ref{lst:ch5_creds}).
+Per usare BarmanBot su \textbf{Telegram} mantenendo il server sul proprio computer, è necessario esporre la porta locale \texttt{5005} su Internet tramite un tunnel HTTPS sicuro. Il collegamento si configura in tre passaggi:
+\begin{enumerate}
+    \item si crea il bot su Telegram con \texttt{@BotFather} (\texttt{/newbot}) per ottenere il token API;
+    \item si avvia \texttt{ngrok http 5005} per ottenere un indirizzo HTTPS pubblico temporaneo;
+    \item si inseriscono token, username e URL pubblico in \texttt{credentials.yml}, lasciando in \texttt{endpoints.yml} l'indirizzo locale dell'Action Server (Listato~\ref{lst:ch5_creds}).
+\end{enumerate}
 
 \begin{carbonwindow}{credentials.yml ed endpoints.yml - Configurazione canale Telegram e Action Server}
 # credentials.yml
@@ -48,118 +49,120 @@ action_endpoint:
 \label{lst:ch5_creds}
 \vspace{0.3cm}
 
-L'esecuzione completa del sistema richiede quindi tre terminali attivi in parallelo sulla macchina locale: il primo dedicato all'Action Server (\texttt{rasa run actions} sulla porta \texttt{5055}), il secondo al tunnel HTTPS (\texttt{ngrok http 5005}, mostrato nella Figura~\ref{fig:ch5_ngrok}) e il terzo al server principale (\texttt{rasa run -{}-enable-api} sulla porta \texttt{5005}), che all'avvio registra automaticamente il proprio webhook presso i server di Telegram.
+Per mettere online il bot servono quindi tre terminali aperti in parallelo: \texttt{rasa run actions} (porta \texttt{5055}), \texttt{ngrok http 5005} (Figura~\ref{fig:ch5_ngrok}) e \texttt{rasa run --enable-api} (porta \texttt{5005}). Sul piano della sicurezza, \texttt{credentials.yml} è escluso dal tracciamento Git tramite \texttt{.gitignore} per non esporre il token di \texttt{@BotFather} su repository remoti, mentre i test locali usano \texttt{credentials\_local.yml}.
 
-Sul piano della sicurezza operativa, poiché \texttt{credentials.yml} custodisce il token segreto rilasciato da \texttt{@BotFather}, il file è stato escluso dal tracciamento Git mediante \texttt{.gitignore} per prevenire l'esposizione accidentale delle credenziali su repository remoti; i test locali privi di webhook impiegano invece il file dedicato \texttt{credentials\_local.yml}, limitato al solo canale REST.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{capitolo5/img/screen01_ngrok_session.png}
     \caption{Sessione attiva del tunnel HTTPS \texttt{ngrok} verso la porta locale \texttt{5005} di Rasa.}
     \label{fig:ch5_ngrok}
 \end{figure}
 
-\subsection{Scenari di test conversazionali}
+\subsection{Scenari di test su Telegram}
 
-Per verificare la correttezza funzionale e la solidità di BarmanBot rispetto a input incompleti, errori ortografici e cambi di contesto, sono stati definiti sette scenari di test sull'applicazione Telegram.
+Per verificare il comportamento reale del bot sono stati eseguiti sette scenari completi su Telegram, documentati nelle figure seguenti.
 
-Il primo scenario (Figura~\ref{fig:ch5_test_avvio}) verifica l'accoglienza dell'utente all'invio del comando \texttt{/start} (o di un saluto in testo libero) e la richiesta delle capacità del sistema (\texttt{ask\_capabilities}): il bot presenta in modo ordinato le proprie sei aree operative accompagnate dalla pulsantiera verticale del menu principale.
+\paragraph{1. Avvio e guida alle funzionalità} All'invio di \texttt{/start} il bot presenta il messaggio di benvenuto con i 6 pulsanti principali (Figura~\ref{fig:ch5_test_avvio}); chiedendo \textit{``Cosa sai fare?''} elenca le proprie aree operative.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen02_avvio_a.png}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen02_avvio_a.png}
     \caption{Avvio della conversazione su Telegram con \texttt{/start} e menu principale.}
     \label{fig:ch5_test_avvio}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
     \caption{Risposta del bot alla richiesta sulle funzionalità (\textit{``Cosa sai fare?''}).}
 \end{figure}
 
-Il secondo scenario (Figura~\ref{fig:ch5_test_ricetta_fuzzy}) collauda la ricerca diretta delle ricette sia con nome esatto sia in presenza di un errore di battitura (ad esempio \textit{Come si fa il Mojto?}): grazie alla soglia impostata in \texttt{rapidfuzz}, il bot segnala il titolo corretto (\textit{Mojito}), invia la fotografia del drink e riporta categoria, bicchiere consigliato, dosi tradotte in italiano e istruzioni di preparazione.
+\paragraph{2. Ricerca ricetta con correzione refusi} Scrivendo \textit{``Come si fa il mojto?''} con un errore di battitura, \texttt{rapidfuzz} riconosce \textit{Mojito}, invia la foto e mostra dosi tradotte e preparazione (Figura~\ref{fig:ch5_test_ricetta_fuzzy}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
     \caption{Richiesta di una ricetta con refuso (\textit{mojto}), correzione automatica e foto del drink.}
     \label{fig:ch5_test_ricetta_fuzzy}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen03_ricetta_b.png}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen03_ricetta_b.png}
     \caption{Scheda ricetta completa con ingredienti tradotti in italiano, dosi e preparazione.}
 \end{figure}
 
-Il terzo scenario (Figura~\ref{fig:ch5_test_spirit_mocktail}) riguarda le esplorazioni rapide per ingrediente base (\texttt{ask\_by\_spirit}, ad esempio chiedendo cocktail a base di \textit{gin}), le proposte analcoliche (\texttt{ask\_mocktails}) e l'estrazione a sorpresa (\texttt{ask\_random\_cocktail}), verificando l'apertura immediata delle schede ricetta tramite i pulsanti inline generati dinamicamente e la riestrazione casuale.
+\paragraph{3. Estrazione casuale (\textit{Sorprendimi})} Premendo \textit{Sorprendimi (casuale)}, il bot estrae un cocktail a sorpresa completo di fotografia, ricetta e pulsante per ripetere l'estrazione (Figura~\ref{fig:ch5_test_spirit_mocktail}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
     \caption{Selezione del comando \textit{Sorprendimi (casuale)} dal menu principale.}
     \label{fig:ch5_test_spirit_mocktail}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
     \caption{Ricetta estratta casualmente completa di foto e pulsante di riestrazione.}
 \end{figure}
 
-Il quarto e il quinto scenario testano il flusso completo (\textit{happy path}) dei due form. Nella Figura~\ref{fig:ch5_test_pantry} l'utente avvia \texttt{pantry\_match\_form}, inserisce una lista di ingredienti domestici in italiano (ad esempio \textit{gin, tonica, limone} oppure \textit{rum bianco, menta, lime}), seleziona la preferenza alcolica e riceve la classifica Top-3 ordinata per copertura percentuale con l'indicazione puntuale degli eventuali ingredienti mancanti. Nella Figura~\ref{fig:ch5_test_recommend} viene invece completato \texttt{recommend\_cocktail\_form} combinando grado alcolico, categoria e numero massimo di ingredienti.
+\paragraph{4. Form dispensa (\texttt{pantry\_match\_form})} Inserendo gli ingredienti disponibili in casa (\textit{Gin, Lemon soda, Coca cola, Campari}) e scegliendo \textit{Alcolico}, il bot restituisce i 3 migliori cocktail ordinati per percentuale di copertura (Figura~\ref{fig:ch5_test_pantry}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
     \caption{Inserimento degli ingredienti disponibili in casa e scelta del filtro alcolico in \texttt{pantry\_match\_form}.}
     \label{fig:ch5_test_pantry}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
     \caption{Classifica Top-3 restituita dal form dispensa con foto, percentuali di copertura e ingredienti mancanti.}
 \end{figure}
 
-\begin{figure}[H]
+\paragraph{5. Form di raccomandazione (\texttt{recommend\_cocktail\_form})} Selezionando i tre filtri guidati, il bot propone fino a 5 cocktail adatti alle preferenze scelte con foto e pulsanti ricetta (Figura~\ref{fig:ch5_test_recommend}).
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
     \caption{Selezione sequenziale dei tre filtri guidati in \texttt{recommend\_cocktail\_form}.}
     \label{fig:ch5_test_recommend}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
     \caption{Lista dei cinque cocktail consigliati con foto d'anteprima e bottoni ricetta.}
 \end{figure}
 
-Gli ultimi due scenari verificano infine i meccanismi difensivi. La Figura~\ref{fig:ch5_test_validazione_stop} mostra la reazione del validatore all'inserimento di un numero di ingredienti non valido (ad esempio \texttt{25} o una stringa alfabetica), il ritorno allo step precedente mediante il pulsante \textit{Torna indietro} (\texttt{\_\_back\_\_}) e l'uscita pulita dal form con \texttt{/stop}. La Figura~\ref{fig:ch5_test_fallback} documenta invece la risposta alle domande fuori dominio (\texttt{out\_of\_scope}) e l'intervento progressivo di \texttt{ActionDefaultFallback} fino al ripristino automatico del menu principale al terzo messaggio incomprensibile consecutivo.
+\paragraph{6. Validazione, ritorno indietro e uscita} Inserendo \texttt{25} al posto di un numero tra 2 e 15, il validatore rifiuta l'input; premendo \textit{Torna indietro} e poi \textit{Torna al menu}, il form si chiude in modo pulito (Figura~\ref{fig:ch5_test_validazione_stop}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
     \caption{Rifiuto dell'input non valido (\texttt{25}) da parte del validatore di \texttt{max\_ingredients}.}
     \label{fig:ch5_test_validazione_stop}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen07_validazione_b.png}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen07_validazione_b.png}
     \caption{Ritorno allo step precedente tramite \textit{Torna indietro} e annullamento pulito del form (\texttt{/stop}).}
 \end{figure}
 
-\begin{figure}[H]
+\paragraph{7. Richieste fuori dominio e fallback} Alla domanda \textit{``Che tempo fa domani?''} interviene \texttt{out\_of\_scope}, mentre su messaggi incomprensibili si attiva \texttt{ActionDefaultFallback} guidando l'utente verso il menu principale (Figura~\ref{fig:ch5_test_fallback}).
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
     \caption{Gestione di una richiesta fuori dominio (\texttt{out\_of\_scope}) con ritorno alle opzioni del bot.}
     \label{fig:ch5_test_fallback}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
+    \includegraphics[width=0.68\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
     \caption{Intervento del fallback progressivo su messaggi incomprensibili.}
 \end{figure}

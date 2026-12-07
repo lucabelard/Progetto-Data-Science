@@ -1,10 +1,16 @@
 \section{Comprensione del linguaggio naturale e gestione del dialogo}
 
-\subsection{Pipeline di Rasa NLU}
+\subsection{Come BarmanBot capisce l'utente: la pipeline NLU}
 
-La qualità della classificazione degli intent e dell'estrazione delle entità dipende dall'ordine sequenziale dei componenti dichiarati nel file \texttt{config.yml} (Listato~\ref{lst:ch3_config}), poiché ciascuno stadio arricchisce il messaggio con nuove feature passate in ingresso allo stadio successivo. Dopo aver impostato la lingua italiana (\texttt{language: it}), il testo grezzo viene suddiviso in token separati da spazi tramite \texttt{WhitespaceTokenizer}, scelta leggera ed efficace che non richiede modelli linguistici pesanti pre-addestrati.
+Quando l'utente invia un messaggio, il testo passa attraverso la pipeline sequenziale definita in \texttt{config.yml} (Listato~\ref{lst:ch3_config}). Ogni componente aggiunge informazioni al messaggio fino a produrre l'intent e le entità finali, come schematizzato nella Figura~\ref{fig:ch3_pipeline_nlu}.
 
-L'estrazione delle rappresentazioni numeriche combina quattro estrattori complementari: \texttt{RegexFeaturizer} sfrutta i pattern generati dalle lookup table per segnalare la presenza di nomi di drink o ingredienti noti; \texttt{LexicalSyntacticFeaturizer} cattura proprietà lessicali e di contesto locale tra token adiacenti; il primo \texttt{CountVectorsFeaturizer} costruisce una rappresentazione \textit{bag-of-words} a livello di intera parola, mentre il secondo opera a livello di n-grammi di caratteri entro i confini di parola (\texttt{char\_wb}, da 1 a 4 caratteri), rendendo il modello robusto rispetto a declinazioni plurali, varianti ortografiche e piccoli errori di digitazione.
+Il flusso si articola in quattro fasi:
+\begin{enumerate}
+    \item \textbf{Tokenizzazione}: \texttt{WhitespaceTokenizer} suddivide la frase in parole separate da spazi, senza richiedere modelli linguistici esterni pesanti.
+    \item \textbf{Estrazione delle feature}: quattro estrattori lavorano in sequenza (\texttt{RegexFeaturizer} sulle lookup table, \texttt{LexicalSyntacticFeaturizer} sul contesto locale e due \texttt{CountVectorsFeaturizer} su parole e n-grammi di caratteri \texttt{char\_wb} 1--4). Ad esempio, lavorare su sottostringhe di 1--4 caratteri permette al bot di riconoscere varianti come \textit{analcolico} e \textit{analcolici} senza doverle elencare tutte.
+    \item \textbf{Classificazione congiunta}: \texttt{DIETClassifier} (100 epoche) predice insieme sia lo scopo della frase (intent) sia i confini delle entità.
+    \item \textbf{Normalizzazione e sicurezza}: \texttt{EntitySynonymMapper} converte i sinonimi nella forma inglese del dataset, mentre \texttt{FallbackClassifier} blocca gli input troppo incerti (confidenza $< 0.4$ o scarto tra i primi due intent $< 0.1$). In pratica, se il bot è indeciso tra due richieste quasi alla pari, non tira a indovinare ma attiva \texttt{nlu\_fallback}.
+\end{enumerate}
 
 \begin{carbonwindow}{config.yml - Configurazione della pipeline NLU e delle policy Core}
 language: it
@@ -41,60 +47,108 @@ policies:
 \label{lst:ch3_config}
 \vspace{0.3cm}
 
-Tutte le feature confluiscono nella rete neurale multi-task \texttt{DIETClassifier} (\textit{Dual Intent and Entity Transformer}), addestrata per 100 epoche con \texttt{constrain\_similarities: true} per predire congiuntamente la distribuzione di probabilità sugli intent e i confini delle entità nel testo. In coda alla pipeline, \texttt{EntitySynonymMapper} converte le varianti lessicali estratte nella loro forma canonica inglese e \texttt{FallbackClassifier} intercetta gli input incerti: se la confidenza massima scende sotto \texttt{0.4} oppure lo scarto tra i primi due intent candidati è inferiore a \texttt{0.1} (\texttt{ambiguity\_threshold}), viene emesso automaticamente l'intent di sicurezza \texttt{nlu\_fallback}. L'intero flusso di elaborazione di un messaggio attraverso i componenti descritti è sintetizzato nella Figura~\ref{fig:ch3_pipeline_nlu}.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{capitolo3/img/fig03b_pipeline_nlu.png}
-    \caption{Flusso di esecuzione della pipeline Rasa NLU su un messaggio di esempio.}
+    \caption{Flusso di esecuzione della pipeline Rasa NLU.}
     \label{fig:ch3_pipeline_nlu}
 \end{figure}
 
-\subsection{Progettazione di intent, entità, sinonimi e lookup table}
+\subsection{Intent, entità, sinonimi e lookup table}
 
-Il file \texttt{data/nlu.yml} raccoglie complessivamente 283 frasi supervisionate suddivise su 15 intent, progettati per coprire sia il controllo della conversazione sia le interrogazioni specifiche sul ricettario (Tabella~\ref{tab:ch3_intents}). Come mostrato nella Figura~\ref{fig:ch3_nlu_dist}, particolare cura è stata dedicata al bilanciamento degli esempi tra le classi (media di 18,9 esempi per intent, con un intervallo ristretto compreso tra 16 e 28 frasi), evitando così fenomeni di sbilanciamento che degraderebbero la precisione del classificatore sulle classi meno rappresentate. L'intent \texttt{ask\_cocktail\_recipe} conta 28 esempi per includere espressamente anche titoli alfanumerici atipici presenti nel catalogo, come \textit{410 Gone}, \textit{747} o \textit{B-52}.
+Il file \texttt{data/nlu.yml} contiene 283 frasi di addestramento suddivise su 15 intent. Come mostra la Figura~\ref{fig:ch3_nlu_dist}, il numero di esempi per classe è mantenuto bilanciato (tra 16 e 28 frasi, media 18,9) per evitare che il classificatore favorisca alcuni intent a scapito di altri. L'intent \texttt{ask\_cocktail\_recipe} ha 28 esempi per coprire anche nomi di drink atipici o numerici come \textit{410 Gone}, \textit{747} e \textit{B-52}.
 
-\begin{table}[H]
-\centering
-\small
-\caption{Catalogo dei 15 intent implementati in \texttt{data/nlu.yml} con entità associate.}
-\label{tab:ch3_intents}
-\rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|c|l|>{\raggedright\arraybackslash}X|}
-\hline
-\rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{\normalfont\bfseries Intent} & \textcolor{TableHeaderFg}{Esempi} & \textcolor{TableHeaderFg}{Entità} & \textcolor{TableHeaderFg}{Funzione conversazionale} \\
-\hline
-greet & 23 & -- & Avvio chat (\texttt{/start}) o ritorno al menu principale. \\ \hline
-goodbye & 18 & -- & Saluto conclusivo e chiusura cordiale della sessione. \\ \hline
-ask\_capabilities & 18 & -- & Richiesta della guida rapida alle funzioni del bot. \\ \hline
-out\_of\_scope & 18 & -- & Domande estranee al dominio mixology (meteo, cucina, calcio). \\ \hline
-stop & 18 & -- & Interruzione immediata di un form attivo e pulizia stato. \\ \hline
-affirm / deny & 18 / 18 & -- & Conferma o rifiuto esplicito nei turni intermedi. \\ \hline
-ask\_cocktail\_recipe & 28 & \texttt{cocktail\_name} & Ricerca diretta di ingredienti, dosi, foto e preparazione. \\ \hline
-ask\_by\_spirit & 20 & \texttt{ingredient} & Ricerca di cocktail filtrati per distillato o ingrediente. \\ \hline
-ask\_mocktails & 18 & -- & Richiesta di proposte analcoliche (\textit{mocktail}). \\ \hline
-ask\_random\_cocktail & 18 & -- & Estrazione casuale di un cocktail a sorpresa con ricetta e foto. \\ \hline
-start\_pantry\_match & 18 & -- & Attivazione del form dispensa (\texttt{pantry\_match\_form}). \\ \hline
-provide\_ingredients & 16 & -- & Inserimento libero di una lista di ingredienti domestici. \\ \hline
-start\_recommendation & 18 & -- & Attivazione del form consigli (\texttt{recommend\_cocktail\_form}). \\ \hline
-provide\_max\_ingredients & 16 & \texttt{max\_ingredients} & Indicazione del limite massimo di ingredienti desiderato. \\
-\hline
-\end{tabularx}
-\end{table}
+Per rendere chiara la struttura del bot, i 15 intent possono essere raggruppati in tre aree:
 
-\begin{figure}[H]
+\begin{itemize}
+    \item \textbf{Controllo della conversazione}: \texttt{greet} (23 esempi), \texttt{goodbye} (18), \texttt{ask\_capabilities} (18), \texttt{out\_of\_scope} (18), \texttt{stop} (18), \texttt{affirm} (18) e \texttt{deny} (18).
+    \item \textbf{Ricerche dirette}: \texttt{ask\_cocktail\_recipe} (28, entità \texttt{cocktail\_name}), \texttt{ask\_by\_spirit} (20, entità \texttt{ingredient}), \texttt{ask\_mocktails} (18) e \texttt{ask\_random\_cocktail} (18).
+    \item \textbf{Form guidati}: \texttt{start\_pantry\_match} (18), \texttt{provide\_ingredients} (16), \texttt{start\_recommendation} (18) e \texttt{provide\_max\_ingredients} (16, entità \texttt{max\_ingredients}).
+\end{itemize}
+
+Il Listato~\ref{lst:ch3_nlu_entities} mostra un estratto reale di \texttt{data/nlu.yml} per gli intent con entità annotate, mentre il Listato~\ref{lst:ch3_nlu_synonyms} mostra un intent senza entità insieme a un blocco \texttt{synonym} usato per tradurre i termini italiani.
+
+\begin{carbonwindow}{data/nlu.yml - Esempi di intent con entità annotate}
+- intent: ask_cocktail_recipe
+  examples: |
+    - Come si fa il [Mojito](cocktail_name)?
+    - Ricetta del [Negroni](cocktail_name)
+    - Come preparare un [410 Gone](cocktail_name)?
+
+- intent: ask_by_spirit
+  examples: |
+    - Cocktail con il [gin](ingredient)
+    - Che drink posso fare con il [rum bianco](ingredient)?
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Estratto di \texttt{data/nlu.yml} con annotazione delle entità \texttt{cocktail\_name} e \texttt{ingredient}.}
+\label{lst:ch3_nlu_entities}
+\vspace{0.3cm}
+
+\begin{carbonwindow}{data/nlu.yml - Intent senza entità e mappa dei sinonimi}
+- intent: ask_random_cocktail
+  examples: |
+    - Sorprendimi
+    - Consigliami un cocktail a caso
+    - Estrai un cocktail random
+
+- synonym: light rum
+  examples: |
+    - rum bianco
+    - rum chiaro
+
+- synonym: tonic water
+  examples: |
+    - tonica
+    - acqua tonica
+    - schweppes
+
+- synonym: lemon juice
+  examples: |
+    - succo di limone
+    - limone spremuto
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Esempio di intent diretto (\texttt{ask\_random\_cocktail}) e normalizzazione tramite \texttt{synonym}.}
+\label{lst:ch3_nlu_synonyms}
+\vspace{0.3cm}
+
+\begin{carbonwindow}{data/nlu.yml - Estratto delle lookup table}
+- lookup: cocktail_name
+  examples: |
+    - 410 Gone
+    - Aperol Spritz
+    - Margarita
+    - Mojito
+    - Negroni
+    # ... (441 voci totali)
+
+- lookup: ingredient
+  examples: |
+    - gin
+    - vodka
+    - light rum
+    - tequila
+    - prosecco
+    # ... (57 voci totali)
+\end{carbonwindow}
+\vspace{-0.35cm}
+\captionof{lstlisting}{Estratto delle due \textit{lookup table} definite in \texttt{data/nlu.yml} per \texttt{cocktail\_name} e \texttt{ingredient}.}
+\label{lst:ch3_nlu_lookup}
+\vspace{0.3cm}
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{capitolo3/img/fig04_distribuzione_esempi_intent.png}
     \caption{Distribuzione bilanciata delle 283 frasi di addestramento sui 15 intent del modello NLU.}
     \label{fig:ch3_nlu_dist}
 \end{figure}
 
-Per colmare il divario linguistico tra le richieste in italiano dell'utente e i nomi inglesi del dataset senza moltiplicare artificialmente le frasi di training, \texttt{data/nlu.yml} integra 11 blocchi \texttt{synonym} (ad esempio mappando \textit{tonica}, \textit{acqua tonica} e \textit{schweppes} su \texttt{tonic water}, oppure \textit{rum bianco} e \textit{rum chiaro} su \texttt{light rum}) e due \textbf{lookup table} dedicate alle entità \texttt{cocktail\_name} (441 voci) e \texttt{ingredient} (57 distillati e mixer principali), che alimentano direttamente il \texttt{RegexFeaturizer}.
+Per colmare la differenza tra le richieste in italiano e i nomi inglesi del dataset senza gonfiare il file di training, \texttt{data/nlu.yml} usa 11 blocchi \texttt{synonym} (es.\ \textit{rum bianco} $\rightarrow$ \texttt{light rum}) e due \textbf{lookup table}: una con tutti i 441 nomi di cocktail e una con 57 ingredienti principali.
 
-\subsection{Dominio, slot, form e politiche di Rasa Core}
+\subsection{Gestione del dialogo: slot, form e policy}
 
-Il file \texttt{domain.yml} definisce la memoria di lavoro del bot attraverso 7 \textbf{slot} tipizzati, descritti nella Tabella~\ref{tab:ch3_slots}. Per ciascuno slot il parametro \texttt{influence\_conversation} è stato impostato a \texttt{false}: in questo modo il flusso del dialogo dipende unicamente dalla presenza o meno dei valori richiesti dai form, delegando l'intera logica di filtraggio al codice Python delle custom action ed evitando una proliferazione combinatoria delle storie di addestramento.
+Una volta compreso il messaggio, \textbf{Rasa Core} gestisce la conversazione tramite i 7 \textbf{slot} definiti in \texttt{domain.yml} (Tabella~\ref{tab:ch3_slots}). Tutti gli slot hanno \texttt{influence\_conversation: false}: ad esempio, lo slot \texttt{cocktail\_name} salva semplicemente il testo \textit{``Mojito''} per passarlo al codice Python, senza modificare il flusso del dialogo.
 
 \begin{table}[H]
 \centering
@@ -102,7 +156,7 @@ Il file \texttt{domain.yml} definisce la memoria di lavoro del bot attraverso 7 
 \caption{Configurazione dei 7 slot definiti in \texttt{domain.yml} e relative strategie di mappatura.}
 \label{tab:ch3_slots}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|l|l|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|l|l|>{\raggedright\arraybackslash}X|}
 \hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Slot} & \textcolor{TableHeaderFg}{Tipo} & \textcolor{TableHeaderFg}{Mapping} & \textcolor{TableHeaderFg}{Vincoli e utilizzo nel dialogo} \\
@@ -118,7 +172,7 @@ fallback\_count & \texttt{float} & \texttt{custom} & Valore iniziale \texttt{0.0
 \end{tabularx}
 \end{table}
 
-La raccolta sequenziale di più parametri (\textit{slot filling}) è affidata a due \textbf{form}: \texttt{pantry\_match\_form} (che richiede \texttt{user\_ingredients} e \texttt{is\_alcoholic}) e \texttt{recommend\_cocktail\_form} (che richiede \texttt{is\_alcoholic}, \texttt{category} e \texttt{max\_ingredients}). Come visibile nel Listato~\ref{lst:ch3_domain_rules}, tutte le mappature \texttt{from\_text} dei form includono la clausola \texttt{not\_intent: stop} e il vincolo sul \texttt{requested\_slot}: così facendo, se durante la compilazione l'utente digita \textit{annulla} o preme il pulsante di ritorno al menu, Rasa non cattura la parola come ingrediente o categoria ma lascia scattare la regola di interruzione definita in \texttt{data/rules.yml}.
+Per raccogliere più parametri in sequenza si usano due \textbf{form}: \texttt{pantry\_match\_form} e \texttt{recommend\_cocktail\_form}. Come mostrato nel Listato~\ref{lst:ch3_domain_rules}, gli slot testuali dei form usano \texttt{not\_intent: stop}: se l'utente scrive \textit{annulla} o preme \textit{Torna al menu}, Rasa non salva il testo nello slot ma interrompe subito il form ripulendo la memoria.
 
 \begin{carbonwindow}{domain.yml e data/rules.yml - Mappatura condizionata e gestione ciclo form}
 # Estratto da domain.yml
@@ -151,4 +205,4 @@ user_ingredients:
 \label{lst:ch3_domain_rules}
 \vspace{0.3cm}
 
-Sul fronte decisionale, Rasa Core combina in parallelo tre \textbf{dialogue policy} selezionando a ogni turno l'azione predetta con confidenza maggiore: \texttt{RulePolicy} applica in modo deterministico le 16 regole di \texttt{data/rules.yml} (saluti, comandi diretti, attivazione, invio e cancellazione dei due form, oltre al fallback Core con soglia \texttt{0.3}); \texttt{MemoizationPolicy} riproduce con precisione massima i frammenti esatti presenti nelle 7 storie multi-turno di \texttt{data/stories.yml}; infine \texttt{TEDPolicy} (\textit{Transformer Embedding Dialogue Policy}), configurata con \texttt{max\_history: 5} e 100 epoche, sfrutta un meccanismo di attenzione basato su transformer sugli ultimi cinque turni per generalizzare in modo fluido alle transizioni conversazionali non lineari.
+Infine, la scelta dell'azione successiva combina tre \textbf{dialogue policy}: \texttt{RulePolicy} applica le 16 regole deterministiche di \texttt{data/rules.yml} (incluso il fallback Core a soglia \texttt{0.3}); \texttt{MemoizationPolicy} riconosce le sequenze esatte delle 7 storie in \texttt{data/stories.yml}; \texttt{TEDPolicy} (\texttt{max\_history: 5}, 100 epoche) generalizza alle conversazioni non lineari sugli ultimi cinque turni.

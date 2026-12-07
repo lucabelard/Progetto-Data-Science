@@ -1,10 +1,16 @@
 \section{Dataset, preprocessing e struttura del progetto}
 
-\subsection{Il dataset TheCocktailDB e la pulizia dei dati}
+\subsection{Raccolta e pulizia dei dati}
 
-La base di conoscenza di BarmanBot proviene dal dataset pubblico \textit{TheCocktailDB}, archiviato nella cartella \texttt{dataset/} come \texttt{all\_drinks.csv} (441 record e 51 colonne). Per garantire la piena riproducibilità del progetto, lo script \texttt{dataset/preprocess.py} verifica preliminarmente la presenza del file grezzo e, qualora assente, interroga in automatico le API REST pubbliche di \textit{TheCocktailDB} iterando su lettere e cifre alfanumeriche per ricostruire l'intero catalogo.
+Prima di costruire il chatbot è stato necessario preparare una base di conoscenza pulita e affidabile. I dati provengono dal catalogo pubblico \textit{TheCocktailDB}, salvato in \texttt{dataset/all\_drinks.csv} (441 ricette e 51 colonne). Lo script \texttt{dataset/preprocess.py} verifica se il file grezzo è già presente; in caso contrario, interroga automaticamente le API REST pubbliche per scaricare l'intero ricettario.
 
-Poiché la struttura tabellare originaria disperde la ricetta su quindici coppie di colonne sparse (\texttt{strIngredient1..15} e \texttt{strMeasure1..15}) e presenta etichette in lingua inglese, lo script di preparazione applica una sequenza mirata di trasformazioni, sintetizzata nella Tabella~\ref{tab:ch2_preprocessing}. Dopo la rimozione di eventuali record privi di nome o duplicati a meno di maiuscole e minuscole, la procedura seleziona prioritariamente il testo di preparazione in lingua italiana (\texttt{strInstructionsIT}, disponibile per 440 drink su 441, integrando manualmente l'unica voce mancante), uniforma i valori di \texttt{strAlcoholic} e compatta gli ingredienti di ciascun drink in tre nuovi attributi derivati: la stringa normalizzata \texttt{ingredients\_list} separata dal carattere \texttt{|}, il conteggio intero \texttt{ingredients\_count} e il testo formattato \texttt{recipe\_formatted} con i principali ingredienti tradotti in italiano.
+Il file originale presenta due limiti pratici: le dosi e gli ingredienti sono sparsi su quindici coppie di colonne separate (\texttt{strIngredient1..15} e \texttt{strMeasure1..15}) e molte etichette sono in inglese. Per rendere i dati subito pronti all'uso durante la chat, \texttt{preprocess.py} esegue le trasformazioni riassunte nella Tabella~\ref{tab:ch2_preprocessing}:
+
+\begin{itemize}
+    \item rimuove eventuali record privi di nome o duplicati;
+    \item seleziona le istruzioni in italiano (\texttt{strInstructionsIT}, presenti per 440 drink su 441, integrando manualmente l'unica voce mancante);
+    \item compatta gli ingredienti di ciascun drink in tre nuove colonne: \texttt{ingredients\_list} (lista normalizzata separata da \texttt{|}), \texttt{ingredients\_count} (conteggio intero) e \texttt{recipe\_formatted} (elenco leggibile con gli ingredienti principali tradotti in italiano).
+\end{itemize}
 
 \begin{table}[H]
 \centering
@@ -16,20 +22,20 @@ Poiché la struttura tabellare originaria disperde la ricetta su quindici coppie
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{Elemento} & \textcolor{TableHeaderFg}{Valore} & \textcolor{TableHeaderFg}{Dettaglio operativo} \\
 \hline
-File grezzo \texttt{all\_drinks.csv} & $441 \times 51$ & Colonne sparse \texttt{strIngredient1..15} e \texttt{strMeasure1..15} \\
+File grezzo \texttt{all\_drinks.csv} & 441 \texttimes{} 51 & Colonne sparse \texttt{strIngredient1..15} e \texttt{strMeasure1..15} \\
 \hline
-Istruzioni in italiano & $440 + 1$ & Campo nativo \texttt{strInstructionsIT} più traduzione manuale residua \\
+Istruzioni in italiano & 440 + 1 & Campo nativo \texttt{strInstructionsIT} più traduzione manuale residua \\
 \hline
-File pulito \texttt{drinks\_clean.csv} & $441 \times 9$ & Schema compatto con lista, conteggio e ricetta formattata \\
+File pulito \texttt{drinks\_clean.csv} & 441 \texttimes{} 9 & Schema compatto con lista, conteggio e ricetta formattata \\
 \hline
-Lookup \texttt{cocktail\_name} & $441$ & Voci univoche ordinate salvate in \texttt{lookup\_cocktails.txt} \\
+Lookup \texttt{cocktail\_name} & 441 & Voci univoche ordinate salvate in \texttt{lookup\_cocktails.txt} \\
 \hline
-Ingredienti distinti estratti & $300$ & Dizionario completo salvato in \texttt{lookup\_ingredients.txt} \\
+Ingredienti distinti estratti & 300 & Dizionario completo salvato in \texttt{lookup\_ingredients.txt} \\
 \hline
 \end{tabularx}
 \end{table}
 
-Il codice essenziale che assembla la lista normalizzata degli ingredienti, ne calcola la cardinalità e costruisce la stringa delle dosi in italiano è mostrato nel Listato~\ref{lst:ch2_preprocess}.
+Il Listato~\ref{lst:ch2_preprocess} mostra il ciclo centrale con cui lo script aggrega le quindici colonne e costruisce il testo formattato della ricetta.
 
 \begin{carbonwindow}{dataset/preprocess.py - Compattazione e traduzione degli ingredienti}
 for i in range(1, 16):
@@ -52,18 +58,20 @@ recipe_formatted_col.append("\n".join(recipe_lines))
 \label{lst:ch2_preprocess}
 \vspace{0.3cm}
 
-L'analisi esplorativa condotta su \texttt{drinks\_clean.csv} ha guidato direttamente il disegno dei filtri conversazionali del bot. Come evidenziato nella Figura~\ref{fig:ch2_categorie_alcol}, il catalogo si concentra per quasi tre quarti in tre categorie principali (\textit{Ordinary Drink} con 197 ricette, \textit{Cocktail} con 105 e \textit{Shot} con 38), motivo per cui proprio queste tre classi, affiancate dall'opzione jolly \texttt{Any}, sono state scelte come bottoni rapidi nel form di raccomandazione. Sul piano alcolico prevalgono nettamente le preparazioni alcoliche (395 drink, pari all'89,6\%), accompagnate da 40 ricette analcoliche (9,1\%) valorizzate da un comando dedicato ai \textit{mocktail} e da 6 bevande ad alcol opzionale (1,4\%).
+\subsection{Come l'analisi dei dati ha guidato il design del bot}
 
-\begin{figure}[H]
+L'analisi esplorativa su \texttt{drinks\_clean.csv} non è rimasta fine a se stessa, ma ha guidato direttamente le scelte di interfaccia del chatbot. Come mostra la Figura~\ref{fig:ch2_categorie_alcol}, quasi tre quarti del catalogo si concentrano in tre categorie (\textit{Ordinary Drink}: 197, \textit{Cocktail}: 105, \textit{Shot}: 38): proprio queste tre voci, insieme all'opzione \texttt{Any}, sono state trasformate nei bottoni rapidi del form di raccomandazione. Inoltre, la presenza di 40 drink analcolici (9,1\%) ha motivato l'inserimento di un comando dedicato ai \textit{mocktail}.
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{capitolo2/img/fig02_categorie_e_alcol.png}
     \caption{Distribuzione delle 441 ricette per categoria merceologica e per contenuto alcolico.}
     \label{fig:ch2_categorie_alcol}
 \end{figure}
 
-La Figura~\ref{fig:ch2_ingredienti} illustra invece la complessità delle preparazioni e la frequenza dei singoli componenti. Ogni cocktail richiede da un minimo di 2 a un massimo di 10 ingredienti, con una media di 3,90 e una mediana pari a 4 (il 70,7\% del catalogo usa tra 2 e 4 ingredienti): tale distribuzione giustifica le fasce proposte all'utente nello slot \texttt{max\_ingredients} (fino a 3 per un drink semplice, 5 per complessità media e 8 per ricette più elaborate). Tra i 300 ingredienti distinti primeggiano i grandi distillati bianchi (\texttt{gin} in 85 ricette, \texttt{vodka} in 68, \texttt{light rum} in 31) insieme ad agrumi e dolcificanti, mentre elementi domestici di uso comune come ghiaccio (36 occorrenze) e acqua (28) sono stati isolati come scorte sempre disponibili (\texttt{PANTRY\_STAPLES}) per non penalizzare le percentuali di compatibilità del form dispensa.
+La Figura~\ref{fig:ch2_ingredienti} analizza invece il numero di ingredienti per ricetta e i componenti più frequenti. Ogni cocktail richiede da 2 a 10 ingredienti (media 3,90, mediana 4; il 70,7\% usa tra 2 e 4 ingredienti): questo ha permesso di tarare in modo realistico le fasce proposte all'utente nello slot \texttt{max\_ingredients} (3, 5, 8 o fino a 15). Infine, poiché ghiaccio (36 ricette) e acqua (28) compaiono molto spesso, sono stati esclusi dal calcolo di penalità nel form dispensa (\texttt{PANTRY\_STAPLES}), evitando che un utente venga penalizzato solo perché non li ha elencati esplicitamente.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{capitolo2/img/fig03_ingredienti_distribuzione_e_top12.png}
     \caption{Distribuzione del numero di ingredienti per cocktail e primi dodici ingredienti più frequenti.}
@@ -72,39 +80,11 @@ La Figura~\ref{fig:ch2_ingredienti} illustra invece la complessità delle prepar
 
 \subsection{Ambiente di sviluppo e organizzazione dei file}
 
-Per evitare conflitti di dipendenze tra librerie numeriche e TensorFlow, il progetto è stato configurato all'interno di un ambiente virtuale isolato basato su \textbf{Python} \texttt{3.10}. Il file \texttt{requirements.txt} fissa le versioni compatibili dei pacchetti fondamentali: \texttt{rasa==3.6.6} per il motore NLU e Core, \texttt{pandas} per l'interrogazione vettoriale del catalogo CSV, \texttt{rapidfuzz} per il calcolo veloce della similarità tra stringhe, \texttt{urllib3<2.0.0} e \texttt{requests} per le comunicazioni HTTP verso l'Action Server e i webhook esterni, oltre al vincolo \texttt{setuptools<81}.
+Il progetto gira in un ambiente virtuale isolato con \textbf{Python} \texttt{3.10} e le dipendenze fissate in \texttt{requirements.txt} (\texttt{rasa==3.6.6}, \texttt{pandas}, \texttt{rapidfuzz}, \texttt{urllib3<2.0.0}, \texttt{requests} e \texttt{setuptools<81}). La struttura delle cartelle segue lo standard di Rasa, affiancato dalla cartella \texttt{dataset/} e dal client di test locale (Figura~\ref{fig:ch2_files}).
 
-L'architettura della directory segue lo standard modulare generato da Rasa, arricchito dalla cartella dati e dall'interfaccia di test locale, come riassunto nella Tabella~\ref{tab:ch2_files}.
-
-\begin{table}[H]
-\centering
-\caption{Organizzazione dei file e delle cartelle principali del progetto BarmanBot.}
-\label{tab:ch2_files}
-\rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|X|}
-\hline
-\rowcolor{TableHeaderBg}
-\textcolor{TableHeaderFg}{\normalfont\bfseries Percorso} & \textcolor{TableHeaderFg}{Ruolo all'interno dell'architettura Rasa} \\
-\hline
-config.yml & Definisce la lingua italiana, la pipeline sequenziale di Rasa NLU e le dialogue policy di Rasa Core. \\
-\hline
-domain.yml & Specifica l'universo del bot: elenco degli intent, entità, 7 slot con le relative mappature, 2 form, template \texttt{utter\_*} con bottoni e lista delle custom action. \\
-\hline
-data/nlu.yml & Raccoglie i dati supervisionati di addestramento NLU (283 esempi distribuiti su 15 intent, 11 sinonimi e 2 lookup table). \\
-\hline
-data/rules.yml & Contiene le 16 regole deterministiche per saluti, ricerche dirette, fallback e ciclo di vita dei form. \\
-\hline
-data/stories.yml & Descrive 7 conversazioni multi-turno esemplificative usate per addestrare la politica neurale \texttt{TEDPolicy}. \\
-\hline
-actions/actions.py & Implementa in Python le 10 classi tra \texttt{Action} e \texttt{FormValidationAction} eseguite dall'Action Server. \\
-\hline
-endpoints.yml & Configura l'URL dell'Action Server locale (\texttt{http://localhost:5055/webhook}). \\
-\hline
-credentials.yml & Memorizza i parametri di accesso al canale REST e al webhook di Telegram (\texttt{access\_token}, \texttt{verify}, \texttt{webhook\_url}). \\
-\hline
-dataset/ & Ospita \texttt{preprocess.py}, il dataset grezzo, \texttt{drinks\_clean.csv} e i file delle lookup table. \\
-\hline
-chat\_locale.html & Client web leggero per collaudare in locale testo, foto e bottoni tramite le API REST di Rasa. \\
-\hline
-\end{tabularx}
-\end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{capitolo2/img/fig03b_struttura_vscode.png}
+    \caption{Organizzazione dei file e delle cartelle principali del progetto BarmanBot.}
+    \label{fig:ch2_files}
+\end{figure}

@@ -1,26 +1,40 @@
 \section{Introduzione e framework Rasa}
 
-\subsection{Agenti conversazionali e confronto con i modelli generativi}
+\subsection{Perché un chatbot \textit{goal-oriented} e non un modello generativo}
 
-Gli agenti conversazionali (o \textbf{chatbot}) consentono agli utenti di interagire in linguaggio naturale con servizi informativi e applicativi attraverso le comuni piattaforme di messaggistica, garantendo disponibilità continua, rapidità di risposta ed elevata scalabilità operativa. Nell'ambito dell'elaborazione del linguaggio naturale (\textbf{NLP}), occorre distinguere nettamente i sistemi basati su intelligenza artificiale generativa dai \textbf{chatbot orientati all'obiettivo} (\textit{goal-oriented}), costruiti combinando apprendimento supervisionato e regole esplicite.
+I chatbot permettono di interagire in linguaggio naturale con un servizio digitale direttamente dalle app di messaggistica, offrendo risposte immediate e disponibilità continua. Nella progettazione di un assistente virtuale esistono però due approcci molto diversi: i modelli generativi (come i moderni LLM) e i chatbot \textbf{goal-oriented} basati su regole e apprendimento supervisionato.
 
-In un assistente \textit{goal-oriented} ogni flusso conversazionale e ogni risposta sono governati in modo controllato a partire da esempi annotati e da una base di conoscenza verificata. Questo approccio elimina alla radice il fenomeno delle \textbf{allucinazioni}, ossia la generazione di dati, nomi o istruzioni plausibili ma inesistenti: nel dominio della ricettistica, infatti, l'affidabilità di ingredienti, dosi e procedimenti di preparazione costituisce un requisito imprescindibile.
+Quando un assistente deve fornire informazioni precise e seguire procedure affidabili (come nell'assistenza clienti, nelle prenotazioni o nella consultazione di un catalogo), un modello generativo può andare incontro ad \textbf{allucinazioni}, inventando risposte plausibili ma false. Un chatbot \textit{goal-oriented}, invece, estrae i dati esclusivamente da una base di conoscenza verificata e segue flussi conversazionali controllati, garantendo risposte coerenti e prevedibili.
 
-\subsection{Scopo e funzionalità di BarmanBot}
+\subsection{Obiettivo e funzionalità di BarmanBot}
 
-Il progetto ha come obiettivo la realizzazione di \textbf{BarmanBot}, un assistente virtuale in lingua italiana sviluppato con il framework \textbf{Rasa} (\texttt{3.6.6}) e integrato su \textbf{Telegram}, progettato per guidare l'utente nella scoperta e nella preparazione di cocktail a partire dal catalogo \textit{TheCocktailDB}.
+\textbf{BarmanBot} è un assistente virtuale in lingua italiana sviluppato con \textbf{Rasa} (\texttt{3.6.6}) e collegato a \textbf{Telegram}. Il suo scopo è aiutare l'utente a scegliere e preparare un cocktail attingendo a un ricettario strutturato di 441 drink.
 
-L'interazione combina comprensione del testo libero e pulsanti rapidi contestuali, articolandosi in sei funzionalità principali: la ricerca diretta della ricetta completa di foto e dosi anche in presenza di errori di battitura tramite \textit{fuzzy matching}; l'esplorazione dei drink a partire da uno specifico distillato o ingrediente base; la consultazione dedicata di proposte analcoliche (\textit{mocktail}); l'estrazione casuale di un cocktail a sorpresa (\textit{Sorprendimi}) completo di immagine e preparazione; la compilazione guidata del form dispensa (\texttt{pantry\_match\_form}), che individua mediante un algoritmo insiemistico i cocktail realizzabili con ciò che l'utente possiede già in casa; infine, il form di consiglio su misura (\texttt{recommend\_cocktail\_form}), che filtra il ricettario per contenuto alcolico, categoria e numero massimo di ingredienti.
+Per coprire sia chi ha già le idee chiare sia chi cerca ispirazione, il bot combina testo libero e pulsanti rapidi in sei funzionalità principali:
 
-\subsection{Architettura del framework Rasa}
+\begin{itemize}
+    \item \textbf{Ricerca di una ricetta}: restituisce foto, categoria, bicchiere, dosi e preparazione, correggendo eventuali errori di battitura tramite \textit{fuzzy matching}.
+    \item \textbf{Ricerca per distillato}: propone fino a 5 cocktail a partire da un ingrediente base (es.\ gin, rum, vodka).
+    \item \textbf{Cocktail analcolici}: mostra una selezione dedicata di \textit{mocktail} senza alcol.
+    \item \textbf{Estrazione casuale (\textit{Sorprendimi})}: sceglie un cocktail a sorpresa dal catalogo con foto e ricetta completa.
+    \item \textbf{Cosa ho in casa (\texttt{pantry\_match\_form})}: chiede gli ingredienti disponibili in dispensa e calcola i drink più compatibili, indicando la percentuale di copertura e ciò che manca.
+    \item \textbf{Consigliami un cocktail (\texttt{recommend\_cocktail\_form})}: guida l'utente con tre domande (grado alcolico, categoria, numero massimo di ingredienti) per filtrare il catalogo su misura.
+\end{itemize}
 
-La scelta di \textbf{Rasa} è motivata dalla sua natura open source, dall'elevata possibilità di personalizzazione tramite codice \textbf{Python} e dalla possibilità di eseguire l'intero stack su server locale (\textit{on-premise}), mantenendo il pieno controllo sui dati conversazionali. Come schematizzato nella Figura~\ref{fig:ch1_architettura}, l'architettura applicativa di BarmanBot si divide in due moduli principali affiancati da un server dedicato alla logica di dominio.
+\subsection{Come funziona l'architettura di Rasa}
 
-\begin{figure}[H]
+La scelta di \textbf{Rasa} nasce dal fatto che è open source, personalizzabile in \textbf{Python} ed eseguibile interamente in locale (\textit{on-premise}), senza dipendere da servizi esterni a pagamento. Come mostrato nella Figura~\ref{fig:ch1_architettura}, il sistema è diviso in tre componenti che collaborano tra loro a ogni messaggio.
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{capitolo1/img/fig01_architettura_barmanbot.png}
     \caption{Architettura complessiva di BarmanBot e comunicazione tra Telegram, Rasa e Action Server.}
     \label{fig:ch1_architettura}
 \end{figure}
 
-Il primo modulo, \textbf{Rasa NLU}, riceve il messaggio non strutturato dell'utente e si occupa esclusivamente di comprenderne il significato, estraendo l'\textbf{intent} (lo scopo della richiesta) ed eventuali \textbf{entità} rilevanti senza generare direttamente la risposta. Il risultato strutturato viene quindi passato a \textbf{Rasa Core}, responsabile del \textit{dialogue management}: consultando lo stato della conversazione memorizzato nel \texttt{Tracker}, il valore degli \textbf{slot} e le politiche di dialogo configurate, Rasa Core seleziona la prossima azione da compiere, inviando un template predefinito (\texttt{utter\_*}) oppure invocando via protocollo HTTP l'\textbf{Action Server} sulla porta \texttt{5055} per interrogare il dataset locale ed eseguire le validazioni personalizzate.
+Il percorso di ogni messaggio segue tre passaggi precisi:
+\begin{enumerate}
+    \item \textbf{Rasa NLU} riceve il testo dell'utente e ne interpreta il significato, estraendo l'\textbf{intent} (cosa vuole fare l'utente) e le eventuali \textbf{entità} (nomi di cocktail o ingredienti).
+    \item \textbf{Rasa Core} legge lo stato della conversazione (memorizzato nel \texttt{Tracker} e negli \textbf{slot}) e decide l'azione successiva: può inviare una risposta semplice predefinita (\texttt{utter\_*}) oppure delegare il calcolo al server delle azioni.
+    \item \textbf{Action Server} (in ascolto sulla porta \texttt{5055}) esegue il codice Python necessario per interrogare il dataset, validare gli input dei form e restituire testo, foto e pulsanti a Telegram.
+\end{enumerate}

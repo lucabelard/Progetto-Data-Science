@@ -1,12 +1,12 @@
 \section{Azioni personalizzate e algoritmi di dominio}
 
-\subsection{Architettura dell'Action Server e normalizzazione bilingue}
+\subsection{Architettura dell'Action Server e traduzione italiano--inglese}
 
-Tutta la logica applicativa di BarmanBot risiede nel modulo \texttt{actions/actions.py}, eseguito dall'\textbf{Action Server} sulla porta \texttt{5055} tramite l'SDK Python di Rasa (\texttt{rasa\_sdk}). Per azzerare i tempi di accesso al disco durante la conversazione, la funzione \texttt{load\_drinks\_df()} carica il file \texttt{dataset/drinks\_clean.csv} al primo utilizzo e ne mantiene il \texttt{DataFrame} in una cache globale in memoria (\texttt{\_DRINKS\_DF}), tipizzando preventivamente colonne testuali e conteggi numerici.
+Tutta la logica di calcolo del bot è scritta in Python nel file \texttt{actions/actions.py}, eseguito dall'\textbf{Action Server} sulla porta \texttt{5055}. Per evitare letture ripetute da disco durante la chat, la funzione \texttt{load\_drinks\_df()} carica \texttt{dataset/drinks\_clean.csv} al primo avvio e lo mantiene in memoria in un \texttt{DataFrame} globale.
 
-Poiché l'utente interagisce in italiano mentre gli identificativi interni del dataset sono in inglese, il modulo definisce due dizionari complementari di traduzione e quattro mappe per categorie e bicchieri (\texttt{ITA\_TO\_ENG\_INGREDIENTS} con 89 varianti colloquiali, \texttt{ENG\_TO\_ITA\_INGREDIENTS}, \texttt{CATEGORY\_IT\_LABELS} e \texttt{GLASS\_IT\_LABELS}). Prima della ricerca sul dizionario, la funzione \texttt{normalize\_ingredient()} converte la stringa in minuscolo e rimuove tramite espressioni regolari verbi introduttivi, articoli partitivi e punteggiatura finale (ad esempio trasformando \textit{un po' di rum bianco!} in \texttt{light rum}).
+Poiché l'utente scrive in italiano mentre il dataset usa nomi inglesi, il modulo gestisce la traduzione in due direzioni tramite i dizionari \texttt{ITA\_TO\_ENG\_INGREDIENTS} (89 varianti colloquiali) e \texttt{ENG\_TO\_ITA\_INGREDIENTS}, oltre alle mappe per categorie e bicchieri. La funzione \texttt{normalize\_ingredient()} ripulisce l'input da articoli, verbi introduttivi e punteggiatura (es.\ \textit{``un po' di rum bianco!''} $\rightarrow$ \texttt{light rum}).
 
-Un accorgimento specifico riguarda la costruzione dinamica dei pulsanti interattivi per Telegram, le cui API impongono un limite massimo di 64 byte in codifica UTF-8 per il campo \texttt{callback\_data}. Le funzioni ausiliarie \texttt{make\_recipe\_payload()} e \texttt{make\_spirit\_payload()} generano in via prioritaria il comando strutturato \texttt{/ask\_cocktail\_recipe\{"cocktail\_name":"..."\}} per invocare direttamente intent ed entità al tocco del pulsante; qualora il titolo del cocktail superi i 64 byte complessivi, il payload ripiega automaticamente sulla richiesta testuale compatta \texttt{Ricetta <nome>} troncata in modo sicuro sui confini di carattere UTF-8. La Tabella~\ref{tab:ch4_actions} riassume le dieci classi registrate nel dominio.
+Inoltre, poiché Telegram impone un limite massimo di 64 byte per il campo \texttt{callback\_data} dei bottoni inline, le funzioni \texttt{make\_recipe\_payload()} e \texttt{make\_spirit\_payload()} inviano il comando diretto (es.\ \texttt{/ask\_cocktail\_recipe\{"cocktail\_name":"Mojito"\}}) quando rientra nel limite, mentre per nomi più lunghi ripiegano su un comando testuale compatto (\texttt{Ricetta <nome>}). La Tabella~\ref{tab:ch4_actions} riassume le dieci classi implementate.
 
 \begin{table}[H]
 \centering
@@ -14,7 +14,7 @@ Un accorgimento specifico riguarda la costruzione dinamica dei pulsanti interatt
 \caption{Elenco delle custom action e dei validatori implementati in \texttt{actions/actions.py}.}
 \label{tab:ch4_actions}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|l|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|l|>{\raggedright\arraybackslash}X|}
 \hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Nome azione} & \textcolor{TableHeaderFg}{Classe base} & \textcolor{TableHeaderFg}{Responsabilità principale} \\
@@ -33,11 +33,15 @@ action\_reset\_slots & \texttt{Action} & Pulizia completa della memoria (\texttt
 \end{tabularx}
 \end{table}
 
-\subsection{Ricerca ricette con fuzzy matching, distillati, mocktail e cocktail casuale}
+\subsection{Ricerche dirette: ricette con fuzzy matching, distillati, mocktail e casuale}
 
-L'azione \texttt{ActionAskCocktailRecipe} gestisce la consultazione puntuale di una ricetta adottando una strategia di recupero del titolo a tre livelli: legge inizialmente lo slot \texttt{cocktail\_name}, cerca in subordine l'entità direttamente in \texttt{tracker.latest\_message} e, se entrambe risultano vuote, invoca \texttt{extract\_cocktail\_from\_text()}. Quest'ultima scandisce prima tutti i 441 nomi del catalogo ordinati per lunghezza decrescente con espressioni regolari ai confini di parola (intercettando senza ambiguità anche nomi brevi o numerici come \textit{410 Gone}, \textit{747} o \textit{B-52}) e, in assenza di riscontro, rimuove i prefissi discorsivi italiani restituendo la porzione candidata. Se l'utente ha premuto il pulsante generico \textit{Cerca una ricetta} senza indicare alcun drink, il bot propone i pulsanti rapidi dei grandi classici (\textit{Mojito}, \textit{Negroni}, \textit{Margarita}, \textit{Spritz}, \textit{Moscow Mule}).
-
-Ottenuta la stringa candidata, la ricerca verifica prima la corrispondenza esatta (\textit{case-insensitive}) su \texttt{strDrink}; in caso negativo applica l'algoritmo di \textbf{fuzzy matching} della libreria \texttt{rapidfuzz} mediante la metrica pesata \texttt{fuzz.WRatio} con soglia minima \texttt{score\_cutoff=75}, come mostrato nel Listato~\ref{lst:ch4_fuzzy}. In questo modo refusi comuni quali \textit{Mojto} o \textit{Margaritta} vengono ricondotti automaticamente alla voce corretta avvisando l'utente della correzione, scaricando l'immagine \texttt{strDrinkThumb}, formattando bicchiere, categoria, dosi e preparazione in italiano e svuotando infine lo slot per non condizionare le richieste successive.
+La consultazione diretta del ricettario avviene attraverso quattro azioni dedicate:
+\begin{itemize}
+    \item \textbf{Ricetta puntuale (\texttt{ActionAskCocktailRecipe})}: recupera il nome del drink dallo slot \texttt{cocktail\_name}, dalle entità del messaggio o tramite \texttt{extract\_cocktail\_from\_text()}. Se non trova una corrispondenza esatta nel dataset, applica l'algoritmo di \textbf{fuzzy matching} \texttt{fuzz.WRatio} (\texttt{rapidfuzz}) con soglia \texttt{score\_cutoff=75} (Listato~\ref{lst:ch4_fuzzy}), correggendo refusi come \textit{Mojto} o \textit{Margaritta} e inviando foto, ingredienti e preparazione.
+    \item \textbf{Filtro per distillato (\texttt{ActionAskBySpirit})}: normalizza l'ingrediente richiesto, filtra il catalogo e propone fino a 5 cocktail con foto del primo risultato e bottoni per aprire le singole ricette.
+    \item \textbf{Analcolici (\texttt{ActionAskMocktails})}: estrae 5 drink con \texttt{strAlcoholic == "non alcoholic"} completi di anteprima fotografica.
+    \item \textbf{Cocktail casuale (\texttt{ActionRandomCocktail})}: campiona un singolo drink a sorpresa tramite \texttt{df.sample(n=1)} e mostra la ricetta completa insieme al pulsante per estrarne subito un altro.
+\end{itemize}
 
 \begin{carbonwindow}{actions/actions.py - Ricerca esatta e correzione refusi con rapidfuzz}
 exact = df[df["strDrink"].str.lower() == query]
@@ -67,26 +71,24 @@ else:
 \label{lst:ch4_fuzzy}
 \vspace{0.3cm}
 
-In modo analogo, \texttt{ActionAskBySpirit} normalizza l'ingrediente richiesto e filtra la colonna \texttt{ingredients\_list} estraendo un campione casuale fino a 5 cocktail sul totale trovato: ciascun risultato viene affiancato sia nella lista testuale sia come bottone diretto per aprirne subito la ricetta, aggiungendo un pulsante di rigenerazione (\textit{Mostrami altri con...}) qualora i drink compatibili superino le cinque unità. La classe \texttt{ActionAskMocktails} applica lo stesso schema alle 40 ricette con \texttt{strAlcoholic == "non alcoholic"}, allegando la fotografia del primo drink estratto. Infine, \texttt{ActionRandomCocktail} gestisce l'intent \texttt{ask\_random\_cocktail} campionando uniformemente una singola riga dall'intero \texttt{DataFrame} tramite \texttt{df.sample(n=1)}, riutilizzando la funzione \texttt{format\_cocktail\_recipe()} per inviare immagine, ingredienti e preparazione con un pulsante immediato di riestrazione (\texttt{/ask\_random\_cocktail}).
-
 \subsection{Form dispensa e algoritmo di set-matching}
 
-I due form conversazionali condividono un'architettura orientata alla robustezza d'uso che combina validazione immediata di ogni slot, possibilità di tornare al passo precedente tramite il token \texttt{\_\_back\_\_} (o digitando espressioni come \textit{indietro} e \textit{cambia ingredienti}) e interruzione immediata tramite \texttt{/stop}, come sintetizzato nella Figura~\ref{fig:ch4_flusso_form}.
+I due form conversazionali condividono un meccanismo di navigazione sicuro (Figura~\ref{fig:ch4_flusso_form}): ogni risposta viene validata subito e l'utente può sempre tornare indietro (\texttt{\_\_back\_\_}) oppure annullare l'operazione (\texttt{/stop}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.98\textwidth]{capitolo4/img/fig05_flusso_form_barmanbot.png}
+    \makebox[\textwidth][c]{\includegraphics[width=1.10\textwidth]{capitolo4/img/fig05_flusso_form_barmanbot.png}}
     \caption{Flusso di compilazione, navigazione all'indietro e validazione nei due form di BarmanBot.}
     \label{fig:ch4_flusso_form}
 \end{figure}
 
-Nel primo form (\texttt{pantry\_match\_form}), la classe \texttt{ValidatePantryMatchForm} controlla che l'input di \texttt{user\_ingredients} non sia vuoto né composto da sole cifre; la funzione \texttt{parse\_user\_ingredients()} suddivide quindi il testo su virgole, punti e virgola e congiunzioni italiane (\textit{e}, \textit{ed}), traducendo ciascuna voce in inglese. Al passo successivo (\texttt{validate\_is\_alcoholic}), se l'utente preme \textit{Cambia ingredienti} viene intercettato il comando di ritorno impostando simultaneamente \texttt{\{"user\_ingredients": None, "is\_alcoholic": None\}}, così da far riproporre a Rasa la prima domanda senza uscire dal loop.
+Nel form dispensa (\texttt{pantry\_match\_form}), \texttt{ValidatePantryMatchForm} verifica che la lista di ingredienti non sia vuota né composta da sole cifre e la suddivide tramite \texttt{parse\_user\_ingredients()}. Una volta scelta la preferenza alcolica, \texttt{ActionSubmitPantryMatch} confronta l'insieme $U$ degli ingredienti dell'utente con l'insieme $R$ di ciascuna ricetta.
 
-Completata la raccolta, \texttt{ActionSubmitPantryMatch} esegue l'algoritmo insiemistico di compatibilità tra l'insieme $U$ degli ingredienti posseduti dall'utente e l'insieme $R$ degli ingredienti di ciascuna ricetta compatibile con il filtro alcolico scelto. Per evitare che ricette realizzabili vengano penalizzate perché l'utente ha omesso elementi domestici scontati, l'insieme di valutazione $E$ viene depurato dalle scorte base $S_{\text{base}} = \{\text{ice}, \text{crushed ice}, \text{water}\}$ ponendo $E = R \setminus S_{\text{base}}$ (o $E = R$ nel caso degenere in cui $R \subseteq S_{\text{base}}$). Un ingrediente $r \in E$ appartiene al sottoinsieme coperto $M \subseteq E$ non solo per uguaglianza diretta ($r \in U$), ma anche tramite la mappa di equivalenza semantica \texttt{INGREDIENT\_EQUIVALENTS} (per cui indicare genericamente \textit{rum} o \textit{whiskey} copre varianti specifiche come \texttt{light rum}, \texttt{dark rum} o \texttt{bourbon}). La percentuale di copertura e l'insieme degli ingredienti mancanti $D$ sono quindi definiti come:
+Per rendere il confronto realistico, l'insieme di valutazione $E = R \setminus S_{\text{base}}$ esclude le scorte domestiche scontate ($S_{\text{base}} = \{\text{ice}, \text{crushed ice}, \text{water}\}$), mentre \texttt{INGREDIENT\_EQUIVALENTS} riconosce che termini generici come \textit{rum} o \textit{whiskey} coprono varianti specifiche. La percentuale di copertura e gli ingredienti mancanti $D$ sono calcolati come:
 \[
 C(R, U) = \frac{|M|}{|E|} \cdot 100, \qquad D = E \setminus M
 \]
-Tutte le ricette con $C(R, U) > 0$ vengono ordinate in senso decrescente rispetto a $C(R, U)$, a parità di percentuale in senso crescente rispetto al numero di ingredienti mancanti $|D|$ e infine alfabeticamente, come mostrato nel Listato~\ref{lst:ch4_pantry}. Il bot restituisce i migliori tre drink (con foto del primo classificato), segnalando chiaramente se l'utente possiede già tutto ($100\%$) oppure quali specifici ingredienti tradotti in italiano mancano per completare ciascuna preparazione.
+I risultati con $C(R, U) > 0$ vengono ordinati per copertura decrescente e numero di ingredienti mancanti crescente (Listato~\ref{lst:ch4_pantry}), restituendo i migliori tre cocktail con foto e lista di ciò che manca.
 
 \begin{carbonwindow}{actions/actions.py - Algoritmo di set-matching in ActionSubmitPantryMatch}
 core_recipe_set = recipe_set - PANTRY_STAPLES
@@ -115,9 +117,13 @@ top3 = results[:3]
 
 \subsection{Form di raccomandazione e gestione progressiva del fallback}
 
-Il secondo form (\texttt{recommend\_cocktail\_form}) guida l'utente indeciso attraverso tre filtri progressivi validati da \texttt{ValidateRecommendCocktailForm}: la scelta binaria tra drink alcolico e analcolico (\texttt{is\_alcoholic}), la categoria merceologica (\texttt{category}) e il numero massimo di ingredienti (\texttt{max\_ingredients}). Su quest'ultimo slot la validazione accetta sia la pressione dei quattro pulsanti preimpostati (\texttt{3}, \texttt{5}, \texttt{8}, \texttt{15}) sia la digitazione libera di un intero, rifiutando con messaggi mirati testo non numerico, decimali non interi o valori esterni all'intervallo $[2, 15]$. Anche in questo form i passi \texttt{category} e \texttt{max\_ingredients} supportano il comando \texttt{\_\_back\_\_} per correggere la risposta immediatamente precedente. Al termine del loop, \texttt{ActionSubmitRecommendCocktail} applica in cascata le tre condizioni sul \texttt{DataFrame} e campiona fino a 5 cocktail completi di anteprima fotografica e pulsanti ricetta.
+Nel secondo form (\texttt{recommend\_cocktail\_form}), \texttt{ValidateRecommendCocktailForm} valida tre parametri in sequenza: grado alcolico, categoria e numero massimo di ingredienti ($N \in [2, 15]$, rifiutando testo o numeri fuori intervallo). Al termine, \texttt{ActionSubmitRecommendCocktail} applica i tre filtri sul catalogo e propone fino a 5 drink con foto e bottoni.
 
-La tenuta complessiva della conversazione in caso di input imprevisti o a bassa confidenza è affidata ad \texttt{ActionDefaultFallback} (Listato~\ref{lst:ch4_fallback}). Prima di contabilizzare un errore, l'azione compie un controllo di salvataggio sul catalogo: se l'utente ha digitato unicamente il titolo secco di un cocktail poco noto senza verbo introduttivo (causando una confidenza NLU inferiore a \texttt{0.4}), il bot individua comunque il nome in \texttt{strDrink}, invia direttamente foto e ricetta e azzera \texttt{fallback\_count}.
+Infine, per evitare che errori di comprensione blocchino la chat, \texttt{ActionDefaultFallback} (Listato~\ref{lst:ch4_fallback}) interviene su due livelli:
+\begin{enumerate}
+    \item se l'utente ha scritto solo il nome secco di un cocktail poco noto (sceso sotto la soglia NLU \texttt{0.4}), prova comunque a recuperarlo dal catalogo prima di segnalare errore;
+    \item in caso contrario incrementa \texttt{fallback\_count}: per i primi due errori invita a riformulare e annulla il turno nel \texttt{Tracker} con \texttt{UserUtteranceReverted()} (in pratica cancella dalla memoria l'ultimo messaggio incomprensibile, così da non confondere i turni successivi), mentre al terzo errore consecutivo azzera il contatore e riporta al menu principale.
+\end{enumerate}
 
 \begin{carbonwindow}{actions/actions.py - Gestione progressiva degli errori in ActionDefaultFallback}
 current_count = tracker.get_slot("fallback_count") or 0.0
@@ -143,5 +149,3 @@ return [SlotSet("fallback_count", 0.0)]
 \captionof{lstlisting}{Contatore degli errori consecutivi con \texttt{UserUtteranceReverted} e reset al terzo tentativo.}
 \label{lst:ch4_fallback}
 \vspace{0.3cm}
-
-Quando invece il messaggio risulta effettivamente incomprensibile, il contatore viene incrementato: per i primi due tentativi falliti il bot invita a riformulare la frase emettendo l'evento \texttt{UserUtteranceReverted()}, che annulla l'ultimo turno nel \texttt{Tracker} evitando di perturbare le predizioni successive di \texttt{TEDPolicy}; al raggiungimento del terzo errore consecutivo (\texttt{new\_count >= 3.0}), azzera il contatore e riporta in modo cordiale l'utente al menu principale. Infine, \texttt{ActionResetSlots} esegue \texttt{AllSlotsReset()} ogni volta che un form viene annullato, assicurando sessioni successive prive di residui.
