@@ -11,17 +11,21 @@ Poiché la struttura tabellare originaria disperde la ricetta su quindici coppie
 \caption{Riepilogo del processo di pulizia e strutturazione del dataset in \texttt{preprocess.py}.}
 \label{tab:ch2_preprocessing}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries}l r X}
-\toprule
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|r|X|}
+\hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{Elemento} & \textcolor{TableHeaderFg}{Valore} & \textcolor{TableHeaderFg}{Dettaglio operativo} \\
-\midrule
+\hline
 File grezzo \texttt{all\_drinks.csv} & $441 \times 51$ & Colonne sparse \texttt{strIngredient1..15} e \texttt{strMeasure1..15} \\
+\hline
 Istruzioni in italiano & $440 + 1$ & Campo nativo \texttt{strInstructionsIT} più traduzione manuale residua \\
+\hline
 File pulito \texttt{drinks\_clean.csv} & $441 \times 9$ & Schema compatto con lista, conteggio e ricetta formattata \\
+\hline
 Lookup \texttt{cocktail\_name} & $441$ & Voci univoche ordinate salvate in \texttt{lookup\_cocktails.txt} \\
+\hline
 Ingredienti distinti estratti & $300$ & Dizionario completo salvato in \texttt{lookup\_ingredients.txt} \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -77,21 +81,30 @@ L'architettura della directory segue lo standard modulare generato da Rasa, arri
 \caption{Organizzazione dei file e delle cartelle principali del progetto BarmanBot.}
 \label{tab:ch2_files}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l X}
-\toprule
+\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|X|}
+\hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Percorso} & \textcolor{TableHeaderFg}{Ruolo all'interno dell'architettura Rasa} \\
-\midrule
+\hline
 config.yml & Definisce la lingua italiana, la pipeline sequenziale di Rasa NLU e le dialogue policy di Rasa Core. \\
+\hline
 domain.yml & Specifica l'universo del bot: elenco degli intent, entità, 7 slot con le relative mappature, 2 form, template \texttt{utter\_*} con bottoni e lista delle custom action. \\
+\hline
 data/nlu.yml & Raccoglie i dati supervisionati di addestramento NLU (283 esempi distribuiti su 15 intent, 11 sinonimi e 2 lookup table). \\
+\hline
 data/rules.yml & Contiene le 16 regole deterministiche per saluti, ricerche dirette, fallback e ciclo di vita dei form. \\
+\hline
 data/stories.yml & Descrive 7 conversazioni multi-turno esemplificative usate per addestrare la politica neurale \texttt{TEDPolicy}. \\
+\hline
 actions/actions.py & Implementa in Python le 10 classi tra \texttt{Action} e \texttt{FormValidationAction} eseguite dall'Action Server. \\
+\hline
 endpoints.yml & Configura l'URL dell'Action Server locale (\texttt{http://localhost:5055/webhook}). \\
+\hline
 credentials.yml & Memorizza i parametri di accesso al canale REST e al webhook di Telegram (\texttt{access\_token}, \texttt{verify}, \texttt{webhook\_url}). \\
+\hline
 dataset/ & Ospita \texttt{preprocess.py}, il dataset grezzo, \texttt{drinks\_clean.csv} e i file delle lookup table. \\
+\hline
 chat\_locale.html & Client web leggero per collaudare in locale testo, foto e bottoni tramite le API REST di Rasa. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}

@@ -14,22 +14,22 @@ Un accorgimento specifico riguarda la costruzione dinamica dei pulsanti interatt
 \caption{Elenco delle custom action e dei validatori implementati in \texttt{actions/actions.py}.}
 \label{tab:ch4_actions}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l l >{\raggedright\arraybackslash}X}
-\toprule
+\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|l|>{\raggedright\arraybackslash}X|}
+\hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Nome azione} & \textcolor{TableHeaderFg}{Classe base} & \textcolor{TableHeaderFg}{Responsabilità principale} \\
-\midrule
-action\_ask\_cocktail\_recipe & \texttt{Action} & Estrazione multi-livello del nome, ricerca esatta o \textit{fuzzy} (\texttt{WRatio} $\ge 75$), invio foto e scheda ricetta. \\
-action\_ask\_by\_spirit & \texttt{Action} & Normalizzazione distillato, filtro sul catalogo e campionamento fino a 5 drink con bottoni ricetta. \\
-action\_ask\_mocktails & \texttt{Action} & Estrazione casuale di 5 cocktail analcolici con immagine d'anteprima e pulsanti rapidi. \\
-action\_random\_cocktail & \texttt{Action} & Estrazione casuale di un singolo cocktail dal catalogo con foto, scheda ricetta e pulsante di riestrazione. \\
-validate\_pantry\_match\_form & \texttt{FormValidation} & Parsing della lista di ingredienti liberi, normalizzazione ITA$\rightarrow$ENG e gestione comando \texttt{\_\_back\_\_}. \\
-action\_submit\_pantry\_match & \texttt{Action} & Algoritmo insiemistico di \textit{set-matching}, calcolo copertura percentuale e ingredienti mancanti (Top-3). \\
-validate\_recommend\_cocktail\_form & \texttt{FormValidation} & Validazione di grado alcolico, categoria e intero $N \in [2, 15]$ con supporto al ritorno allo step precedente. \\
-action\_submit\_recommend\_cocktail & \texttt{Action} & Filtraggio combinato a tre criteri sul catalogo e proposta fino a 5 cocktail con foto. \\
-action\_default\_fallback & \texttt{Action} & Recupero di sicurezza sui titoli del catalogo e contatore progressivo \texttt{fallback\_count} fino a 3 errori. \\
+\hline
+action\_ask\_cocktail\_recipe & \texttt{Action} & Estrazione multi-livello del nome, ricerca esatta o \textit{fuzzy} (\texttt{WRatio} $\ge 75$), invio foto e scheda ricetta. \\ \hline
+action\_ask\_by\_spirit & \texttt{Action} & Normalizzazione distillato, filtro sul catalogo e campionamento fino a 5 drink con bottoni ricetta. \\ \hline
+action\_ask\_mocktails & \texttt{Action} & Estrazione casuale di 5 cocktail analcolici con immagine d'anteprima e pulsanti rapidi. \\ \hline
+action\_random\_cocktail & \texttt{Action} & Estrazione casuale di un singolo cocktail dal catalogo con foto, scheda ricetta e pulsante di riestrazione. \\ \hline
+validate\_pantry\_match\_form & \texttt{FormValidation} & Parsing della lista di ingredienti liberi, normalizzazione ITA$\rightarrow$ENG e gestione comando \texttt{\_\_back\_\_}. \\ \hline
+action\_submit\_pantry\_match & \texttt{Action} & Algoritmo insiemistico di \textit{set-matching}, calcolo copertura percentuale e ingredienti mancanti (Top-3). \\ \hline
+validate\_recommend\_cocktail\_form & \texttt{FormValidation} & Validazione di grado alcolico, categoria e intero $N \in [2, 15]$ con supporto al ritorno allo step precedente. \\ \hline
+action\_submit\_recommend\_cocktail & \texttt{Action} & Filtraggio combinato a tre criteri sul catalogo e proposta fino a 5 cocktail con foto. \\ \hline
+action\_default\_fallback & \texttt{Action} & Recupero di sicurezza sui titoli del catalogo e contatore progressivo \texttt{fallback\_count} fino a 3 errori. \\ \hline
 action\_reset\_slots & \texttt{Action} & Pulizia completa della memoria (\texttt{AllSlotsReset}) e azzeramento del contatore di fallback. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 

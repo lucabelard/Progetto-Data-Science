@@ -57,8 +57,11 @@
 % Colori per tabelle moderne
 \definecolor{TableHeaderBg}{RGB}{26, 54, 93}       % Intestazione Navy scuro
 \definecolor{TableHeaderFg}{RGB}{255, 255, 255}    % Testo intestazione bianco
-\definecolor{TableRowEven}{RGB}{248, 250, 252}     % Riga pari alternata azzurro chiarissimo
-\definecolor{TableLineColor}{RGB}{203, 213, 225}   % Linee di separazione sottili
+\definecolor{TableRowEven}{RGB}{244, 247, 251}     % Riga pari alternata stile Excel
+\definecolor{TableLineColor}{RGB}{203, 213, 225}   % Griglia sottile stile Excel (#CBD5E1)
+\arrayrulecolor{TableLineColor}
+\renewcommand{\arraystretch}{1.42}
+\setlength{\tabcolsep}{7pt}
 
 % =========================================================================
 % TAVOLOZZA CARBON + SINTASSI VS CODE DARK+
@@ -344,7 +347,7 @@
 \vspace{0.2cm}
 \printlist[chatbot]{lof}{}{}{}
 
-\vspace{0.8cm}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{Elenco delle tabelle}
 \stoplist[chatbot]{lot}

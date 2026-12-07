@@ -67,127 +67,99 @@ Il primo scenario (Figura~\ref{fig:ch5_test_avvio}) verifica l'accoglienza dell'
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen02_avvio_a.png}
-        \caption{Avvio con \texttt{/start} e menu principale.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
-        \caption{Risposta a ``Cosa sai fare?''.}
-    \end{subfigure}
-    \caption{Avvio della conversazione su Telegram e visualizzazione delle funzionalità del bot.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen02_avvio_a.png}
+    \caption{Avvio della conversazione su Telegram con \texttt{/start} e menu principale.}
     \label{fig:ch5_test_avvio}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen02_avvio_b.jpg}
+    \caption{Risposta del bot alla richiesta sulle funzionalità (\textit{``Cosa sai fare?''}).}
 \end{figure}
 
 Il secondo scenario (Figura~\ref{fig:ch5_test_ricetta_fuzzy}) collauda la ricerca diretta delle ricette sia con nome esatto sia in presenza di un errore di battitura (ad esempio \textit{Come si fa il Mojto?}): grazie alla soglia impostata in \texttt{rapidfuzz}, il bot segnala il titolo corretto (\textit{Mojito}), invia la fotografia del drink e riporta categoria, bicchiere consigliato, dosi tradotte in italiano e istruzioni di preparazione.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
-        \caption{Richiesta con refuso (\textit{mojto}) e foto.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen03_ricetta_b.png}
-        \caption{Scheda ricetta completa in italiano.}
-    \end{subfigure}
-    \caption{Ricerca di una ricetta su Telegram con correzione automatica dell'errore di digitazione.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen03_ricetta_a.jpg}
+    \caption{Richiesta di una ricetta con refuso (\textit{mojto}), correzione automatica e foto del drink.}
     \label{fig:ch5_test_ricetta_fuzzy}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen03_ricetta_b.png}
+    \caption{Scheda ricetta completa con ingredienti tradotti in italiano, dosi e preparazione.}
 \end{figure}
 
 Il terzo scenario (Figura~\ref{fig:ch5_test_spirit_mocktail}) riguarda le esplorazioni rapide per ingrediente base (\texttt{ask\_by\_spirit}, ad esempio chiedendo cocktail a base di \textit{gin}), le proposte analcoliche (\texttt{ask\_mocktails}) e l'estrazione a sorpresa (\texttt{ask\_random\_cocktail}), verificando l'apertura immediata delle schede ricetta tramite i pulsanti inline generati dinamicamente e la riestrazione casuale.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
-        \caption{Selezione di \textit{Sorprendimi (casuale)}.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
-        \caption{Ricetta estratta con foto e riestrazione.}
-    \end{subfigure}
-    \caption{Estrazione casuale di un cocktail a sorpresa tramite il comando \textit{Sorprendimi}.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen04_casuale_a.jpg}
+    \caption{Selezione del comando \textit{Sorprendimi (casuale)} dal menu principale.}
     \label{fig:ch5_test_spirit_mocktail}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen04_casuale_b.jpg}
+    \caption{Ricetta estratta casualmente completa di foto e pulsante di riestrazione.}
 \end{figure}
 
 Il quarto e il quinto scenario testano il flusso completo (\textit{happy path}) dei due form. Nella Figura~\ref{fig:ch5_test_pantry} l'utente avvia \texttt{pantry\_match\_form}, inserisce una lista di ingredienti domestici in italiano (ad esempio \textit{gin, tonica, limone} oppure \textit{rum bianco, menta, lime}), seleziona la preferenza alcolica e riceve la classifica Top-3 ordinata per copertura percentuale con l'indicazione puntuale degli eventuali ingredienti mancanti. Nella Figura~\ref{fig:ch5_test_recommend} viene invece completato \texttt{recommend\_cocktail\_form} combinando grado alcolico, categoria e numero massimo di ingredienti.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
-        \caption{Inserimento ingredienti e filtro alcolico.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
-        \caption{Classifica Top-3 con percentuali e foto.}
-    \end{subfigure}
-    \caption{Esecuzione completa del form dispensa con calcolo della copertura e degli ingredienti mancanti.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen05_pantry_a.jpg}
+    \caption{Inserimento degli ingredienti disponibili in casa e scelta del filtro alcolico in \texttt{pantry\_match\_form}.}
     \label{fig:ch5_test_pantry}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
-        \caption{Selezione sequenziale dei tre filtri.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
-        \caption{Lista dei 5 cocktail consigliati con foto.}
-    \end{subfigure}
-    \caption{Compilazione guidata del form di raccomandazione su misura e consultazione dei risultati.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen05_pantry_b.jpg}
+    \caption{Classifica Top-3 restituita dal form dispensa con foto, percentuali di copertura e ingredienti mancanti.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen06_recommend_a.jpg}
+    \caption{Selezione sequenziale dei tre filtri guidati in \texttt{recommend\_cocktail\_form}.}
     \label{fig:ch5_test_recommend}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen06_recommend_b.jpg}
+    \caption{Lista dei cinque cocktail consigliati con foto d'anteprima e bottoni ricetta.}
 \end{figure}
 
 Gli ultimi due scenari verificano infine i meccanismi difensivi. La Figura~\ref{fig:ch5_test_validazione_stop} mostra la reazione del validatore all'inserimento di un numero di ingredienti non valido (ad esempio \texttt{25} o una stringa alfabetica), il ritorno allo step precedente mediante il pulsante \textit{Torna indietro} (\texttt{\_\_back\_\_}) e l'uscita pulita dal form con \texttt{/stop}. La Figura~\ref{fig:ch5_test_fallback} documenta invece la risposta alle domande fuori dominio (\texttt{out\_of\_scope}) e l'intervento progressivo di \texttt{ActionDefaultFallback} fino al ripristino automatico del menu principale al terzo messaggio incomprensibile consecutivo.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
-        \caption{Rifiuto dell'input non valido (\texttt{25}).}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen07_validazione_b.png}
-        \caption{Ritorno indietro e annullamento (\texttt{/stop}).}
-    \end{subfigure}
-    \caption{Controllo degli errori di validazione negli slot, navigazione all'indietro e annullamento del form.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen07_validazione_a.jpg}
+    \caption{Rifiuto dell'input non valido (\texttt{25}) da parte del validatore di \texttt{max\_ingredients}.}
     \label{fig:ch5_test_validazione_stop}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
-        \caption{Risposta a richiesta fuori dominio.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
-        \caption{Intervento del fallback su input incomprensibile.}
-    \end{subfigure}
-    \caption{Gestione delle richieste fuori contesto e attivazione del fallback progressivo.}
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen07_validazione_b.png}
+    \caption{Ritorno allo step precedente tramite \textit{Torna indietro} e annullamento pulito del form (\texttt{/stop}).}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen08_fallback_a.jpg}
+    \caption{Gestione di una richiesta fuori dominio (\texttt{out\_of\_scope}) con ritorno alle opzioni del bot.}
     \label{fig:ch5_test_fallback}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{capitolo5/img/screen08_fallback_b.jpg}
+    \caption{Intervento del fallback progressivo su messaggi incomprensibili.}
 \end{figure}

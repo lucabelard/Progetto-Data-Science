@@ -60,26 +60,26 @@ Il file \texttt{data/nlu.yml} raccoglie complessivamente 283 frasi supervisionat
 \caption{Catalogo dei 15 intent implementati in \texttt{data/nlu.yml} con entità associate.}
 \label{tab:ch3_intents}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l c l >{\raggedright\arraybackslash}X}
-\toprule
+\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|c|l|>{\raggedright\arraybackslash}X|}
+\hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Intent} & \textcolor{TableHeaderFg}{Esempi} & \textcolor{TableHeaderFg}{Entità} & \textcolor{TableHeaderFg}{Funzione conversazionale} \\
-\midrule
-greet & 23 & -- & Avvio chat (\texttt{/start}) o ritorno al menu principale. \\
-goodbye & 18 & -- & Saluto conclusivo e chiusura cordiale della sessione. \\
-ask\_capabilities & 18 & -- & Richiesta della guida rapida alle funzioni del bot. \\
-out\_of\_scope & 18 & -- & Domande estranee al dominio mixology (meteo, cucina, calcio). \\
-stop & 18 & -- & Interruzione immediata di un form attivo e pulizia stato. \\
-affirm / deny & 18 / 18 & -- & Conferma o rifiuto esplicito nei turni intermedi. \\
-ask\_cocktail\_recipe & 28 & \texttt{cocktail\_name} & Ricerca diretta di ingredienti, dosi, foto e preparazione. \\
-ask\_by\_spirit & 20 & \texttt{ingredient} & Ricerca di cocktail filtrati per distillato o ingrediente. \\
-ask\_mocktails & 18 & -- & Richiesta di proposte analcoliche (\textit{mocktail}). \\
-ask\_random\_cocktail & 18 & -- & Estrazione casuale di un cocktail a sorpresa con ricetta e foto. \\
-start\_pantry\_match & 18 & -- & Attivazione del form dispensa (\texttt{pantry\_match\_form}). \\
-provide\_ingredients & 16 & -- & Inserimento libero di una lista di ingredienti domestici. \\
-start\_recommendation & 18 & -- & Attivazione del form consigli (\texttt{recommend\_cocktail\_form}). \\
+\hline
+greet & 23 & -- & Avvio chat (\texttt{/start}) o ritorno al menu principale. \\ \hline
+goodbye & 18 & -- & Saluto conclusivo e chiusura cordiale della sessione. \\ \hline
+ask\_capabilities & 18 & -- & Richiesta della guida rapida alle funzioni del bot. \\ \hline
+out\_of\_scope & 18 & -- & Domande estranee al dominio mixology (meteo, cucina, calcio). \\ \hline
+stop & 18 & -- & Interruzione immediata di un form attivo e pulizia stato. \\ \hline
+affirm / deny & 18 / 18 & -- & Conferma o rifiuto esplicito nei turni intermedi. \\ \hline
+ask\_cocktail\_recipe & 28 & \texttt{cocktail\_name} & Ricerca diretta di ingredienti, dosi, foto e preparazione. \\ \hline
+ask\_by\_spirit & 20 & \texttt{ingredient} & Ricerca di cocktail filtrati per distillato o ingrediente. \\ \hline
+ask\_mocktails & 18 & -- & Richiesta di proposte analcoliche (\textit{mocktail}). \\ \hline
+ask\_random\_cocktail & 18 & -- & Estrazione casuale di un cocktail a sorpresa con ricetta e foto. \\ \hline
+start\_pantry\_match & 18 & -- & Attivazione del form dispensa (\texttt{pantry\_match\_form}). \\ \hline
+provide\_ingredients & 16 & -- & Inserimento libero di una lista di ingredienti domestici. \\ \hline
+start\_recommendation & 18 & -- & Attivazione del form consigli (\texttt{recommend\_cocktail\_form}). \\ \hline
 provide\_max\_ingredients & 16 & \texttt{max\_ingredients} & Indicazione del limite massimo di ingredienti desiderato. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -102,19 +102,19 @@ Il file \texttt{domain.yml} definisce la memoria di lavoro del bot attraverso 7 
 \caption{Configurazione dei 7 slot definiti in \texttt{domain.yml} e relative strategie di mappatura.}
 \label{tab:ch3_slots}
 \rowcolors{2}{TableRowEven}{white}
-\begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l l l >{\raggedright\arraybackslash}X}
-\toprule
+\begin{tabularx}{\textwidth}{|>{\bfseries\ttfamily}l|l|l|>{\raggedright\arraybackslash}X|}
+\hline
 \rowcolor{TableHeaderBg}
 \textcolor{TableHeaderFg}{\normalfont\bfseries Slot} & \textcolor{TableHeaderFg}{Tipo} & \textcolor{TableHeaderFg}{Mapping} & \textcolor{TableHeaderFg}{Vincoli e utilizzo nel dialogo} \\
-\midrule
-cocktail\_name & \texttt{text} & \texttt{from\_entity} & Memorizza l'entità \texttt{cocktail\_name} per la ricerca ricetta. \\
-spirit & \texttt{text} & \texttt{from\_entity} & Riceve l'entità \texttt{ingredient} per il filtro per distillato. \\
-user\_ingredients & \texttt{text} & \texttt{from\_text} & Attivo solo in \texttt{pantry\_match\_form} (\texttt{not\_intent: stop}). \\
-is\_alcoholic & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Alcoholic}, \texttt{Non alcoholic}, \texttt{Any}; condiviso dai due form. \\
-category & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Cocktail}, \texttt{Ordinary Drink}, \texttt{Shot}, \texttt{Any} nel Form 2. \\
-max\_ingredients & \texttt{float} & \texttt{entity / text} & Range $[1, 15]$, attivo in \texttt{recommend\_cocktail\_form}. \\
+\hline
+cocktail\_name & \texttt{text} & \texttt{from\_entity} & Memorizza l'entità \texttt{cocktail\_name} per la ricerca ricetta. \\ \hline
+spirit & \texttt{text} & \texttt{from\_entity} & Riceve l'entità \texttt{ingredient} per il filtro per distillato. \\ \hline
+user\_ingredients & \texttt{text} & \texttt{from\_text} & Attivo solo in \texttt{pantry\_match\_form} (\texttt{not\_intent: stop}). \\ \hline
+is\_alcoholic & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Alcoholic}, \texttt{Non alcoholic}, \texttt{Any}; condiviso dai due form. \\ \hline
+category & \texttt{categorical} & \texttt{from\_text} & Valori \texttt{Cocktail}, \texttt{Ordinary Drink}, \texttt{Shot}, \texttt{Any} nel Form 2. \\ \hline
+max\_ingredients & \texttt{float} & \texttt{entity / text} & Range $[1, 15]$, attivo in \texttt{recommend\_cocktail\_form}. \\ \hline
 fallback\_count & \texttt{float} & \texttt{custom} & Valore iniziale \texttt{0.0}; conta gli errori consecutivi di comprensione. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
