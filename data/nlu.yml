@@ -228,6 +228,27 @@ nlu:
       - Drink senza alcolici
       - Quali analcolici conosci?
 
+  - intent: ask_random_cocktail
+    examples: |
+      - Sorprendimi
+      - Consigliami un cocktail a caso
+      - Scegli tu un drink per me
+      - Dammi un cocktail casuale
+      - Estrai un cocktail random
+      - Cocktail a sorpresa
+      - Fammi bere qualcosa a caso
+      - Scegli tu per stasera
+      - Non so cosa bere, decidi tu
+      - Proponimi un drink casuale
+      - Un cocktail a caso
+      - Sorprendimi con una ricetta
+      - Pesca un cocktail dal ricettario
+      - Voglio un drink a sorpresa
+      - Fai tu, scegli un cocktail
+      - Dammi un drink random
+      - Estrazione casuale cocktail
+      - Qualcosa a caso da bere
+
   - intent: start_pantry_match
     examples: |
       - Cosa posso preparare con quello che ho in casa?

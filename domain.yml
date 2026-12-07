@@ -11,6 +11,7 @@ intents:
   - ask_cocktail_recipe
   - ask_by_spirit
   - ask_mocktails
+  - ask_random_cocktail
   - start_pantry_match
   - provide_ingredients
   - start_recommendation
@@ -141,6 +142,8 @@ responses:
           payload: "/ask_by_spirit"
         - title: "📖 Cerca una ricetta"
           payload: "/ask_cocktail_recipe"
+        - title: "🎰 Sorprendimi (casuale)"
+          payload: "/ask_random_cocktail"
 
   utter_goodbye:
     - text: "Alla prossima! Cin cin 🥂 e mi raccomando, bevi responsabilmente!"
@@ -163,6 +166,7 @@ responses:
         3️⃣ Cocktail analcolici: ti mostro una selezione di drink senza alcol.
         4️⃣ Dispensa di casa: dimmi cosa hai in casa e trovo i drink migliori che puoi preparare subito.
         5️⃣ Consiglio su misura: ti faccio tre domande veloci per trovare il cocktail giusto per te.
+        6️⃣ Sorprendimi (casuale): estraggo a caso un cocktail dal ricettario con foto e ricetta completa.
 
         Scegli pure qui sotto da dove iniziare!
       button_type: vertical
@@ -177,6 +181,8 @@ responses:
           payload: "/ask_by_spirit"
         - title: "📖 Cerca una ricetta"
           payload: "/ask_cocktail_recipe"
+        - title: "🎰 Sorprendimi (casuale)"
+          payload: "/ask_random_cocktail"
 
   utter_out_of_scope:
     - text: |-
@@ -195,6 +201,8 @@ responses:
           payload: "/ask_by_spirit"
         - title: "📖 Cerca una ricetta"
           payload: "/ask_cocktail_recipe"
+        - title: "🎰 Sorprendimi (casuale)"
+          payload: "/ask_random_cocktail"
 
   utter_form_cancelled:
     - text: |-
@@ -213,6 +221,8 @@ responses:
           payload: "/ask_by_spirit"
         - title: "📖 Cerca una ricetta"
           payload: "/ask_cocktail_recipe"
+        - title: "🎰 Sorprendimi (casuale)"
+          payload: "/ask_random_cocktail"
 
   utter_ask_pantry_match_form_user_ingredients:
     - text: |-
@@ -291,6 +301,7 @@ actions:
   - action_ask_cocktail_recipe
   - action_ask_by_spirit
   - action_ask_mocktails
+  - action_random_cocktail
   - validate_pantry_match_form
   - action_submit_pantry_match
   - validate_recommend_cocktail_form

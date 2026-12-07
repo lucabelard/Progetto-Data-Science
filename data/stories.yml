@@ -82,3 +82,12 @@ stories:
       - action: action_submit_recommend_cocktail
       - intent: goodbye
       - action: utter_goodbye
+
+  - story: Richiesta cocktail casuale a sorpresa
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_random_cocktail
+      - action: action_random_cocktail
+      - intent: goodbye
+      - action: utter_goodbye

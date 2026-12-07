@@ -52,12 +52,12 @@ Tutte le feature confluiscono nella rete neurale multi-task \texttt{DIETClassifi
 
 \subsection{Progettazione di intent, entità, sinonimi e lookup table}
 
-Il file \texttt{data/nlu.yml} raccoglie complessivamente 265 frasi supervisionate suddivise su 14 intent, progettati per coprire sia il controllo della conversazione sia le interrogazioni specifiche sul ricettario (Tabella~\ref{tab:ch3_intents}). Come mostrato nella Figura~\ref{fig:ch3_nlu_dist}, particolare cura è stata dedicata al bilanciamento degli esempi tra le classi (media di 18,9 esempi per intent, con un intervallo ristretto compreso tra 16 e 28 frasi), evitando così fenomeni di sbilanciamento che degraderebbero la precisione del classificatore sulle classi meno rappresentate. L'intent \texttt{ask\_cocktail\_recipe} conta 28 esempi per includere espressamente anche titoli alfanumerici atipici presenti nel catalogo, come \textit{410 Gone}, \textit{747} o \textit{B-52}.
+Il file \texttt{data/nlu.yml} raccoglie complessivamente 283 frasi supervisionate suddivise su 15 intent, progettati per coprire sia il controllo della conversazione sia le interrogazioni specifiche sul ricettario (Tabella~\ref{tab:ch3_intents}). Come mostrato nella Figura~\ref{fig:ch3_nlu_dist}, particolare cura è stata dedicata al bilanciamento degli esempi tra le classi (media di 18,9 esempi per intent, con un intervallo ristretto compreso tra 16 e 28 frasi), evitando così fenomeni di sbilanciamento che degraderebbero la precisione del classificatore sulle classi meno rappresentate. L'intent \texttt{ask\_cocktail\_recipe} conta 28 esempi per includere espressamente anche titoli alfanumerici atipici presenti nel catalogo, come \textit{410 Gone}, \textit{747} o \textit{B-52}.
 
 \begin{table}[H]
 \centering
 \small
-\caption{Catalogo dei 14 intent implementati in \texttt{data/nlu.yml} con entità associate.}
+\caption{Catalogo dei 15 intent implementati in \texttt{data/nlu.yml} con entità associate.}
 \label{tab:ch3_intents}
 \rowcolors{2}{TableRowEven}{white}
 \begin{tabularx}{\textwidth}{>{\bfseries\ttfamily}l c l >{\raggedright\arraybackslash}X}
@@ -74,6 +74,7 @@ affirm / deny & 18 / 18 & -- & Conferma o rifiuto esplicito nei turni intermedi.
 ask\_cocktail\_recipe & 28 & \texttt{cocktail\_name} & Ricerca diretta di ingredienti, dosi, foto e preparazione. \\
 ask\_by\_spirit & 20 & \texttt{ingredient} & Ricerca di cocktail filtrati per distillato o ingrediente. \\
 ask\_mocktails & 18 & -- & Richiesta di proposte analcoliche (\textit{mocktail}). \\
+ask\_random\_cocktail & 18 & -- & Estrazione casuale di un cocktail a sorpresa con ricetta e foto. \\
 start\_pantry\_match & 18 & -- & Attivazione del form dispensa (\texttt{pantry\_match\_form}). \\
 provide\_ingredients & 16 & -- & Inserimento libero di una lista di ingredienti domestici. \\
 start\_recommendation & 18 & -- & Attivazione del form consigli (\texttt{recommend\_cocktail\_form}). \\
@@ -85,7 +86,7 @@ provide\_max\_ingredients & 16 & \texttt{max\_ingredients} & Indicazione del lim
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{capitolo3/img/fig04_distribuzione_esempi_intent.png}
-    \caption{Distribuzione bilanciata delle 265 frasi di addestramento sui 14 intent del modello NLU.}
+    \caption{Distribuzione bilanciata delle 283 frasi di addestramento sui 15 intent del modello NLU.}
     \label{fig:ch3_nlu_dist}
 \end{figure}
 
@@ -150,4 +151,4 @@ user_ingredients:
 \label{lst:ch3_domain_rules}
 \vspace{0.3cm}
 
-Sul fronte decisionale, Rasa Core combina in parallelo tre \textbf{dialogue policy} selezionando a ogni turno l'azione predetta con confidenza maggiore: \texttt{RulePolicy} applica in modo deterministico le 14 regole di \texttt{data/rules.yml} (saluti, comandi diretti, attivazione, invio e cancellazione dei due form, oltre al fallback Core con soglia \texttt{0.3}); \texttt{MemoizationPolicy} riproduce con precisione massima i frammenti esatti presenti nelle 6 storie multi-turno di \texttt{data/stories.yml}; infine \texttt{TEDPolicy} (\textit{Transformer Embedding Dialogue Policy}), configurata con \texttt{max\_history: 5} e 100 epoche, sfrutta un meccanismo di attenzione basato su transformer sugli ultimi cinque turni per generalizzare in modo fluido alle transizioni conversazionali non lineari.
+Sul fronte decisionale, Rasa Core combina in parallelo tre \textbf{dialogue policy} selezionando a ogni turno l'azione predetta con confidenza maggiore: \texttt{RulePolicy} applica in modo deterministico le 16 regole di \texttt{data/rules.yml} (saluti, comandi diretti, attivazione, invio e cancellazione dei due form, oltre al fallback Core con soglia \texttt{0.3}); \texttt{MemoizationPolicy} riproduce con precisione massima i frammenti esatti presenti nelle 7 storie multi-turno di \texttt{data/stories.yml}; infine \texttt{TEDPolicy} (\textit{Transformer Embedding Dialogue Policy}), configurata con \texttt{max\_history: 5} e 100 epoche, sfrutta un meccanismo di attenzione basato su transformer sugli ultimi cinque turni per generalizzare in modo fluido alle transizioni conversazionali non lineari.

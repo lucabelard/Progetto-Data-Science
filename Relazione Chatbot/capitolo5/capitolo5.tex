@@ -50,6 +50,8 @@ action_endpoint:
 
 L'esecuzione completa del sistema richiede quindi tre terminali attivi in parallelo sulla macchina locale: il primo dedicato all'Action Server (\texttt{rasa run actions} sulla porta \texttt{5055}), il secondo al tunnel HTTPS (\texttt{ngrok http 5005}, mostrato nella Figura~\ref{fig:ch5_ngrok}) e il terzo al server principale (\texttt{rasa run -{}-enable-api} sulla porta \texttt{5005}), che all'avvio registra automaticamente il proprio webhook presso i server di Telegram.
 
+Sul piano della sicurezza operativa, poiché \texttt{credentials.yml} custodisce il token segreto rilasciato da \texttt{@BotFather}, il file è stato escluso dal tracciamento Git mediante \texttt{.gitignore} per prevenire l'esposizione accidentale delle credenziali su repository remoti; i test locali privi di webhook impiegano invece il file dedicato \texttt{credentials\_local.yml}, limitato al solo canale REST.
+
 \begin{figure}[H]
     \centering
     \screenshotplaceholder{capitolo5/img/screen01\_ngrok\_session.png}{Inserire qui lo screenshot del terminale con la sessione \texttt{ngrok http 5005} attiva (URL HTTPS di forwarding verso \texttt{http://localhost:5005}).}
@@ -61,11 +63,11 @@ L'esecuzione completa del sistema richiede quindi tre terminali attivi in parall
 
 Per verificare la correttezza funzionale e la solidità di BarmanBot rispetto a input incompleti, errori ortografici e cambi di contesto, sono stati definiti sette scenari di test sull'applicazione Telegram.
 
-Il primo scenario (Figura~\ref{fig:ch5_test_avvio}) verifica l'accoglienza dell'utente all'invio del comando \texttt{/start} (o di un saluto in testo libero) e la richiesta delle capacità del sistema (\texttt{ask\_capabilities}): il bot presenta in modo ordinato le proprie cinque aree operative accompagnate dalla pulsantiera verticale del menu principale.
+Il primo scenario (Figura~\ref{fig:ch5_test_avvio}) verifica l'accoglienza dell'utente all'invio del comando \texttt{/start} (o di un saluto in testo libero) e la richiesta delle capacità del sistema (\texttt{ask\_capabilities}): il bot presenta in modo ordinato le proprie sei aree operative accompagnate dalla pulsantiera verticale del menu principale.
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{capitolo5/img/screen02\_avvio\_capabilities.png}{Inserire qui lo screenshot Telegram del messaggio di benvenuto (\texttt{/start}) con i 5 bottoni principali e della risposta a ``Cosa sai fare?''.}
+    \screenshotplaceholder{capitolo5/img/screen02\_avvio\_capabilities.png}{Inserire qui lo screenshot Telegram del messaggio di benvenuto (\texttt{/start}) con i 6 bottoni principali e della risposta a ``Cosa sai fare?''.}
     \caption{Avvio della conversazione su Telegram e visualizzazione delle funzionalità del bot.}
     \label{fig:ch5_test_avvio}
 \end{figure}
@@ -79,12 +81,12 @@ Il secondo scenario (Figura~\ref{fig:ch5_test_ricetta_fuzzy}) collauda la ricerc
     \label{fig:ch5_test_ricetta_fuzzy}
 \end{figure}
 
-Il terzo scenario (Figura~\ref{fig:ch5_test_spirit_mocktail}) riguarda le esplorazioni rapide per ingrediente base (\texttt{ask\_by\_spirit}, ad esempio chiedendo cocktail a base di \textit{gin}) e per proposte analcoliche (\texttt{ask\_mocktails}), verificando sia l'estrazione casuale delle cinque proposte sia l'apertura immediata della scheda ricetta tramite i pulsanti inline generati dinamicamente.
+Il terzo scenario (Figura~\ref{fig:ch5_test_spirit_mocktail}) riguarda le esplorazioni rapide per ingrediente base (\texttt{ask\_by\_spirit}, ad esempio chiedendo cocktail a base di \textit{gin}), le proposte analcoliche (\texttt{ask\_mocktails}) e l'estrazione a sorpresa (\texttt{ask\_random\_cocktail}), verificando l'apertura immediata delle schede ricetta tramite i pulsanti inline generati dinamicamente e la riestrazione casuale.
 
 \begin{figure}[H]
     \centering
-    \screenshotplaceholder{capitolo5/img/screen04\_distillato\_e\_mocktail.png}{Inserire qui lo screenshot Telegram della ricerca per distillato (es. cocktail con il gin) e della selezione di mocktail analcolici con foto.}
-    \caption{Ricerca di cocktail per distillato di base e consultazione delle proposte analcoliche.}
+    \screenshotplaceholder{capitolo5/img/screen04\_distillato\_e\_mocktail.png}{Inserire qui lo screenshot Telegram della ricerca per distillato (es. cocktail con il gin), dei mocktail analcolici e dell'estrazione casuale ``Sorprendimi'' con foto.}
+    \caption{Ricerca per distillato di base, proposte analcoliche ed estrazione casuale di un cocktail.}
     \label{fig:ch5_test_spirit_mocktail}
 \end{figure}
 

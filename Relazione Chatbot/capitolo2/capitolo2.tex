@@ -84,10 +84,10 @@ L'architettura della directory segue lo standard modulare generato da Rasa, arri
 \midrule
 config.yml & Definisce la lingua italiana, la pipeline sequenziale di Rasa NLU e le dialogue policy di Rasa Core. \\
 domain.yml & Specifica l'universo del bot: elenco degli intent, entità, 7 slot con le relative mappature, 2 form, template \texttt{utter\_*} con bottoni e lista delle custom action. \\
-data/nlu.yml & Raccoglie i dati supervisionati di addestramento NLU (265 esempi distribuiti su 14 intent, 11 sinonimi e 2 lookup table). \\
-data/rules.yml & Contiene le 14 regole deterministiche per saluti, ricerche dirette, fallback e ciclo di vita dei form. \\
-data/stories.yml & Descrive 6 conversazioni multi-turno esemplificative usate per addestrare la politica neurale \texttt{TEDPolicy}. \\
-actions/actions.py & Implementa in Python le 9 classi tra \texttt{Action} e \texttt{FormValidationAction} eseguite dall'Action Server. \\
+data/nlu.yml & Raccoglie i dati supervisionati di addestramento NLU (283 esempi distribuiti su 15 intent, 11 sinonimi e 2 lookup table). \\
+data/rules.yml & Contiene le 16 regole deterministiche per saluti, ricerche dirette, fallback e ciclo di vita dei form. \\
+data/stories.yml & Descrive 7 conversazioni multi-turno esemplificative usate per addestrare la politica neurale \texttt{TEDPolicy}. \\
+actions/actions.py & Implementa in Python le 10 classi tra \texttt{Action} e \texttt{FormValidationAction} eseguite dall'Action Server. \\
 endpoints.yml & Configura l'URL dell'Action Server locale (\texttt{http://localhost:5055/webhook}). \\
 credentials.yml & Memorizza i parametri di accesso al canale REST e al webhook di Telegram (\texttt{access\_token}, \texttt{verify}, \texttt{webhook\_url}). \\
 dataset/ & Ospita \texttt{preprocess.py}, il dataset grezzo, \texttt{drinks\_clean.csv} e i file delle lookup table. \\

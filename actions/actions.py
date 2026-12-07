@@ -36,6 +36,7 @@ MAIN_MENU_BUTTONS: List[Dict[str, str]] = [
     {"title": "🍹 Cocktail analcolici", "payload": "/ask_mocktails"},
     {"title": "🥃 Cerca per distillato", "payload": "/ask_by_spirit"},
     {"title": "📖 Cerca una ricetta", "payload": "/ask_cocktail_recipe"},
+    {"title": "🎰 Sorprendimi (casuale)", "payload": "/ask_random_cocktail"},
 ]
 
 # Bottoni rapidi per distillati popolari
@@ -786,6 +787,47 @@ class ActionAskMocktails(Action):
         dispatcher.utter_message(
             text=msg,
             buttons=buttons,
+            button_type="vertical",
+        )
+        return []
+
+
+class ActionRandomCocktail(Action):
+    """Estrae un cocktail casuale dal catalogo e ne mostra ricetta e foto."""
+
+    def name(self) -> Text:
+        return "action_random_cocktail"
+
+    def run(
+        self,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: DomainDict,
+    ) -> List[Dict[Text, Any]]:
+        df = load_drinks_df()
+        if df.empty:
+            dispatcher.utter_message(
+                text="Al momento il ricettario è vuoto.",
+                buttons=MAIN_MENU_BUTTONS,
+                button_type="vertical",
+            )
+            return []
+
+        row = df.sample(n=1).iloc[0]
+        thumb = row["strDrinkThumb"].strip()
+        if thumb:
+            dispatcher.utter_message(image=thumb)
+
+        msg = format_cocktail_recipe(
+            row,
+            fuzzy_notice="🎰 Ecco la mia scelta a sorpresa per te!\n\n",
+        )
+        dispatcher.utter_message(
+            text=msg,
+            buttons=[
+                {"title": "🔄 Estrai un altro cocktail", "payload": "/ask_random_cocktail"},
+                {"title": "🏠 Torna al menu", "payload": "/greet"},
+            ],
             button_type="vertical",
         )
         return []

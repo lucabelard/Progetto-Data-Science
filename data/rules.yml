@@ -41,6 +41,11 @@ rules:
       - intent: ask_mocktails
       - action: action_ask_mocktails
 
+  - rule: Proponi un cocktail casuale
+    steps:
+      - intent: ask_random_cocktail
+      - action: action_random_cocktail
+
   # --- FORM 1: pantry_match_form ---
   - rule: Attiva pantry_match_form
     steps:
