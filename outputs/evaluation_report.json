@@ -1,0 +1,320 @@
+{
+  "environment": {
+    "is_kaggle": false,
+    "device": "cpu",
+    "llm_backend": "hybrid"
+  },
+  "corpus": {
+    "num_sections": 243,
+    "num_figures": 47,
+    "num_chunks_384": 645,
+    "num_chunks_768": 408
+  },
+  "retriever_evaluation": {
+    "retriever_metrics": {
+      "Dense (BGE-M3)": {
+        "HitRate@5": 0.8824,
+        "MRR@5": 0.7549
+      },
+      "Hybrid (BGE-M3 + BM25)": {
+        "HitRate@5": 0.8824,
+        "MRR@5": 0.7843
+      },
+      "Hybrid + Rerank (Cross-Encoder)": {
+        "HitRate@5": 0.9412,
+        "MRR@5": 0.7745
+      }
+    },
+    "ood_rejection_rate": 0.6667,
+    "ood_details": [
+      {
+        "id": "Q18",
+        "question": "Qual è la ricetta tradizionale della pasta alla carbonara romana?",
+        "max_ce_score": -6.6439,
+        "rejected": true
+      },
+      {
+        "id": "Q19",
+        "question": "Chi ha vinto il campionato italiano di Serie A nella stagione 2024-2025?",
+        "max_ce_score": -1.7366,
+        "rejected": false
+      },
+      {
+        "id": "Q20",
+        "question": "Quali sono i sintomi principali e il protocollo farmacologico dell'influenza stagionale?",
+        "max_ce_score": -5.1193,
+        "rejected": true
+      }
+    ],
+    "per_question": [
+      {
+        "id": "Q01",
+        "category": "fattuale",
+        "question": "Qual è la differenza tra RAG-Sequence e RAG-Token nel paper originale di Lewis et al.?",
+        "expected": [
+          "2005.11401_RAG_Lewis_2020.pdf"
+        ],
+        "top1_rerank_file": "2005.11401_RAG_Lewis_2020.pdf",
+        "max_ce_score": 3.4506,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q02",
+        "category": "fattuale",
+        "question": "Come funziona la dual-encoder architecture e la loss function di Dense Passage Retrieval (DPR)?",
+        "expected": [
+          "2004.04906_DPR_Karpukhin_2020.pdf"
+        ],
+        "top1_rerank_file": "2004.04906_DPR_Karpukhin_2020.pdf",
+        "max_ce_score": 4.3312,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q03",
+        "category": "fattuale",
+        "question": "Quali sono i tre paradigmi evolutivi del RAG descritti nella survey di Gao et al.?",
+        "expected": [
+          "2312.10997_RAG_Survey_Gao_2023.pdf"
+        ],
+        "top1_rerank_file": "2312.10997_RAG_Survey_Gao_2023.pdf",
+        "max_ce_score": 4.0522,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q04",
+        "category": "fattuale",
+        "question": "Quali sono i quattro reflection tokens introdotti da Self-RAG per controllare recupero e generazione?",
+        "expected": [
+          "2310.11511_SelfRAG_Asai_2023.pdf"
+        ],
+        "top1_rerank_file": "2310.11511_SelfRAG_Asai_2023.pdf",
+        "max_ce_score": 4.9945,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q05",
+        "category": "fattuale",
+        "question": "Quali sono le tre azioni correttive previste dal retrieval evaluator in CRAG (Corrective RAG)?",
+        "expected": [
+          "2401.15884_CRAG_Yan_2024.pdf"
+        ],
+        "top1_rerank_file": "2401.15884_CRAG_Yan_2024.pdf",
+        "max_ce_score": 7.374,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q06",
+        "category": "fattuale",
+        "question": "Come decide FLARE (Active RAG) quando attivare un nuovo recupero di documenti durante la generazione?",
+        "expected": [
+          "2305.14283_FLARE_Jiang_2023.pdf"
+        ],
+        "top1_rerank_file": "2401.15884_CRAG_Yan_2024.pdf",
+        "max_ce_score": 1.2613,
+        "hit_dense": 0.0,
+        "hit_hybrid": 0.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 0.25
+      },
+      {
+        "id": "Q07",
+        "category": "fattuale",
+        "question": "Cosa descrive il fenomeno 'Lost in the Middle' analizzato da Liu et al.?",
+        "expected": [
+          "2310.06825_LostInTheMiddle_Liu_2023.pdf"
+        ],
+        "top1_rerank_file": "2305.14283_FLARE_Jiang_2023.pdf",
+        "max_ce_score": 1.1475,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 0.3333
+      },
+      {
+        "id": "Q08",
+        "category": "fattuale",
+        "question": "Quali modalità e componenti principali sono analizzati nella survey sul Multimodal RAG di Zhao et al.?",
+        "expected": [
+          "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf"
+        ],
+        "top1_rerank_file": "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf",
+        "max_ce_score": 7.1419,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q09",
+        "category": "sintesi",
+        "question": "Quali sono le principali differenze tra Self-RAG e CRAG nel modo in cui correggono un retrieval imperfetto?",
+        "expected": [
+          "2310.11511_SelfRAG_Asai_2023.pdf",
+          "2401.15884_CRAG_Yan_2024.pdf"
+        ],
+        "top1_rerank_file": "2401.15884_CRAG_Yan_2024.pdf",
+        "max_ce_score": 5.7933,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q10",
+        "category": "sintesi",
+        "question": "In che modo DPR e BM25 si completano nella ricerca ibrida secondo i paper su dense retrieval e RAG?",
+        "expected": [
+          "2004.04906_DPR_Karpukhin_2020.pdf",
+          "2312.10997_RAG_Survey_Gao_2023.pdf"
+        ],
+        "top1_rerank_file": "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf",
+        "max_ce_score": 3.8582,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 0.3333
+      },
+      {
+        "id": "Q11",
+        "category": "sintesi",
+        "question": "Come si confrontano RAG classico (Lewis et al.) e Active RAG (FLARE) nella gestione di testi lunghi multi-step?",
+        "expected": [
+          "2005.11401_RAG_Lewis_2020.pdf",
+          "2305.14283_FLARE_Jiang_2023.pdf"
+        ],
+        "top1_rerank_file": "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf",
+        "max_ce_score": -0.049,
+        "hit_dense": 0.0,
+        "hit_hybrid": 0.0,
+        "hit_rerank": 0.0,
+        "rr_rerank": 0.0
+      },
+      {
+        "id": "Q12",
+        "category": "sintesi",
+        "question": "Perché il fenomeno Lost in the Middle rende utile il re-ranking nei sistemi Advanced RAG?",
+        "expected": [
+          "2310.06825_LostInTheMiddle_Liu_2023.pdf",
+          "2312.10997_RAG_Survey_Gao_2023.pdf"
+        ],
+        "top1_rerank_file": "2312.10997_RAG_Survey_Gao_2023.pdf",
+        "max_ce_score": 5.0686,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q13",
+        "category": "sintesi",
+        "question": "Quali sfide specifiche emergono passando dal RAG testuale al RAG multimodale?",
+        "expected": [
+          "2312.10997_RAG_Survey_Gao_2023.pdf",
+          "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf"
+        ],
+        "top1_rerank_file": "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf",
+        "max_ce_score": 3.8316,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q14",
+        "category": "figure",
+        "question": "Cosa mostra la curva a U nei grafici sperimentali del paper Lost in the Middle al variare della posizione del documento rilevante?",
+        "expected": [
+          "2310.06825_LostInTheMiddle_Liu_2023.pdf"
+        ],
+        "top1_rerank_file": "2310.06825_LostInTheMiddle_Liu_2023.pdf",
+        "max_ce_score": -0.7826,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q15",
+        "category": "figure",
+        "question": "Quali fasi sono illustrate nel diagramma architetturale dell'overview di CRAG (Corrective RAG)?",
+        "expected": [
+          "2401.15884_CRAG_Yan_2024.pdf"
+        ],
+        "top1_rerank_file": "2402.19473_MultimodalRAG_Survey_Zhao_2024.pdf",
+        "max_ce_score": 2.4134,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 0.25
+      },
+      {
+        "id": "Q16",
+        "category": "figure",
+        "question": "Come viene rappresentato il flusso dei reflection tokens nella figura panoramica di Self-RAG?",
+        "expected": [
+          "2310.11511_SelfRAG_Asai_2023.pdf"
+        ],
+        "top1_rerank_file": "2310.11511_SelfRAG_Asai_2023.pdf",
+        "max_ce_score": 3.0279,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      },
+      {
+        "id": "Q17",
+        "category": "figure",
+        "question": "Cosa illustra la figura comparativa tra Naive RAG, Advanced RAG e Modular RAG nella survey di Gao et al.?",
+        "expected": [
+          "2312.10997_RAG_Survey_Gao_2023.pdf"
+        ],
+        "top1_rerank_file": "2312.10997_RAG_Survey_Gao_2023.pdf",
+        "max_ce_score": 8.3607,
+        "hit_dense": 1.0,
+        "hit_hybrid": 1.0,
+        "hit_rerank": 1.0,
+        "rr_rerank": 1.0
+      }
+    ]
+  },
+  "chunking_ablation": {
+    "384 tok / 64 ovl": {
+      "HitRate@5": 0.9412,
+      "MRR@5": 0.7745
+    },
+    "768 tok / 128 ovl": {
+      "HitRate@5": 0.8824,
+      "MRR@5": 0.7451
+    }
+  },
+  "clip_sample_hits": [
+    {
+      "figure_id": "2310.11511_p10_fig1",
+      "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "page_num": 10,
+      "clip_score": 0.2646
+    },
+    {
+      "figure_id": "2310.11511_p9_fig1",
+      "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "page_num": 9,
+      "clip_score": 0.2642
+    }
+  ],
+  "runtime_seconds": 2367.9
+}

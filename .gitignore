@@ -7,6 +7,7 @@ __pycache__/
 env/
 venv/
 .venv/
+.venv_rag/
 ENV/
 
 # Jupyter Notebooks
@@ -15,9 +16,11 @@ ENV/
 # Ambienti / Segreti
 .env
 
-# Vector stores / cache locali
+# Vector stores / PDF pesanti / cache locali
 chroma_db/
 faiss_index/
+data/pdf/
+data/figures/
 
 # OS
 .DS_Store
