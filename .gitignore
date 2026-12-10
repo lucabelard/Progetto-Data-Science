@@ -1,23 +1,24 @@
-# Dati grezzi pesanti scaricati da Kaggle (superano i 100 MB limite di GitHub)
-data/football/raw/
-Parte_2_Time_Series/data/raw/
-*.zip
-
-# File temporanei Python
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-.ipynb_checkpoints/
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
 
-# File ausiliari di compilazione LaTeX e PDF generati
-*.aux
-*.log
-*.out
-*.toc
-*.lof
-*.lot
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.pdf
+# Jupyter Notebooks
+.ipynb_checkpoints
 
+# Ambienti / Segreti
+.env
+
+# Vector stores / cache locali
+chroma_db/
+faiss_index/
+
+# OS
+.DS_Store
+Thumbs.db
