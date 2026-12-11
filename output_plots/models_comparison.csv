@@ -1,3 +1,5 @@
 Modello,Accuracy,Precision,Recall,F1-Score
-"FastText (Supervised, wordNgrams=2)",0.9021,0.8954,0.9114,0.9033
-Word2Vec + Conv1D-BiLSTM,0.8655,0.9139,0.8081,0.8578
+TextBlob (Lessicale),0.6871,0.6241,0.947,0.7523
+TF-IDF + Logistic Regression,0.8993,0.8892,0.913,0.901
+"FastText (wordNgrams=2, subword 3-6)",0.8833,0.8763,0.8937,0.8849
+Word2Vec + Conv1D-BiLSTM,0.9002,0.8746,0.9351,0.9039

@@ -1,0 +1,239 @@
+\relax 
+\providecommand \babel@aux [2]{\global \let \babel@toc \@gobbletwo }
+\@nameuse{bbl@beforestart}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{italian}{}
+\babel@aux{italian}{}
+\ttl@writefile{ptc}{\ttl@starttoc{part1@1}}
+\ttl@writefile{plf}{\ttl@starttoc{part1@1}}
+\ttl@writefile{plt}{\ttl@starttoc{part1@1}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Spotify tracks analysis: introduzione}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Obiettivi del progetto}{3}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Spotify tracks analysis: dataset}{5}{section.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Colonne del dataset e relativo formato dei dati.}}{6}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:colonne_dataset}{{1}{6}{Colonne del dataset e relativo formato dei dati}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}ETL}{7}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Analisi descrittiva}{8}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}Distribuzione dei generi musicali}{8}{subsubsection.2.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Distribuzione delle frequenze dei 15 generi musicali nel dataset post-ETL.}}{8}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:distribuzione_generi}{{1}{8}{Distribuzione delle frequenze dei 15 generi musicali nel dataset post-ETL}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}Distribuzione delle feature continue}{9}{subsubsection.2.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Distribuzione delle caratteristiche audio continue (istogrammi e curve di densità KDE).}}{9}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:audio_features_hist}{{2}{9}{Distribuzione delle caratteristiche audio continue (istogrammi e curve di densità KDE)}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}Distribuzione delle variabili discrete}{11}{subsubsection.2.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Distribuzione delle variabili discrete: Tonalità (\texttt  {key}), Modo (\texttt  {mode}) e Metro (\texttt  {time\_signature}).}}{11}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:discrete_features}{{3}{11}{Distribuzione delle variabili discrete: Tonalità (\texttt {key}), Modo (\texttt {mode}) e Metro (\texttt {time\_signature})}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.4}Matrice di correlazione}{12}{subsubsection.2.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Matrice di correlazione di Pearson tra le feature audio calcolata sul dataset prima del sampling.}}{12}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:matrice_corr_iniziale}{{4}{12}{Matrice di correlazione di Pearson tra le feature audio calcolata sul dataset prima del sampling}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Spotify tracks analysis: classificazione}{14}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Preprocessing del dataset}{14}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:standardizzazione}{{1}{14}{Preprocessing del dataset}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Oversampling con SMOTE e Undersampling}{14}{subsubsection.3.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.2}Dataset Finale}{15}{subsubsection.3.1.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Bilanciamento del Training Set: confronto della distribuzione delle classi pre vs post SMOTE e Undersampling.}}{15}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:distribuzione_sampling}{{5}{15}{Bilanciamento del Training Set: confronto della distribuzione delle classi pre vs post SMOTE e Undersampling}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Matrice di correlazione di Pearson verificata sul Training Set post-bilanciamento.}}{16}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:matrice_corr_post_sampling}{{6}{16}{Matrice di correlazione di Pearson verificata sul Training Set post-bilanciamento}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Processo di Classificazione}{17}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}Confronto Modelli di Machine Learning}{17}{subsubsection.3.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Confronto dell'accuratezza sul Test Set tra gli 8 modelli di Machine Learning testati.}}{18}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:confronto_baseline}{{7}{18}{Confronto dell'accuratezza sul Test Set tra gli 8 modelli di Machine Learning testati}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}Tuning degli Iperparametri}{18}{subsubsection.3.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.3}Ensemble Learning}{18}{subsubsection.3.2.3}\protected@file@percent }
+\newlabel{eq:soft_voting}{{2}{19}{Ensemble Learning}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Diagnostica e Commento ai Risultati}{20}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}Matrice di Confusione e Classification Report}{20}{subsubsection.3.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Matrice di confusione normalizzata ottenuta dal modello Ensemble finale sul Test Set.}}{20}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:confusion_matrix}{{8}{20}{Matrice di confusione normalizzata ottenuta dal modello Ensemble finale sul Test Set}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Heatmap del Classification Report: valori di Precision, Recall ed F1-Score per ciascun genere.}}{21}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:classification_report}{{9}{21}{Heatmap del Classification Report: valori di Precision, Recall ed F1-Score per ciascun genere}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}Curve ROC, Precision-Recall e Learning Curve}{22}{subsubsection.3.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Valutazione delle performance: Curve ROC One-vs-Rest e Curve Precision-Recall.}}{22}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:roc_pr_curves}{{10}{22}{Valutazione delle performance: Curve ROC One-vs-Rest e Curve Precision-Recall}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Learning Curve (Training vs Validation) calcolata al variare della numerosità del dataset.}}{23}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:learning_curve}{{11}{23}{Learning Curve (Training vs Validation) calcolata al variare della numerosità del dataset}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.3}Feature Importance}{24}{subsubsection.3.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Feature Importance: confronto dei contributi percentuali tra Random Forest e XGBoost.}}{24}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:feature_importance}{{12}{24}{Feature Importance: confronto dei contributi percentuali tra Random Forest e XGBoost}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Evoluzione del Modello: Classificazione Gerarchica e Modelli Specialisti}{25}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}Livello 1: Classificazione delle Macro-Famiglie}{25}{subsubsection.3.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Matrice di confusione normalizzata del Voting Classifier sulle 4 Macro-Famiglie (archivio \texttt  {figures\_contu/fig08\_confusion\_matrix\_macro.png}).}}{26}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:confusion_matrix_macro}{{13}{26}{Matrice di confusione normalizzata del Voting Classifier sulle 4 Macro-Famiglie (archivio \texttt {figures\_contu/fig08\_confusion\_matrix\_macro.png})}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Curve ROC One-vs-Rest per le 4 Macro-Famiglie, con un AUC medio globale pari a 0.98 (archivio \texttt  {figures\_contu/fig10\_roc\_curves\_macro.png}).}}{27}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:roc_macro}{{14}{27}{Curve ROC One-vs-Rest per le 4 Macro-Famiglie, con un AUC medio globale pari a 0.98 (archivio \texttt {figures\_contu/fig10\_roc\_curves\_macro.png})}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Importanza relativa delle feature per lo scenario a Macro-Generi calcolata da Random Forest e XGBoost (archivio \texttt  {figures\_contu/fig13\_feature\_importance\_macro.png}).}}{28}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:feature_importance_macro}{{15}{28}{Importanza relativa delle feature per lo scenario a Macro-Generi calcolata da Random Forest e XGBoost (archivio \texttt {figures\_contu/fig13\_feature\_importance\_macro.png})}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}Livello 2: Modelli Specialisti Intra-Famiglia}{29}{subsubsection.3.4.2}\protected@file@percent }
+\newlabel{fig:sp_bass_hard}{{16a}{29}{Specialista Bass/Hard (100\% di accuratezza)}{figure.caption.17}{}}
+\newlabel{sub@fig:sp_bass_hard}{{a}{29}{Specialista Bass/Hard (100\% di accuratezza)}{figure.caption.17}{}}
+\newlabel{fig:sp_electronic}{{16b}{29}{Specialista Electronic/Club (accuratezza $\ge 90\%$)}{figure.caption.17}{}}
+\newlabel{sub@fig:sp_electronic}{{b}{29}{Specialista Electronic/Club (accuratezza $\ge 90\%$)}{figure.caption.17}{}}
+\newlabel{fig:sp_pop_alt}{{16c}{29}{Specialista Pop/Alternative (Emo vs Pop)}{figure.caption.17}{}}
+\newlabel{sub@fig:sp_pop_alt}{{c}{29}{Specialista Pop/Alternative (Emo vs Pop)}{figure.caption.17}{}}
+\newlabel{fig:sp_urban_rap}{{16d}{29}{Specialista Urban/Rap (evidente overlap acustico)}{figure.caption.17}{}}
+\newlabel{sub@fig:sp_urban_rap}{{d}{29}{Specialista Urban/Rap (evidente overlap acustico)}{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Matrici di confusione dei 4 classificatori specialisti XGBoost di Livello 2 addestrati sulle singole macro-famiglie (file della suite \texttt  {figures\_contu}).}}{29}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:specialist_confusion_matrices}{{16}{29}{Matrici di confusione dei 4 classificatori specialisti XGBoost di Livello 2 addestrati sulle singole macro-famiglie (file della suite \texttt {figures\_contu})}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}Conclusione Diagnostica e Considerazioni sulla Natura delle Etichette}{31}{subsubsection.3.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Spotify tracks analysis: clustering}{33}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Fase di ETL per il clustering}{33}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.1}Operazioni preliminari e selezione delle feature}{33}{subsubsection.4.1.1}\protected@file@percent }
+\newlabel{eq:std_clustering}{{3}{35}{Operazioni preliminari e selezione delle feature}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.2}Riduzione di dimensionalità: PCA e t-SNE}{35}{subsubsection.4.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Principal Component Analysis (PCA) e Selezione delle Componenti:}{35}{subsubsection.4.1.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Quota di varianza spiegata individuale e cumulativa per ciascuna Componente Principale (PCA sulle 8 feature acustiche selezionate).}}{36}{table.caption.18}\protected@file@percent }
+\newlabel{tab:pca_variance}{{2}{36}{Quota di varianza spiegata individuale e cumulativa per ciascuna Componente Principale (PCA sulle 8 feature acustiche selezionate)}{table.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces PCA sulle 8 feature acustiche: Scree Plot della varianza spiegata individuale e cumulativa con soglia obiettivo del 70\%.}}{36}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:pca_scree}{{17}{36}{PCA sulle 8 feature acustiche: Scree Plot della varianza spiegata individuale e cumulativa con soglia obiettivo del 70\%}{figure.caption.19}{}}
+\newlabel{eq:pca_linear_comb}{{4}{37}{Principal Component Analysis (PCA) e Selezione delle Componenti:}{equation.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Matrice dei Loadings (pesi lineari) delle prime 4 Componenti Principali rispetto alle 8 feature acustiche standardizzate.}}{37}{table.caption.20}\protected@file@percent }
+\newlabel{tab:pca_loadings}{{3}{37}{Matrice dei Loadings (pesi lineari) delle prime 4 Componenti Principali rispetto alle 8 feature acustiche standardizzate}{table.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{t-SNE (t-Distributed Stochastic Neighbor Embedding):}{39}{table.caption.20}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Mappa 2D generata tramite t-SNE sulle feature acustiche, colorata retrospettivamente per genere Spotify originale.}}{39}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:tsne_overview}{{18}{39}{Mappa 2D generata tramite t-SNE sulle feature acustiche, colorata retrospettivamente per genere Spotify originale}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}K-Means nello Spazio PCA}{40}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:wcss}{{5}{40}{K-Means nello Spazio PCA}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Applicazione dell'algoritmo, Elbow Method e Coefficiente di Silhouette}{40}{subsubsection.4.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Selezione del parametro $k$ per K-Means nello spazio PCA (4 PC): curva WCSS (a sinistra) e Coefficiente di Silhouette medio (a destra).}}{40}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:kmeans_elbow}{{19}{40}{Selezione del parametro $k$ per K-Means nello spazio PCA (4 PC): curva WCSS (a sinistra) e Coefficiente di Silhouette medio (a destra)}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}Analisi dei risultati ottenuti e proiezioni spaziali}{41}{subsubsection.4.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Distribuzione numerica e percentuale dei brani nei 5 cluster K-Means (campione di analisi e intero catalogo deduplicato).}}{41}{table.caption.23}\protected@file@percent }
+\newlabel{tab:kmeans_counts}{{4}{41}{Distribuzione numerica e percentuale dei brani nei 5 cluster K-Means (campione di analisi e intero catalogo deduplicato)}{table.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Partizionamento K-Means ($k=5$) visualizzato nel piano lineare PCA ($\text  {PC}_1$ vs $\text  {PC}_2$ con centroidi) e sulla mappa non lineare t-SNE 2D.}}{41}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:kmeans_tsne}{{20}{41}{Partizionamento K-Means ($k=5$) visualizzato nel piano lineare PCA ($\text {PC}_1$ vs $\text {PC}_2$ con centroidi) e sulla mappa non lineare t-SNE 2D}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}Profiling acustico dei Cluster e Mood Playlists}{43}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Medie delle feature per i cluster K-Means. Le annotazioni riportano le medie originali; il colore è riscalato per colonna.}}{43}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:kmeans_profile_heatmap}{{21}{43}{Medie delle feature per i cluster K-Means. Le annotazioni riportano le medie originali; il colore è riscalato per colonna}{figure.caption.25}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces Radar chart delle medie normalizzate delle 8 feature usate nel clustering K-Means.}}{44}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:kmeans_profile_radar}{{22}{44}{Radar chart delle medie normalizzate delle 8 feature usate nel clustering K-Means}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.4}Valutazione della Silhouette per K-Means}{46}{subsubsection.4.2.4}\protected@file@percent }
+\newlabel{eq:silhouette}{{6}{46}{Valutazione della Silhouette per K-Means}{equation.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {23}{\ignorespaces Profilo dei coefficienti di Silhouette per ciascun cluster K-Means ($k=5$) calcolato nello spazio PCA a 4 componenti.}}{46}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:kmeans_silhouette}{{23}{46}{Profilo dei coefficienti di Silhouette per ciascun cluster K-Means ($k=5$) calcolato nello spazio PCA a 4 componenti}{figure.caption.27}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.5}Evoluzione probabilistica di K-Means: Gaussian Mixture Model}{47}{subsubsection.4.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {24}{\ignorespaces Mappa GMM nello spazio PCA 2D con ellissi di covarianza ($1\sigma $ continua, $2\sigma $ tratteggiata) ed evidenziazione dei 409 brani ponte cross-mood (a sinistra), affiancata dalla graduatoria dei corridoi ibridi più frequenti tra le componenti GMM 0--4 (a destra).}}{47}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:gmm_soft}{{24}{47}{Mappa GMM nello spazio PCA 2D con ellissi di covarianza ($1\sigma $ continua, $2\sigma $ tratteggiata) ed evidenziazione dei 409 brani ponte cross-mood (a sinistra), affiancata dalla graduatoria dei corridoi ibridi più frequenti tra le componenti GMM 0--4 (a destra)}{figure.caption.28}{}}
+\newlabel{eq:radviz_simplex}{{7}{48}{Evoluzione probabilistica di K-Means: Gaussian Mixture Model}{equation.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces Pentagono Baricentrico dei Mood (RadViz Simplex Plot) con vertici ordinati per continuità acustica: i brani puri si concentrano ai vertici, mentre l'87,8\% delle tracce ponte si distribuisce lungo i lati esterni di transizione.}}{48}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:gmm_radviz}{{25}{48}{Pentagono Baricentrico dei Mood (RadViz Simplex Plot) con vertici ordinati per continuità acustica: i brani puri si concentrano ai vertici, mentre l'87,8\% delle tracce ponte si distribuisce lungo i lati esterni di transizione}{figure.caption.29}{}}
+\@writefile{toc}{\contentsline {paragraph}{Identificazione dei Brani Ponte (Cross-Mood Bridge Tracks) ed Esempi Concreti:}{48}{figure.caption.29}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Sintesi descrittiva delle componenti GMM sul campione di 6.000 brani. I generi sono riportati solo come interpretazione a posteriori.}}{49}{table.caption.30}\protected@file@percent }
+\newlabel{tab:gmm_profile}{{5}{49}{Sintesi descrittiva delle componenti GMM sul campione di 6.000 brani. I generi sono riportati solo come interpretazione a posteriori}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}DBSCAN nello Spazio PCA}{51}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Scelta dei parametri e tuning nello spazio PCA}{51}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {26}{\ignorespaces Curva ordinata delle distanze dal 5° vicino più prossimo ($k$-NN) nello spazio PCA a 4 componenti, con ginocchio ottimale in $\epsilon = 0,60$.}}{51}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:dbscan_knn}{{26}{51}{Curva ordinata delle distanze dal 5° vicino più prossimo ($k$-NN) nello spazio PCA a 4 componenti, con ginocchio ottimale in $\epsilon = 0,60$}{figure.caption.31}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {27}{\ignorespaces Griglia di tuning iperparametrica DBSCAN nello spazio PCA 4D: Numero di cluster identificati (a sinistra) e Silhouette Score dei punti assegnati (a destra).}}{52}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:dbscan_grid}{{27}{52}{Griglia di tuning iperparametrica DBSCAN nello spazio PCA 4D: Numero di cluster identificati (a sinistra) e Silhouette Score dei punti assegnati (a destra)}{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Analisi dei risultati ottenuti e interpretazione topologica}{53}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {28}{\ignorespaces Clusterizzazione DBSCAN ($\epsilon =0,60, \texttt  {min\_samples}=5$) nello spazio PCA 2D (a sinistra) e t-SNE 2D (a destra), con evidenziazione dei 462 punti noise.}}{53}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:dbscan_tsne}{{28}{53}{Clusterizzazione DBSCAN ($\epsilon =0,60, \texttt {min\_samples}=5$) nello spazio PCA 2D (a sinistra) e t-SNE 2D (a destra), con evidenziazione dei 462 punti noise}{figure.caption.33}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}Diagnostica del Rumore: la Rivalutazione Musicale dei Brani Periferici}{54}{subsubsection.4.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {29}{\ignorespaces Raincloud Plot diagnostico per la separazione tra Core denso e Rumore DBSCAN sulle tre feature più discriminanti (\texttt  {acousticness}, \texttt  {energy} e \texttt  {speechiness}): densità non parametrica (Half-Violin KDE), mediana e IQR (Boxplot) e nuvola di punti reali jitterati (Rain).}}{54}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:dbscan_noise}{{29}{54}{Raincloud Plot diagnostico per la separazione tra Core denso e Rumore DBSCAN sulle tre feature più discriminanti (\texttt {acousticness}, \texttt {energy} e \texttt {speechiness}): densità non parametrica (Half-Violin KDE), mediana e IQR (Boxplot) e nuvola di punti reali jitterati (Rain)}{figure.caption.34}{}}
+\@writefile{toc}{\contentsline {paragraph}{La Prova Empirica: il Rumore che non è Rumore.}{55}{figure.caption.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.4}Evoluzione di DBSCAN: HDBSCAN e affiliazioni dei brani periferici}{56}{subsubsection.4.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {30}{\ignorespaces A sinistra: i 10 micro-cluster densi HDBSCAN in primo piano rispetto allo sfondo periferico (4.847 brani noise). A destra: i 462 brani noise DBSCAN colorati per affiliazione GMM massima nella proiezione PCA 2D.}}{56}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:hdbscan_soft}{{30}{56}{A sinistra: i 10 micro-cluster densi HDBSCAN in primo piano rispetto allo sfondo periferico (4.847 brani noise). A destra: i 462 brani noise DBSCAN colorati per affiliazione GMM massima nella proiezione PCA 2D}{figure.caption.35}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Business case finale e conclusioni della Parte 1}{58}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Sintesi dei risultati metodologici}{58}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Ricadute applicative e scenari di business}{59}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Sviluppi futuri}{59}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Elenco delle figure}{60}{section*.36}\protected@file@percent }
+\ttl@writefile{plf}{\ttl@stoptoc{part1@1}}
+\@writefile{toc}{\contentsline {section}{Elenco delle tabelle}{61}{section*.37}\protected@file@percent }
+\ttl@writefile{plt}{\ttl@stoptoc{part1@1}}
+\ttl@writefile{ptc}{\ttl@stoptoc{part1@1}}
+\ttl@writefile{ptc}{\ttl@starttoc{part2@1}}
+\ttl@writefile{plf}{\ttl@starttoc{part2@1}}
+\ttl@writefile{plt}{\ttl@starttoc{part2@1}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Analisi delle serie storiche sul mercato calcistico: introduzione e dataset}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Struttura del dataset relazionale di Transfermarkt}{2}{subsection.1.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Riepilogo delle cinque tabelle del dataset di Transfermarkt utilizzate nella pipeline.}}{2}{table.caption.38}\protected@file@percent }
+\newlabel{tab:tabelle_transfermarkt}{{1}{2}{Riepilogo delle cinque tabelle del dataset di Transfermarkt utilizzate nella pipeline}{table.caption.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Processo di ETL e ricostruzione storica mensile}{3}{subsection.1.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Complementarità stagionale tra la frequenza mensile degli aggiornamenti di valutazione e il volume delle operazioni di calciomercato nei cinque maggiori campionati europei.}}{3}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:etl_complementarita}{{1}{3}{Complementarità stagionale tra la frequenza mensile degli aggiornamenti di valutazione e il volume delle operazioni di calciomercato nei cinque maggiori campionati europei}{figure.caption.39}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces Ricostruzione storica mensile del valore di mercato e del club di appartenenza nello script \texttt  {01\_etl\_transfermarkt.py}.}}{4}{figure.caption.40}\protected@file@percent }
+\newlabel{lst:etl_ricostruzione}{{1}{4}{Ricostruzione storica mensile del valore di mercato e del club di appartenenza nello script \texttt {01\_etl\_transfermarkt.py}}{figure.caption.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Confronto tra aggregazione statica e ricostruzione storica dinamica per la Serie A e andamento complessivo della serie storica principale post-ETL sui 180 mesi di osservazione.}}{5}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:etl_confronto}{{2}{5}{Confronto tra aggregazione statica e ricostruzione storica dinamica per la Serie A e andamento complessivo della serie storica principale post-ETL sui 180 mesi di osservazione}{figure.caption.41}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Variabili principali del dataset mensile elaborato \texttt  {market\_monthly.csv} (180 osservazioni).}}{6}{table.caption.42}\protected@file@percent }
+\newlabel{tab:schema_market_monthly}{{2}{6}{Variabili principali del dataset mensile elaborato \texttt {market\_monthly.csv} (180 osservazioni)}{table.caption.42}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Analisi esplorativa della serie storica e dinamica degli shock di mercato}{7}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Confronto tra i cinque campionati europei e divario strutturale}{7}{subsection.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Evoluzione storica del valore di mercato delle rose nei cinque maggiori campionati europei tra giugno 2011 e maggio 2026.}}{7}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:eda_valore_campionati}{{3}{7}{Evoluzione storica del valore di mercato delle rose nei cinque maggiori campionati europei tra giugno 2011 e maggio 2026}{figure.caption.43}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Valore di mercato delle rose (in miliardi di euro) e variazioni percentuali nei cinque campionati europei nelle date chiave.}}{8}{table.caption.44}\protected@file@percent }
+\newlabel{tab:confronto_leghe_shock}{{3}{8}{Valore di mercato delle rose (in miliardi di euro) e variazioni percentuali nei cinque campionati europei nelle date chiave}{table.caption.44}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Ripartizione percentuale delle quote di mercato tra le cinque leghe europee sul totale Top-5 (2011--2026).}}{8}{figure.caption.45}\protected@file@percent }
+\newlabel{fig:eda_quote_mercato}{{4}{8}{Ripartizione percentuale delle quote di mercato tra le cinque leghe europee sul totale Top-5 (2011--2026)}{figure.caption.45}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}I tre grandi shock storici del mercato}{9}{subsection.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Shock 1: accelerazione del trend di crescita dopo il trasferimento di Neymar nell'agosto 2017.}}{9}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:eda_shock_neymar}{{5}{9}{Shock 1: accelerazione del trend di crescita dopo il trasferimento di Neymar nell'agosto 2017}{figure.caption.46}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Shock 2: crollo pandemico da COVID-19 nell'aprile 2020 ($-18,17\%$) e tempi di recupero.}}{10}{figure.caption.47}\protected@file@percent }
+\newlabel{fig:eda_shock_covid}{{6}{10}{Shock 2: crollo pandemico da COVID-19 nell'aprile 2020 ($-18,17\%$) e tempi di recupero}{figure.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Shock 3: espansione 2023--2026, nuovo massimo storico e crescita del valore medio per calciatore.}}{10}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:eda_shock_boom}{{7}{10}{Shock 3: espansione 2023--2026, nuovo massimo storico e crescita del valore medio per calciatore}{figure.caption.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Variazioni percentuali mensili e individuazione degli outlier}{10}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Serie storica delle variazioni percentuali mensili con fasce di confidenza $\pm 2\sigma $ e mesi outlier.}}{11}{figure.caption.49}\protected@file@percent }
+\newlabel{fig:eda_change_pct}{{8}{11}{Serie storica delle variazioni percentuali mensili con fasce di confidenza $\pm 2\sigma $ e mesi outlier}{figure.caption.49}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Distribuzione di densità (KDE) e istogramma delle variazioni percentuali mensili per i Top-5 campionati e la Serie A.}}{11}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:eda_distribuzione_kde}{{9}{11}{Distribuzione di densità (KDE) e istogramma delle variazioni percentuali mensili per i Top-5 campionati e la Serie A}{figure.caption.50}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Relazione tra valore delle rose e spese nel calciomercato}{12}{subsection.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Confronto tra le spese mensili nelle sessioni di calciomercato e la crescita del valore delle rose (2011--2026).}}{12}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:eda_spese_impulsi}{{10}{12}{Confronto tra le spese mensili nelle sessioni di calciomercato e la crescita del valore delle rose (2011--2026)}{figure.caption.51}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Matrice di correlazione di Pearson tra il valore delle rose e le metriche di spesa del calciomercato.}}{13}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:eda_matrice_corr}{{11}{13}{Matrice di correlazione di Pearson tra il valore delle rose e le metriche di spesa del calciomercato}{figure.caption.52}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Decomposizione stagionale, test di stazionarietà e autocorrelazione}{14}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Decomposizione STL della serie storica}{14}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:decomposizione_stl}{{8}{14}{Decomposizione STL della serie storica}{equation.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Decomposizione STL della serie storica del valore delle rose Top-5 con periodo stagionale $s = 12$ mesi.}}{15}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:stl_decomposizione}{{12}{15}{Decomposizione STL della serie storica del valore delle rose Top-5 con periodo stagionale $s = 12$ mesi}{figure.caption.53}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Profilo stagionale medio mensile del valore delle rose nei dodici mesi dell'anno.}}{16}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:stl_profilo_mensile}{{13}{16}{Profilo stagionale medio mensile del valore delle rose nei dodici mesi dell'anno}{figure.caption.54}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Test di stazionarietà e differenziazione della serie}{16}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:differenziazione_prima}{{9}{16}{Test di stazionarietà e differenziazione della serie}{equation.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Risultati dei test di stazionarietà ADF e KPSS sulla serie originale ($d=0$) e differenziata ($d=1$).}}{17}{table.caption.55}\protected@file@percent }
+\newlabel{tab:test_stazionarieta}{{4}{17}{Risultati dei test di stazionarietà ADF e KPSS sulla serie originale ($d=0$) e differenziata ($d=1$)}{table.caption.55}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Confronto tra la serie originale in livelli (non stazionaria, $d=0$) e la serie differenziata prima $\Delta Y_t$ (stazionaria attorno a zero, $d=1$).}}{18}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:stazionarieta_differenziazione}{{14}{18}{Confronto tra la serie originale in livelli (non stazionaria, $d=0$) e la serie differenziata prima $\Delta Y_t$ (stazionaria attorno a zero, $d=1$)}{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Analisi delle autocorrelazioni ACF e PACF}{18}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Grafici di autocorrelazione (ACF) e autocorrelazione parziale (PACF) sulla serie differenziata $\Delta Y_t$ fino a 36 mesi di ritardo.}}{19}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:acf_pacf}{{15}{19}{Grafici di autocorrelazione (ACF) e autocorrelazione parziale (PACF) sulla serie differenziata $\Delta Y_t$ fino a 36 mesi di ritardo}{figure.caption.57}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Modellazione predittiva, focus sulla Serie A e conclusioni}{20}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Divisione temporale Training/Test e metriche di errore}{20}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Divisione cronologica della serie storica tra training set (144 mesi, giugno 2011 -- maggio 2023) e test set (36 mesi, giugno 2023 -- maggio 2026).}}{20}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:split_train_test}{{16}{20}{Divisione cronologica della serie storica tra training set (144 mesi, giugno 2011 -- maggio 2023) e test set (36 mesi, giugno 2023 -- maggio 2026)}{figure.caption.58}{}}
+\newlabel{eq:metriche_errore}{{10}{21}{Divisione temporale Training/Test e metriche di errore}{equation.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}I cinque modelli in gara e protocollo di previsione}{21}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:modello_sarimax}{{11}{21}{I cinque modelli in gara e protocollo di previsione}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Confronto dei risultati sul Test Set}{22}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Confronto multi-step sul test set (giugno 2023 -- maggio 2026) tra i valori reali e le previsioni dei cinque modelli, con fascia analitica di confidenza al 95\% per SARIMAX.}}{22}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:confronto_previsioni}{{17}{22}{Confronto multi-step sul test set (giugno 2023 -- maggio 2026) tra i valori reali e le previsioni dei cinque modelli, con fascia analitica di confidenza al 95\% per SARIMAX}{figure.caption.59}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Diagnostica dei residui del modello SARIMAX}{22}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Confronto degli errori di previsione multi-step sul test set (36 mesi, 2023--2026) e dei criteri AIC/BIC per i cinque modelli sul mercato Top-5.}}{23}{table.caption.60}\protected@file@percent }
+\newlabel{tab:confronto_modelli_top5}{{5}{23}{Confronto degli errori di previsione multi-step sul test set (36 mesi, 2023--2026) e dei criteri AIC/BIC per i cinque modelli sul mercato Top-5}{table.caption.60}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Confronto grafico degli errori RMSE (in miliardi di euro) e MAPE (\%) sul test set tra i cinque modelli.}}{23}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:metriche_errore}{{18}{23}{Confronto grafico degli errori RMSE (in miliardi di euro) e MAPE (\%) sul test set tra i cinque modelli}{figure.caption.61}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Focus previsionale sulla Serie A}{23}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Andamento nel tempo dei residui standardizzati del modello SARIMAX e confronto della loro distribuzione con la curva normale $\mathcal  {N}(0, 1)$.}}{24}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:diagnostica_residui}{{19}{24}{Andamento nel tempo dei residui standardizzati del modello SARIMAX e confronto della loro distribuzione con la curva normale $\mathcal {N}(0, 1)$}{figure.caption.62}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Diagramma Q-Q Plot e funzione di autocorrelazione (ACF) dei residui del modello SARIMAX.}}{24}{figure.caption.63}\protected@file@percent }
+\newlabel{fig:qqplot_acf_residui}{{20}{24}{Diagramma Q-Q Plot e funzione di autocorrelazione (ACF) dei residui del modello SARIMAX}{figure.caption.63}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Risultati del test di Ljung-Box sui residui del modello SARIMAX a 6, 12 e 24 mesi.}}{24}{table.caption.64}\protected@file@percent }
+\newlabel{tab:ljung_box_residui}{{6}{24}{Risultati del test di Ljung-Box sui residui del modello SARIMAX a 6, 12 e 24 mesi}{table.caption.64}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Focus Serie A (\texttt  {IT1}): serie storica e previsione multi-step del modello SARIMAX sul triennio di test 2023--2026.}}{25}{figure.caption.65}\protected@file@percent }
+\newlabel{fig:focus_serie_a}{{21}{25}{Focus Serie A (\texttt {IT1}): serie storica e previsione multi-step del modello SARIMAX sul triennio di test 2023--2026}{figure.caption.65}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Conclusioni}{25}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Elenco delle figure}{26}{section*.66}\protected@file@percent }
+\ttl@writefile{plf}{\ttl@stoptoc{part2@1}}
+\@writefile{toc}{\contentsline {section}{Elenco delle tabelle}{27}{section*.67}\protected@file@percent }
+\ttl@writefile{plt}{\ttl@stoptoc{part2@1}}
+\ttl@writefile{ptc}{\ttl@stoptoc{part2@1}}
+\ttl@finishall
+\gdef \@abspage@last{91}

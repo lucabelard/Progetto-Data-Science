@@ -212,130 +212,250 @@
   },
   "textblob": {
     "positive": {
-      "polarity_mean": 0.1846,
-      "subjectivity_mean": 0.5285
+      "polarity_mean": 0.1949,
+      "polarity_median": 0.1858,
+      "subjectivity_mean": 0.5329
     },
     "negative": {
-      "polarity_mean": -0.0046,
-      "subjectivity_mean": 0.5246
+      "polarity_mean": 0.0118,
+      "polarity_median": 0.0197,
+      "subjectivity_mean": 0.5321
     }
   },
   "word2vec_sanity_check": {
     "movie": [
       [
         "film",
-        0.8998
+        0.8707
       ],
       [
         "atleast",
-        0.8311
+        0.8111
       ],
       [
-        "gymkata",
-        0.8292
+        "flick",
+        0.7728
       ],
       [
-        "therefor",
-        0.8264
+        "dcom",
+        0.7623
       ],
       [
-        "noroi",
-        0.8257
+        "zipperface",
+        0.7569
       ]
     ],
     "boring": [
       [
         "dull",
-        0.8937
+        0.8704
+      ],
+      [
+        "pointless",
+        0.7963
       ],
       [
         "uneventful",
-        0.8468
+        0.791
       ],
       [
-        "uninspiring",
-        0.8253
+        "tedious",
+        0.7795
       ],
       [
-        "snooze",
-        0.8241
-      ],
-      [
-        "uninteresting",
-        0.8227
+        "irredeemably",
+        0.7735
       ]
     ],
     "masterpiece": [
       [
-        "kurosawa",
-        0.7728
+        "classic",
+        0.705
       ],
       [
-        "classic",
-        0.757
+        "filmgoers",
+        0.6739
+      ],
+      [
+        "kurosawa",
+        0.6732
+      ],
+      [
+        "hayao",
+        0.6723
       ],
       [
         "masterwork",
-        0.7569
-      ],
-      [
-        "suspiria",
-        0.7509
-      ],
-      [
-        "oldboy",
-        0.7341
+        0.6708
       ]
     ]
   },
   "models": [
     {
-      "Modello": "FastText (Supervised, wordNgrams=2)",
-      "Accuracy": 0.9021,
-      "Precision": 0.8954,
-      "Recall": 0.9114,
-      "F1-Score": 0.9033
+      "Modello": "TextBlob (Lessicale)",
+      "Accuracy": 0.6871,
+      "Precision": 0.6241,
+      "Recall": 0.947,
+      "F1-Score": 0.7523
+    },
+    {
+      "Modello": "TF-IDF + Logistic Regression",
+      "Accuracy": 0.8993,
+      "Precision": 0.8892,
+      "Recall": 0.913,
+      "F1-Score": 0.901
+    },
+    {
+      "Modello": "FastText (wordNgrams=2, subword 3-6)",
+      "Accuracy": 0.8833,
+      "Precision": 0.8763,
+      "Recall": 0.8937,
+      "F1-Score": 0.8849
     },
     {
       "Modello": "Word2Vec + Conv1D-BiLSTM",
-      "Accuracy": 0.8655,
-      "Precision": 0.9139,
-      "Recall": 0.8081,
-      "F1-Score": 0.8578
+      "Accuracy": 0.9002,
+      "Precision": 0.8746,
+      "Recall": 0.9351,
+      "F1-Score": 0.9039
     }
   ],
-  "best_model": "FastText (Supervised, wordNgrams=2)",
-  "dl_epochs_trained": 3,
+  "best_model": "Word2Vec + Conv1D-BiLSTM",
+  "timings_seconds": {
+    "tfidf_logreg": 43.5,
+    "fasttext": 262.2,
+    "word2vec": 184.7,
+    "conv1d_bilstm": 10339.2
+  },
+  "w2v_coverage_pct": 100.0,
+  "w2v_hits": 19998,
+  "w2v_vocab_size": 19999,
+  "confusion_matrices": {
+    "fasttext": [
+      [
+        4312,
+        628
+      ],
+      [
+        529,
+        4448
+      ]
+    ],
+    "conv1d_bilstm": [
+      [
+        4273,
+        667
+      ],
+      [
+        323,
+        4654
+      ]
+    ]
+  },
+  "dl_epochs_trained": 12,
+  "dl_best_epoch": 10,
+  "dl_history": {
+    "loss": [
+      0.4607,
+      0.3656,
+      0.336,
+      0.3234,
+      0.3071,
+      0.2816,
+      0.2737,
+      0.2668,
+      0.2555,
+      0.2498,
+      0.2406,
+      0.2418
+    ],
+    "accuracy": [
+      0.7837,
+      0.843,
+      0.8583,
+      0.8655,
+      0.8717,
+      0.8822,
+      0.8894,
+      0.8901,
+      0.8962,
+      0.8987,
+      0.9032,
+      0.9021
+    ],
+    "val_loss": [
+      0.3451,
+      0.306,
+      0.2862,
+      0.2936,
+      0.297,
+      0.2627,
+      0.2755,
+      0.2696,
+      0.2544,
+      0.2519,
+      0.2541,
+      0.2577
+    ],
+    "val_accuracy": [
+      0.8474,
+      0.8753,
+      0.8839,
+      0.8827,
+      0.8721,
+      0.8881,
+      0.8855,
+      0.8874,
+      0.8921,
+      0.8933,
+      0.8904,
+      0.8936
+    ],
+    "lr": [
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.0005,
+      0.0005,
+      0.0005,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003
+    ]
+  },
   "error_analysis": [
     {
       "rank": 1,
-      "true_label": "positive",
-      "pred_label": "negative",
-      "prob_positive": -0.0,
-      "original_review": "This movie has everything that makes a bad movie worth watching - sloppy editing, little to no continuity, insane dialog, bad (you might even say non-existent) acting, pointless story lines, shots that go on FAR too long...and it's perfect for MST3K-style riffing, not to mention the \"Corpse Eaters Drinking Game\": Scribble on forms...take a shot - Sign your name...take a shot - Catch a bad Foley edit...take many, many shots.<br /><br />The only re",
-      "cleaned_review": "movie everything make bad movie worth watching sloppy editing little no continuity insane dialog bad might even say non existent acting pointless story line shot go far long perfect mst style riffing not mention corpse eater drinking game scribble form take shot sign name take shot catch bad foley edit take many many shot reason not rate higher not"
+      "true_label": "negative",
+      "pred_label": "positive",
+      "prob_positive": 0.9989,
+      "original_review": "This is a pretty simplistic romance. Girl finds boy, girl loves boy, girl loses boy, girl finds boy. Colleen Moore is the outstanding ingredient in this recipe, delivering a wonderfully varied dramatic/romantic performance, well deserving of an Oscar nom. Equally fine are the aerial combat special effects.<br /><br />Moore plays a French girl whose mother has turned over their field to a British aerial squadron during WWI. She is the \"daughter of",
+      "cleaned_review": "pretty simplistic romance girl find boy girl love boy girl loses boy girl find boy colleen moore outstanding ingredient recipe delivering wonderfully varied dramatic romantic performance well deserving oscar nom equally fine aerial combat special effect moore play french girl whose mother turned field british aerial squadron wwi daughter regiment l"
     },
     {
       "rank": 2,
       "true_label": "positive",
       "pred_label": "negative",
-      "prob_positive": -0.0,
-      "original_review": "The movie was a big Car Commercial. :-)<br /><br />But who cares? I went to the theater to view the Shelby Cobra, Angelina & Cage.<br /><br />So I guess it was a good movie. *bg*<br /><br />",
-      "cleaned_review": "movie big car commercial care went theater view shelby cobra angelina cage guess good movie bg"
+      "prob_positive": 0.0044,
+      "original_review": "This movie is stuffed full of stock Horror movie goodies: chained lunatics, pre-meditated murder, a mad (vaguely lesbian) female scientist with an even madder father who wears a mask because of his horrible disfigurement, poisoning, spooky castles, werewolves (male and female), adultery, slain lovers, Tibetan mystics, the half-man/half-plant victim of some unnamed experiment, grave robbing, mind control, walled up bodies, a car crash on a lonely ",
+      "cleaned_review": "movie stuffed full stock horror movie goody chained lunatic pre meditated murder mad vaguely lesbian female scientist even madder father wear mask horrible disfigurement poisoning spooky castle werewolf male female adultery slain lover tibetan mystic half man half plant victim unnamed experiment grave robbing mind control walled body car crash lone"
     },
     {
       "rank": 3,
-      "true_label": "negative",
-      "pred_label": "positive",
-      "prob_positive": 1.0,
-      "original_review": "This film has the language, the style and the attitude down ... plus greats rides from Occy (a world champ) and the great Jerry Lopez. John Philbin as Turtle has the surf pidgin down, and the surfing scenes are still the best ever. A true classic that can be seen many times. Nia Peeples is a babe, and Laird Hamilton shows the early stuff that has made him the world's number one extreme surfer.",
-      "cleaned_review": "film language style attitude plus great ride occy world champ great jerry lopez john philbin turtle surf pidgin surfing scene still best ever true classic seen many time nia peeples babe laird hamilton show early stuff made world number one extreme surfer"
+      "true_label": "positive",
+      "pred_label": "negative",
+      "prob_positive": 0.0045,
+      "original_review": "This movie has everything that makes a bad movie worth watching - sloppy editing, little to no continuity, insane dialog, bad (you might even say non-existent) acting, pointless story lines, shots that go on FAR too long...and it's perfect for MST3K-style riffing, not to mention the \"Corpse Eaters Drinking Game\": Scribble on forms...take a shot - Sign your name...take a shot - Catch a bad Foley edit...take many, many shots.<br /><br />The only re",
+      "cleaned_review": "movie everything make bad movie worth watching sloppy editing little no continuity insane dialog bad might even say non existent acting pointless story line shot go far long perfect mst style riffing not mention corpse eater drinking game scribble form take shot sign name take shot catch bad foley edit take many many shot reason not rate higher not"
     },
     {
       "rank": 4,
       "true_label": "negative",
       "pred_label": "positive",
-      "prob_positive": 1.0,
+      "prob_positive": 0.9951,
       "original_review": "I really liked this quirky movie. The characters are not the bland beautiful people that show up in so many movies and on TV. It has a realistic edge, with a captivating story line. The main title sequence alone makes this movie fun to watch.",
       "cleaned_review": "really liked quirky movie character not bland beautiful people show many movie tv realistic edge captivating story line main title sequence alone make movie fun watch"
     },
@@ -343,10 +463,10 @@
       "rank": 5,
       "true_label": "negative",
       "pred_label": "positive",
-      "prob_positive": 1.0,
-      "original_review": "Everything this film tried to do is done better - and superbly in \"Run Lola Run\". The Red Haired Hip Cutie, the critical deadline(s), The Lover in jeopardy, and the \"Crime Pays-Sometimes\" message. BUT, unlike \"Lola\", it just isn't believable or well put together. It is a labored knock off that might have worked for me if I had seen it before \"Lola\" - but it pales in comparison. Yes! The Falling Beetle was nice! But that was about the only surpris",
-      "cleaned_review": "everything film tried done better superbly run lola run red haired hip cutie critical deadline lover jeopardy crime pay sometimes message unlike lola not believable well put together labored knock might worked seen lola pale comparison yes falling beetle nice surprise film favor see real mccoy real hip red head run lola run"
+      "prob_positive": 0.995,
+      "original_review": "This has to be one of the all time greatest horror movies. Charles Band made the best movie of 96' in this little seen gem. Highly realistic and , incredibly stylised- with a visual flair David Fincher would envy, its not hard to see why Band went on to make such classics as 'Killjoy 2: Deliverance From Evil', 'The Regina Pierce Affair', 'Virgins of Sherwood Forest', and 'Timegate: Tales of the Saddle Tramps'.<br /><br />With a highly sophisticat",
+      "cleaned_review": "one time greatest horror movie charles band made best movie little seen gem highly realistic incredibly stylised visual flair david fincher would envy not hard see band went make classic killjoy deliverance evil regina pierce affair virgin sherwood forest timegate tale saddle tramp highly sophisticated story tiny body large head control family weir"
     }
   ],
-  "total_runtime_seconds": 1269.2
+  "total_runtime_seconds": 11043.9
 }

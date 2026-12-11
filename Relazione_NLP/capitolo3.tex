@@ -8,7 +8,7 @@ I testi estratti dal web presentano molto rumore che può disperdere il vocabola
 
 \subsection{Pipeline di pulizia testuale (\texttt{clean\_text})}
 
-Abbiamo implementato una funzione modulare \texttt{clean\_text(text)} applicata in ordine rigoroso a tutte le 49.582 recensioni (tempo complessivo di elaborazione: 25,8 secondi, grazie anche al caching del lemmatizzatore):
+Abbiamo implementato una funzione modulare \texttt{clean\_text(text)} applicata in ordine rigoroso a tutte le 49.582 recensioni (grazie anche al caching del lemmatizzatore):
 \begin{enumerate}
     \item \textbf{Rimozione markup HTML:} parsing tramite \texttt{BeautifulSoup} (quando presenti tag \texttt{<...>}) e decodifica delle entità HTML (\texttt{html.unescape}), eliminando i frequentissimi \texttt{<br />}.
     \item \textbf{Rimozione di URL e menzioni:} eliminazione di eventuali link (\texttt{http\textbackslash S+|www\textbackslash S+}) e riferimenti \texttt{@utente}.
@@ -102,19 +102,21 @@ Dall'ispezione congiunta delle nuvole di parole e delle frequenze emergono tre i
 
 \subsection{Analisi lessicale non supervisionata con TextBlob}
 
-Prima di passare ai modelli addestrati sulle etichette IMDB, abbiamo valutato quanto un analizzatore lessicale pronto all'uso (\texttt{TextBlob}, basato su un dizionario statico di polarità) riesca a separare le due classi. Su un campione stratificato di \textbf{10.000 recensioni} (5.000 positive e 5.000 negative) abbiamo calcolato \texttt{polarity} (da $-1$ a $+1$) e \texttt{subjectivity} (da $0$ a $1$). I risultati sono riportati nella Figura \ref{fig:textblob}.
+Prima di passare ai modelli addestrati sulle etichette IMDB, abbiamo valutato quanto un analizzatore lessicale pronto all'uso (\texttt{TextBlob}, basato su un dizionario statico di polarità) riesca a separare le due classi. A differenza dei classificatori addestrati su \texttt{cleaned\_review}, \texttt{TextBlob} sfrutta regole di pattern che dipendono anche dalla punteggiatura (es.\ punti esclamativi), dalle maiuscole e dai modificatori sintattici: per questo motivo gli abbiamo passato il testo naturale ripulito \textbf{esclusivamente dai tag HTML e dagli URL} (\texttt{strip\_html\_for\_textblob}), evitando di degradarne il dizionario con la lemmatizzazione o la rimozione delle \textit{stop words}.
+
+Su un campione stratificato di \textbf{10.000 recensioni} (5.000 positive e 5.000 negative) abbiamo calcolato \texttt{polarity} (da $-1$ a $+1$) e \texttt{subjectivity} (da $0$ a $1$). I risultati sono riportati nella Figura \ref{fig:textblob}.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=0.96\textwidth]{06_textblob_polarity_subjectivity.png}
-    \caption{Analisi TextBlob su campione stratificato ($N = 10.000$): relazione tra polarità e soggettività (sinistra) e confronto della polarità rispetto alle etichette reali IMDB (destra).}
+    \caption{Analisi TextBlob su testo naturale privo di HTML (campione stratificato $N = 10.000$): relazione tra polarità e soggettività (sinistra) e confronto della polarità rispetto alle etichette reali IMDB (destra).}
     \label{fig:textblob}
 \end{figure}
 
 I numeri sintetici confermano sia l'utilità esplorativa sia i limiti strutturali di un approccio puramente lessicale:
 \begin{itemize}
-    \item \textbf{Polarità media:} \textbf{$+0{,}1846$} per le recensioni positive contro \textbf{$-0{,}0046$} per quelle negative. La separazione tra le due distribuzioni è netta in media, ma il boxplot di destra mostra una fascia di sovrapposizione ampia attorno allo zero: molte recensioni negative usano comunque parole con polarità positiva (sarcasmo, citazioni di altri film, complimenti a singoli attori) che ingannano un dizionario statico.
-    \item \textbf{Soggettività media:} quasi identica nelle due classi (\textbf{$0{,}5285$} positive, \textbf{$0{,}5246$} negative), dato del tutto atteso perché sia chi elogia sia chi stronca un film esprime opinioni personali con un grado analogo di soggettività.
+    \item \textbf{Polarità media e mediana:} \textbf{$+0{,}1949$} (mediana $+0{,}1858$) per le recensioni positive contro \textbf{$+0{,}0118$} (mediana $+0{,}0197$) per quelle negative. La separazione media tra le due classi è evidente, ma la distribuzione delle recensioni negative resta centrata leggermente sopra lo zero: molte recensioni negative contengono comunque aggettivi positivi (sarcasmo, citazioni di altri film, apprezzamenti parziali) che portano la media lessicale sopra la soglia nulla.
+    \item \textbf{Soggettività media:} pressoché identica nelle due classi (\textbf{$0{,}5329$} positive, \textbf{$0{,}5321$} negative), dato del tutto atteso perché sia chi elogia sia chi stronca un film esprime giudizi personali con un grado analogo di soggettività.
 \end{itemize}
 
-Questo risultato motiva direttamente il passaggio a modelli supervisionati addestrati sul dominio cinematografico specifico.
+Nella sezione successiva valuteremo quantitativamente \texttt{TextBlob} anche come \textit{baseline} di classificazione sull'intero Test Set, dimostrando numericamente il salto prestazionale introdotto dai modelli supervisionati.

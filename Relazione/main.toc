@@ -1,0 +1,58 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {section}{\numberline {1}Spotify tracks analysis: Introduzione}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Obiettivi del progetto}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Spotify tracks analysis: Dataset}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}ETL}{7}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Analisi descrittiva}{8}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Distribuzione dei generi musicali}{8}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Distribuzione delle feature continue}{9}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Distribuzione delle variabili discrete}{11}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Matrice di correlazione}{12}{subsubsection.2.2.4}%
+\contentsline {section}{\numberline {3}Spotify tracks analysis: Classificazione}{14}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Preprocessing del Dataset}{14}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Oversampling con SMOTE e Undersampling}{14}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Dataset Finale}{15}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}Processo di Classificazione}{17}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Confronto Modelli di Machine Learning}{17}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Tuning degli Iperparametri}{18}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Ensemble Learning}{18}{subsubsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.3}Diagnostica e Commento ai Risultati}{20}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Matrice di Confusione e Classification Report}{20}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Curve ROC, Precision-Recall e Learning Curve}{22}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Feature Importance}{24}{subsubsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.4}Evoluzione del Modello: Classificazione Gerarchica e Modelli Specialisti}{25}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Livello 1: Classificazione delle Macro-Famiglie}{25}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Livello 2: Modelli Specialisti Intra-Famiglia}{29}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Conclusione Diagnostica e Considerazioni sulla Natura delle Etichette}{31}{subsubsection.3.4.3}%
+\contentsline {section}{\numberline {4}Spotify tracks analysis: Clustering}{32}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Fase di ETL per il clustering}{32}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Operazioni preliminari e selezione delle feature}{32}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Riduzione di dimensionalità: PCA e t-SNE}{34}{subsubsection.4.1.2}%
+\contentsline {paragraph}{Principal Component Analysis (PCA) e Selezione delle Componenti:}{34}{subsubsection.4.1.2}%
+\contentsline {paragraph}{t-SNE (t-Distributed Stochastic Neighbor Embedding):}{37}{table.caption.20}%
+\contentsline {subsection}{\numberline {4.2}K-Means nello Spazio PCA}{38}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Applicazione dell'algoritmo, Elbow Method e Coefficiente di Silhouette}{38}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Analisi dei risultati ottenuti e proiezioni spaziali}{39}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Profiling acustico dei Cluster e Mood Playlists}{40}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Valutazione della Silhouette per K-Means}{42}{subsubsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.3}DBSCAN nello Spazio PCA}{43}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Scelta dei parametri e tuning nello spazio PCA}{43}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Analisi dei risultati ottenuti e interpretazione topologica}{45}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Diagnostica del Rumore}{46}{subsubsection.4.3.3}%
+\contentsline {section}{\numberline {5}Business Case finale e Conclusioni della Parte I}{47}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Sintesi dei Risultati Metodologici}{47}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Ricadute Applicative e Scenari di Business}{48}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Sviluppi Futuri}{48}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Analisi delle serie storiche sul mercato calcistico: introduzione e dataset}{50}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Struttura del dataset relazionale di Transfermarkt}{51}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Processo di estrazione, trasformazione e caricamento per la serie storica}{53}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Analisi esplorativa della serie storica e dinamica degli shock di mercato}{59}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Evoluzione comparata dei cinque campionati europei e divario strutturale}{59}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Anatomia dei tre shock storici: inflazione del 2017, crollo COVID-19 e ciclo post-2023}{61}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Analisi delle variazioni percentuali mensili, volatilità e identificazione degli outlier}{64}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Relazione dinamica tra valore delle rose e spese nelle sessioni di calciomercato}{66}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Decomposizione stagionale, stazionarieta e analisi delle autocorrelazioni}{69}{section.8}%
+\contentsline {section}{\numberline {9}Modellazione predittiva, diagnostica dei residui e conclusioni finali}{70}{section.9}%
+\contentsline {section}{Elenco delle figure}{71}{section.9}%
+\contentsline {section}{Elenco delle tabelle}{72}{section.9}%

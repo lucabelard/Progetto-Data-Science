@@ -1,0 +1,14 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Colonne del dataset e relativo formato dei dati.}}{6}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Quota di varianza spiegata individuale e cumulativa per ciascuna Componente Principale (PCA sulle 8 feature acustiche selezionate).}}{36}{table.caption.18}%
+\contentsline {table}{\numberline {3}{\ignorespaces Matrice dei Loadings (pesi lineari) delle prime 4 Componenti Principali rispetto alle 8 feature acustiche standardizzate.}}{37}{table.caption.20}%
+\contentsline {table}{\numberline {4}{\ignorespaces Distribuzione numerica e percentuale dei brani nei 5 cluster K-Means (campione di analisi e intero catalogo deduplicato).}}{41}{table.caption.23}%
+\contentsline {table}{\numberline {5}{\ignorespaces Sintesi descrittiva delle componenti GMM sul campione di 6.000 brani. I generi sono riportati solo come interpretazione a posteriori.}}{48}{table.caption.29}%
+\contentsline {table}{\numberline {1}{\ignorespaces Riepilogo delle tabelle relazionali del dataset di Transfermarkt utilizzate nella pipeline.}}{4}{table.caption.35}%
+\contentsline {table}{\numberline {2}{\ignorespaces Struttura delle variabili principali contenute nel dataset mensile elaborato \texttt {market\_monthly.csv}.}}{9}{table.caption.39}%
+\contentsline {table}{\numberline {3}{\ignorespaces Confronto del valore di mercato delle rose (in miliardi di euro) e delle variazioni percentuali nei cinque campionati europei attraverso le date chiave della serie storica.}}{12}{table.caption.41}%
+\contentsline {table}{\numberline {4}{\ignorespaces Risultati formali dei test di stazionarietà Augmented Dickey-Fuller (ADF) e KPSS sulla serie in livelli e sulla serie differenziata prima.}}{25}{table.caption.52}%
+\contentsline {table}{\numberline {5}{\ignorespaces Confronto quantitativo delle metriche di errore sul set di verifica (36 mesi, giugno 2023 -- maggio 2026) e dei criteri informativi per i cinque modelli applicati al mercato europeo Top-5.}}{33}{table.caption.57}%
+\contentsline {table}{\numberline {6}{\ignorespaces Risultati del test portmanteau di Ljung-Box sui residui del modello SARIMAX ai ritardi di 6, 12 e 24 mesi.}}{36}{table.caption.61}%
+\contentsfinish 

@@ -1,0 +1,13 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Distribuzione delle classi target nel dataset IMDB dopo la rimozione dei 418 duplicati ($N = 49.582$).}}{4}{figure.caption.10}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Distribuzione della lunghezza in parole delle recensioni (istogramma con curva KDE a sinistra e boxplot senza outlier estremi a destra) con indicazione della soglia \texttt {maxlen = 250}.}}{5}{figure.caption.13}%
+\contentsline {figure}{\numberline {3}{\ignorespaces WordCloud generale costruita sulle frequenze dell'intero corpus IMDB pulito.}}{8}{figure.caption.45}%
+\contentsline {figure}{\numberline {4}{\ignorespaces WordCloud comparative affiancate: recensioni positive (sinistra, palette blu-verde) e recensioni negative (destra, palette rosso-arancio).}}{8}{figure.caption.46}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Le 20 parole più frequenti nelle recensioni positive (sinistra) e negative (destra).}}{9}{figure.caption.47}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Analisi TextBlob su testo naturale privo di HTML (campione stratificato $N = 10.000$): relazione tra polarità e soggettività (sinistra) e confronto della polarità rispetto alle etichette reali IMDB (destra).}}{10}{figure.caption.49}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Matrice di confusione ottenuta da FastText (\texttt {wordNgrams=2}, \texttt {minn=3}, \texttt {maxn=6}) sul Test Set ($N = 9.917$).}}{13}{figure.caption.78}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Curve di apprendimento (Training vs Validation Loss e Accuracy su 12 epoche) della rete Word2Vec + Conv1D-BiLSTM regolarizzata.}}{16}{figure.caption.102}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Matrice di confusione ottenuta dalla rete Word2Vec + Conv1D-BiLSTM regolarizzata sul Test Set ($N = 9.917$).}}{17}{figure.caption.103}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Confronto grafico delle quattro metriche di valutazione sul Test Set tra approccio lessicale, classificatore classico, FastText con sottoparole e rete neurale Conv1D-BiLSTM.}}{18}{figure.caption.107}%
+\contentsfinish 

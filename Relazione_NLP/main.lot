@@ -1,0 +1,9 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Struttura delle colonne del dataset \texttt {IMDB Dataset.csv}.}}{3}{table.caption.8}%
+\contentsline {table}{\numberline {2}{\ignorespaces Statistiche descrittive della lunghezza delle recensioni (in caratteri e parole grezze) suddivise per classe.}}{5}{table.caption.12}%
+\contentsline {table}{\numberline {3}{\ignorespaces Confronto affiancato tra testo originale e testo pulito su tre recensioni reali del dataset.}}{7}{table.caption.43}%
+\contentsline {table}{\numberline {4}{\ignorespaces Sanity check su Word2Vec (Skip-gram, \texttt {min\_count=5}, 10 epoche): top 5 parole più simili per similarità del coseno.}}{14}{table.caption.81}%
+\contentsline {table}{\numberline {5}{\ignorespaces Confronto finale delle prestazioni sul Test Set ($N = 9.917$) tra i quattro paradigmi NLP analizzati.}}{18}{table.caption.106}%
+\contentsline {table}{\numberline {6}{\ignorespaces Sintesi dei cinque errori a più alta confidenza commessi dal modello migliore (\texttt {Word2Vec + Conv1D-BiLSTM}) sul Test Set.}}{20}{table.caption.112}%
+\contentsfinish 

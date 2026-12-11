@@ -6,73 +6,73 @@
 
 \subsection{Confronto quantitativo sul Test Set}
 
-La Tabella \ref{tab:models_comparison} e il grafico raggruppato in Figura \ref{fig:models_comparison} mettono a confronto diretto i due approcci valutati sullo stesso Test Set stratificato di 9.917 recensioni.
+La Tabella \ref{tab:models_comparison} e il grafico raggruppato in Figura \ref{fig:models_comparison} mettono a confronto diretto tutti e quattro i paradigmi valutati sullo stesso Test Set stratificato di 9.917 recensioni: dall'approccio puramente lessicale (\texttt{TextBlob}) al classificatore discriminativo classico (\texttt{TF-IDF + Logistic Regression}), fino ai due modelli basati su embedding densi (\texttt{FastText} con sottoparole e \texttt{Word2Vec + Conv1D-BiLSTM} regolarizzata).
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Confronto finale delle prestazioni sul Test Set ($N = 9.917$) tra FastText e Word2Vec + Conv1D-BiLSTM.}
+\caption{Confronto finale delle prestazioni sul Test Set ($N = 9.917$) tra i quattro paradigmi NLP analizzati.}
 \label{tab:models_comparison}
 \vspace{0.15cm}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.2cm} *{4}{>{\centering\arraybackslash}X}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.5cm} *{4}{>{\centering\arraybackslash}X}}
 \toprule
 \textbf{Modello} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
 \midrule
-\textbf{FastText (Supervised, \texttt{wordNgrams=2})} & \textbf{0,9021} & 0,8954 & \textbf{0,9114} & \textbf{0,9033} \\
-Word2Vec + Conv1D-BiLSTM & 0,8655 & \textbf{0,9139} & 0,8081 & 0,8578 \\
+TextBlob (Lessicale, non supervisionato) & 0,6871 & 0,6241 & \textbf{0,9470} & 0,7523 \\
+TF-IDF (1--2 gram) + Logistic Regression & 0,8993 & \textbf{0,8892} & 0,9130 & 0,9010 \\
+FastText (\texttt{wordNgrams=2}, subword 3--6) & 0,8833 & 0,8763 & 0,8937 & 0,8849 \\
+\textbf{Word2Vec + Conv1D-BiLSTM (regolarizzata)} & \textbf{0,9002} & 0,8746 & 0,9351 & \textbf{0,9039} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.86\textwidth]{10_models_comparison.png}
-    \caption{Confronto grafico delle quattro metriche di valutazione sul Test Set tra FastText e Word2Vec + Conv1D-BiLSTM.}
+    \includegraphics[width=0.94\textwidth]{10_models_comparison.png}
+    \caption{Confronto grafico delle quattro metriche di valutazione sul Test Set tra approccio lessicale, classificatore classico, FastText con sottoparole e rete neurale Conv1D-BiLSTM.}
     \label{fig:models_comparison}
 \end{figure}
 
-Il risultato è netto e metodologicamente istruttivo: \textbf{FastText supera la rete Conv1D-BiLSTM di $+3{,}66$ punti percentuali in Accuracy e $+4{,}55$ punti in F1-Score}, impiegando inoltre una frazione minima del tempo di calcolo (pochi secondi contro circa 18 minuti su CPU per la rete ricorrente). Le ragioni di questo divario sono tre:
+Il confronto tra i quattro paradigmi offre indicazioni metodologiche molto chiare:
 \begin{enumerate}
-    \item \textbf{Copertura completa del documento:} FastText legge l'intera recensione senza troncamento, mentre la rete neurale tronca a 250 token (perdendo talvolta il giudizio conclusivo nelle recensioni molto lunghe, che nel dataset superano le 450 parole nel 10\% dei casi).
-    \item \textbf{Potenza dei bigrammi su un lessico preservato:} aver mantenuto negazioni come \texttt{not}, \texttt{no} e \texttt{never} permette a FastText con \texttt{wordNgrams=2} di apprendere pesi diretti per centinaia di espressioni ad alta polarità (\textit{not good}, \textit{not worth}, \textit{no plot}) senza doverle ricostruire attraverso stati ricorrenti complessi.
-    \item \textbf{Rapporto parametri/dati:} con $\sim 39.600$ esempi di addestramento, una rete BiLSTM con embedding addestrabile da 2 milioni di parametri tende a sovradattare già dopo 2--3 epoche (da cui l'intervento rapido dell'\texttt{EarlyStopping}), mentre la formulazione lineare regolarizzata di FastText generalizza con minore varianza.
+    \item \textbf{Dall'approccio lessicale ai modelli supervisionati ($+21{,}3$ punti):} \texttt{TextBlob} ($68{,}71\%$ di Accuracy, F1 = $0{,}7523$) mostra chiaramente il limite dei dizionari statici su recensioni complesse; tutti i modelli addestrati sul dominio IMDB superano agevolmente l'88\%, dimostrando quanto sia decisivo apprendere i pesi specifici del dominio cinematografico.
+    \item \textbf{Primato della rete Word2Vec + Conv1D-BiLSTM regolarizzata ($90{,}02\%$, F1 = $0{,}9039$):} congelare gli embedding Word2Vec (\texttt{trainable=False}), introdurre \texttt{SpatialDropout1D} e \texttt{MaxPooling1D}, sostituire lo stato finale ricorrente con \texttt{GlobalMaxPooling1D} e modulare il learning rate con \texttt{ReduceLROnPlateau} ha trasformato la rete profonda nel \textbf{modello più performante in assoluto}, capace di combinare la semantica distribuita di Word2Vec con il contesto bidirezionale delle frasi senza andare in overfitting.
+    \item \textbf{Trade-off tra accuratezza e costo computazionale:} la \textit{baseline} classica \texttt{TF-IDF + Logistic Regression} ottiene prestazioni quasi identiche alla rete profonda ($89{,}93\%$ di Accuracy, F1 = $0{,}9010$, miglior Precision = $0{,}8892$) impiegando appena 43,5 secondi su CPU (contro tempi nell'ordine delle decine di minuti per l'addestramento ricorrente su CPU), mentre \texttt{FastText} con bigrammi e sottoparole ($88{,}33\%$, F1 = $0{,}8849$) offre la copertura nativa dei termini OOV a fronte di una leggera maggiore varianza dovuta alle collisioni di hashing delle sottoparole su un corpus già lemmatizzato.
 \end{enumerate}
-
-La rete Conv1D-BiLSTM mantiene comunque il primato in \textbf{Precision sulla classe positiva} ($0{,}9139$ contro $0{,}8954$), risultando più prudente quando etichetta una recensione come positiva, al prezzo però di una Recall sensibilmente inferiore ($0{,}8081$).
 
 \subsection{Error Analysis qualitativa}
 
-Per capire dove si ferma anche il modello migliore (FastText, $90{,}21\%$), abbiamo estratto dal Test Set i cinque casi con la massima confidenza di errore. L'analisi manuale di queste recensioni (riassunta in Tabella \ref{tab:error_analysis}) rivela tre fenomeni ricorrenti dell'NLP reale:
+Per comprendere i limiti residui del modello migliore (\texttt{Word2Vec + Conv1D-BiLSTM}, $90{,}02\%$), abbiamo estratto dal Test Set i cinque casi con la massima confidenza di errore. L'ispezione manuale di queste recensioni (Tabella \ref{tab:error_analysis}) mette in luce quattro fenomeni tipici dell'NLP applicato a recensioni reali:
 
 \begin{table}[!htbp]
 \centering
 \footnotesize
-\caption{Sintesi dei cinque errori a più alta confidenza commessi da FastText sul Test Set.}
+\caption{Sintesi dei cinque errori a più alta confidenza commessi dal modello migliore (\texttt{Word2Vec + Conv1D-BiLSTM}) sul Test Set.}
 \label{tab:error_analysis}
 \vspace{0.15cm}
 \begin{tabularx}{\textwidth}{c c c X}
 \toprule
 \textbf{\#} & \textbf{Reale} & \textbf{Pred.} & \textbf{Estratto della recensione e causa principale dell'errore} \\
 \midrule
-1 & Pos & Neg & \textit{``This movie has everything that makes a bad movie worth watching - sloppy editing, little to no continuity, insane dialog, bad acting, pointless story lines... perfect for MST3K-style riffing.''} \textbf{Ironia / cult ``so-bad-it's-good''}: il lessico è quasi interamente negativo, ma l'autore premia il film proprio perché divertente nel suo essere trash. \\
+1 & Neg & Pos & \textit{``This is a pretty simplistic romance... Colleen Moore is the outstanding ingredient in this recipe, delivering a wonderfully varied dramatic/romantic performance, well deserving of an Oscar nom. Equally fine are the aerial combat special effects.''} \textbf{Elogi iniziali / troncamento o label noise:} la prima parte (entro i 250 token) contiene quasi solo elogi entusiastici (\textit{outstanding}, \textit{wonderfully}, \textit{Oscar nom}, \textit{fine}), portando il modello a stimare $P(\text{pos}) = 0{,}9989$. \\
 \midrule
-2 & Pos & Neg & \textit{``The movie was a big Car Commercial. :-) But who cares? I went to the theater to view the Shelby Cobra, Angelina \& Cage. So I guess it was a good movie.''} \textbf{Recensione brevissima e ironica}: il tono sarcastico e l'emoticon (rimossa nella pulizia) rendono ambiguo il giudizio finale. \\
+2 & Pos & Neg & \textit{``This movie is stuffed full of stock Horror movie goodies: chained lunatics, pre-meditated murder, a mad female scientist... horrible disfigurement, poisoning, spooky castles, werewolves... grave robbing, mind control...''} \textbf{Bias lessicale del genere horror:} la recensione è positiva, ma descrive con entusiasmo la trama elencando decine di termini intrinsecamente cupi (\textit{murder}, \textit{mad}, \textit{horrible}, \textit{poisoning}, \textit{slain}) che spingono la rete verso la classe negativa ($P(\text{pos}) = 0{,}0044$). \\
 \midrule
-3 & Neg & Pos & \textit{``This film has the language, the style and the attitude down... surfing scenes are still the best ever. A true classic that can be seen many times.''} \textbf{Label noise del dataset}: il testo è un elogio incondizionato ma è etichettato come negativo nell'archivio IMDB originale. \\
+3 & Pos & Neg & \textit{``This movie has everything that makes a bad movie worth watching - sloppy editing, little to no continuity, insane dialog, bad acting, pointless story lines... perfect for MST3K-style riffing.''} \textbf{Ironia / cult ``so-bad-it's-good'':} il lessico è quasi interamente negativo (\textit{sloppy}, \textit{bad}, \textit{pointless}), ma l'autore premia il film proprio perché esilarante nel suo essere trash ($P(\text{pos}) = 0{,}0045$). \\
 \midrule
-4 & Neg & Pos & \textit{``I really liked this quirky movie... It has a realistic edge, with a captivating story line. The main title sequence alone makes this movie fun to watch.''} \textbf{Label noise del dataset}: anche in questo caso la recensione è chiaramente positiva e la predizione del modello è semanticamente più coerente dell'etichetta grezza. \\
+4 & Neg & Pos & \textit{``I really liked this quirky movie. The characters are not the bland beautiful people that show up in so many movies and on TV. It has a realistic edge, with a captivating story line. The main title sequence alone makes this movie fun to watch.''} \textbf{Label noise del dataset:} il testo è un elogio integrale ed esplicito ma risulta etichettato come negativo nell'archivio IMDB originale; la predizione del modello ($P(\text{pos}) = 0{,}9951$) è semanticamente più coerente dell'etichetta grezza. \\
 \midrule
-5 & Neg & Pos & \textit{``Everything this film tried to do is done better - and superbly in 'Run Lola Run'... Yes! The Falling Beetle was nice! But that was about the only surprise...''} \textbf{Confronto con un altro film}: i termini positivi (\textit{better}, \textit{superbly}, \textit{nice}) si riferiscono al film di paragone (\textit{Run Lola Run}) e non al film recensito. \\
+5 & Neg & Pos & \textit{``This has to be one of the all time greatest horror movies. Charles Band made the best movie of 96' in this little seen gem. Highly realistic and incredibly stylised - with a visual flair David Fincher would envy...''} \textbf{Sarcasmo estremo (\textit{deadpan sarcasm}):} l'autore stronca un B-movie usando esclusivamente superlativi iperbolici (\textit{all time greatest}, \textit{best movie}, \textit{gem}, \textit{visual flair}), ingannando la rete ($P(\text{pos}) = 0{,}9950$). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Questa verifica qualitativa è particolarmente significativa: una parte del residuo $9{,}8\%$ di errore non è dovuta a limiti banali di addestramento, ma a sfumature pragmatiche profonde (ironia, riferimenti comparativi a opere terze) e persino a \textbf{errori di etichettatura intrinseci al dataset IMDB} (Errori \#3 e \#4).
+Questa verifica qualitativa è particolarmente istruttiva: una quota rilevante del residuo $10\%$ di errore non deriva da errori banali di addestramento, ma da sfumature pragmatiche profonde (sarcasmo iperbolico, estetica ``so-bad-it's-good'', sovrapposizione tra lessico di trama horror e negatività), oltre a veri casi di \textbf{rumore nelle etichette originali di IMDB} (Errore \#4).
 
 \subsection{Conclusioni e possibili sviluppi}
 
-Il progetto ha dimostrato operativamente l'importanza di una pipeline NLP curata in ogni fase: la deduplicazione preventiva ha eliminato 418 potenziali fonti di \textit{data leakage}, l'analisi delle lunghezze ha guidato in modo oggettivo il dimensionamento della rete, e la preservazione delle negazioni si è rivelata decisiva per la qualità dei classificatori.
+Il progetto ha dimostrato operativamente l'importanza di una pipeline NLP rigorosa in ogni passaggio: la deduplicazione preventiva ha eliminato 418 potenziali fonti di \textit{data leakage}, l'analisi delle lunghezze ha guidato il dimensionamento delle sequenze, la preservazione delle negazioni si è confermata determinante per tutti i modelli supervisionati, e l'applicazione di \texttt{TextBlob} su testo naturale ha permesso di quantificare oggettivamente il limite degli approcci lessicali statici ($68{,}71\%$).
 
-Sul piano modellistico, il confronto ha mostrato che \textbf{un modello leggero ma ben calibrato come FastText con bigrammi ($90{,}21\%$ di Accuracy, F1 = $0{,}9033$) può battere nettamente un'architettura neurale più pesante (Word2Vec + Conv1D-BiLSTM, $86{,}55\%$)} quando si dispone di alcune decine di migliaia di documenti lunghi e risorse di calcolo su CPU.
+Sul piano modellistico, l'esperimento evidenzia due risultati complementari: da un lato una \textbf{rete neurale ben regolarizzata (\texttt{Word2Vec + Conv1D-BiLSTM} con embedding congelato e \texttt{GlobalMaxPooling1D})} raggiunge le prestazioni migliori sul Test Set (\textbf{90,02\% di Accuracy, F1 = 0,9039}) con curve di apprendimento completamente prive di overfitting; dall'altro, una \textbf{\textit{baseline} lineare classica come \texttt{TF-IDF + Logistic Regression} ($89{,}93\%$, F1 = $0{,}9010$)} si dimostra straordinariamente competitiva offrendo il miglior compromesso tra qualità predittiva e rapidità di esecuzione su CPU, mentre \texttt{FastText} con sottoparole ($88{,}33\%$) aggiunge la robustezza strutturale sui termini OOV.
 
-Come sviluppi futuri, per colmare il margine residuo legato al sarcasmo e ai confronti tra film (dove l'ordine e la dipendenza sintattica tra proposizioni diventano determinanti), il passo naturale consiste nel fine-tuning di modelli \textbf{Transformer pre-addestrati} (come \textit{DistilBERT} o \textit{RoBERTa}), capaci di modulare la rappresentazione di ogni parola in base all'intero contesto della frase tramite meccanismi di \textit{self-attention}.
+Come sviluppi futuri, per colmare il margine residuo legato al sarcasmo iperbolico, al bias di genere e al troncamento delle recensioni molto lunghe, il passo naturale consiste nel fine-tuning di modelli \textbf{Transformer pre-addestrati} (come \textit{DistilBERT} o \textit{RoBERTa}), capaci di modulare dinamicamente la rappresentazione di ciascuna parola in funzione dell'intero contesto tramite meccanismi di \textit{self-attention}.

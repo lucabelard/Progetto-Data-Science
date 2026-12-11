@@ -20,10 +20,10 @@ Notebook completo (compatibile con **Google Colab** e **Jupyter**) per l'analisi
 1. **Caricamento ed EDA** (bilanciamento classi, pulizia duplicati, distribuzione lunghezza recensioni).
 2. **Pre-processing Avanzato del Testo** (HTML, URL/menzioni, contrazioni inglesi, lowercasing, normalizzazione caratteri ripetuti, rimozione punteggiatura/numeri, stopwords con preservazione delle negazioni, lemmatizzazione).
 3. **Analisi Lessicale e Visiva** (WordCloud generale e comparative, Top 20 parole per classe, polarità e soggettività con TextBlob).
-4. **Train/Test Split Stratificato (80/20)**.
-5. **Approccio 1 — FastText Supervisionato** (`wordNgrams=2`, valutazione e matrice di confusione).
-6. **Approccio 2 — Word2Vec (Skip-gram) + Rete Neurale Conv1D-BiLSTM** (embedding matrix, EarlyStopping, curve di apprendimento, valutazione).
-7. **Confronto Finale dei Modelli e Error Analysis**."""
+4. **Train/Test Split Stratificato (80/20) e Baseline** (TextBlob lessicale su testo naturale + TF-IDF & Logistic Regression).
+5. **Approccio 1 — FastText Supervisionato** (`wordNgrams=2`, subword n-grams `minn=3, maxn=6`, valutazione e matrice di confusione).
+6. **Approccio 2 — Word2Vec (Skip-gram, `min_count=5`, 10 epoche) + Rete Neurale Conv1D-BiLSTM regolarizzata** (embedding congelato, `SpatialDropout1D`, `MaxPooling1D`, `GlobalMaxPooling1D`, `ReduceLROnPlateau` + `EarlyStopping`, curve di apprendimento, valutazione).
+7. **Confronto Finale dei 4 Paradigmi e Error Analysis**."""
     ),
     nbf.v4.new_code_cell(
         """# Decommentare in ambiente Google Colab per installare le dipendenze mancanti:
@@ -62,6 +62,8 @@ from textblob import TextBlob
 
 import fasttext
 from gensim.models import Word2Vec
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -69,12 +71,24 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
 
 import tensorflow as tf
 tf.random.set_seed(SEED)
-from tensorflow.keras.callbacks import EarlyStopping
-from tensorflow.keras.layers import Bidirectional, Conv1D, Dense, Dropout, Embedding, LSTM
+from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
+from tensorflow.keras.layers import (
+    Bidirectional,
+    Conv1D,
+    Dense,
+    Dropout,
+    Embedding,
+    GlobalMaxPooling1D,
+    LSTM,
+    MaxPooling1D,
+    SpatialDropout1D,
+)
 from tensorflow.keras.models import Sequential
+from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 from tensorflow.keras.preprocessing.text import Tokenizer
 
@@ -214,6 +228,15 @@ def _lemmatize(tok: str) -> str:
         _lemma_cache[tok] = res
     return res
 
+def strip_html_for_textblob(text: str) -> str:
+    if not isinstance(text, str):
+        return ""
+    if "<" in text and ">" in text:
+        text = BeautifulSoup(text, "html.parser").get_text(separator=" ")
+    text = html.unescape(HTML_TAG_RE.sub(" ", text))
+    text = URL_RE.sub(" ", text)
+    return MULTISPACE_RE.sub(" ", text).strip()
+
 def clean_text(text: str) -> str:
     if not isinstance(text, str):
         return ""
@@ -271,24 +294,28 @@ save_and_show("04_wordcloud_comparative.png")
 pos_df = pd.DataFrame(pos_tokens.most_common(20), columns=["word", "count"]).iloc[::-1]
 neg_df = pd.DataFrame(neg_tokens.most_common(20), columns=["word", "count"]).iloc[::-1]
 
+max_freq = max(int(pos_df["count"].max()), int(neg_df["count"].max())) * 1.08
 fig, axes = plt.subplots(1, 2, figsize=(15, 7))
 axes[0].barh(pos_df["word"], pos_df["count"], color="#2ecc71", edgecolor="#1e8449")
+axes[0].set_xlim(0, max_freq)
 axes[0].set_title("Top 20 Parole — Recensioni Positive")
 axes[0].set_xlabel("Frequenza")
 axes[1].barh(neg_df["word"], neg_df["count"], color="#e74c3c", edgecolor="#922b21")
+axes[1].set_xlim(0, max_freq)
 axes[1].set_title("Top 20 Parole — Recensioni Negative")
 axes[1].set_xlabel("Frequenza")
 save_and_show("05_top20_words_per_class.png")"""
     ),
     nbf.v4.new_code_cell(
-        """# Analisi Lessicale con TextBlob su campione stratificato (10.000 recensioni)
+        """# Analisi Lessicale con TextBlob su testo naturale senza HTML (campione stratificato 10.000 recensioni)
 tb_sample = (
     df.groupby("sentiment", group_keys=False)
     .apply(lambda g: g.sample(n=min(5000, len(g)), random_state=SEED))
     .reset_index(drop=True)
 )
-tb_sample["polarity"] = [TextBlob(t).sentiment.polarity for t in tb_sample["cleaned_review"]]
-tb_sample["subjectivity"] = [TextBlob(t).sentiment.subjectivity for t in tb_sample["cleaned_review"]]
+tb_texts = [strip_html_for_textblob(t) for t in tb_sample["review"]]
+tb_sample["polarity"] = [TextBlob(t).sentiment.polarity for t in tb_texts]
+tb_sample["subjectivity"] = [TextBlob(t).sentiment.subjectivity for t in tb_texts]
 
 display(tb_sample.groupby("sentiment")[["polarity", "subjectivity"]].agg(["mean", "median", "std"]))
 
@@ -299,9 +326,9 @@ sns.scatterplot(
     palette=palette, alpha=0.4, s=22, ax=axes[0],
 )
 axes[0].axvline(0.0, color="#1f2937", linestyle="--", linewidth=1.2)
-axes[0].set_title("TextBlob: Polarità vs Soggettività")
-axes[0].set_xlabel("Polarity (-1..+1)")
-axes[0].set_ylabel("Subjectivity (0..1)")
+axes[0].set_title("TextBlob: Polarità vs Soggettività (campione 2.500)")
+axes[0].set_xlabel("Polarity (-1 = Negativa, +1 = Positiva)")
+axes[0].set_ylabel("Subjectivity (0 = Oggettiva, 1 = Soggettiva)")
 
 sns.boxplot(data=tb_sample, x="sentiment", y="polarity", order=["positive", "negative"], palette=palette, ax=axes[1])
 axes[1].axhline(0.0, color="#1f2937", linestyle="--", linewidth=1.2)
@@ -310,7 +337,7 @@ axes[1].set_xlabel("Sentiment Reale")
 axes[1].set_ylabel("Polarity TextBlob")
 save_and_show("06_textblob_polarity_subjectivity.png")"""
     ),
-    nbf.v4.new_markdown_cell("## Step 4: Suddivisione Train / Test Set (80/20 Stratificato)"),
+    nbf.v4.new_markdown_cell("## Step 4: Suddivisione Train / Test Set (80/20 Stratificato) e Baseline"),
     nbf.v4.new_code_cell(
         """df["label"] = (df["sentiment"] == "positive").astype(int)
 X_train, X_test, y_train, y_test, raw_train, raw_test = train_test_split(
@@ -321,9 +348,29 @@ X_train, X_test, y_train, y_test, raw_train, raw_test = train_test_split(
     stratify=df["label"].values,
     random_state=SEED,
 )
-print(f"Train: {len(X_train)} | Test: {len(X_test)}")"""
+print(f"Train: {len(X_train)} | Test: {len(X_test)}")
+
+# Baseline 1: TextBlob lessicale (non supervisionato) sul Test Set
+tb_test_pol = np.array([TextBlob(strip_html_for_textblob(t)).sentiment.polarity for t in raw_test])
+tb_preds = (tb_test_pol >= 0.0).astype(int)
+tb_acc = accuracy_score(y_test, tb_preds)
+tb_prec, tb_rec, tb_f1, _ = precision_recall_fscore_support(y_test, tb_preds, average="binary")
+print("\\n=== Baseline Lessicale: TextBlob ===")
+print(classification_report(y_test, tb_preds, target_names=["Negative (0)", "Positive (1)"], digits=4))
+
+# Baseline 2: Classificatore classico discriminativo (TF-IDF 1-2 gram + Logistic Regression)
+lr_pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(max_features=50000, ngram_range=(1, 2), sublinear_tf=True)),
+    ("clf", LogisticRegression(C=1.0, max_iter=1000, random_state=SEED)),
+])
+lr_pipeline.fit(X_train, y_train)
+lr_preds = lr_pipeline.predict(X_test)
+lr_acc = accuracy_score(y_test, lr_preds)
+lr_prec, lr_rec, lr_f1, _ = precision_recall_fscore_support(y_test, lr_preds, average="binary")
+print("\\n=== Baseline Classica: TF-IDF + Logistic Regression ===")
+print(classification_report(y_test, lr_preds, target_names=["Negative (0)", "Positive (1)"], digits=4))"""
     ),
-    nbf.v4.new_markdown_cell("## Step 5: Approccio 1 — Classificazione con FastText"),
+    nbf.v4.new_markdown_cell("## Step 5: Approccio 1 — Classificazione con FastText (Bigrammi + Subword)"),
     nbf.v4.new_code_cell(
         """with open("train.ft.txt", "w", encoding="utf-8") as f:
     for text, lbl in zip(X_train, y_train):
@@ -338,6 +385,8 @@ ft_model = fasttext.train_supervised(
     lr=0.5,
     epoch=25,
     wordNgrams=2,
+    minn=3,
+    maxn=6,
     dim=100,
     loss="softmax",
     verbose=0,
@@ -348,7 +397,8 @@ for text in X_test:
     labels, probs = ft_model.predict(text, k=2)
     pred = int(labels[0].replace("__label__", ""))
     ft_preds.append(pred)
-    ft_probs.append(float(probs[0]) if pred == 1 else float(1.0 - probs[0]))
+    prob_pos = float(probs[0]) if pred == 1 else float(1.0 - probs[0])
+    ft_probs.append(float(np.clip(prob_pos, 0.0, 1.0)))
 
 ft_preds = np.array(ft_preds)
 ft_probs = np.array(ft_probs)
@@ -367,17 +417,17 @@ save_and_show("07_confusion_matrix_fasttext.png")"""
     ),
     nbf.v4.new_markdown_cell("## Step 6: Approccio 2 — Word2Vec (Skip-gram) + Rete Neurale Conv1D-BiLSTM"),
     nbf.v4.new_code_cell(
-        """# 6.1 Addestramento Word2Vec (Skip-gram) sul solo Training Set
+        """# 6.1 Addestramento Word2Vec (Skip-gram, min_count=5, 10 epoche) sul solo Training Set
 tokenized_train = [txt.split() for txt in X_train]
 w2v_model = Word2Vec(
     sentences=tokenized_train,
     vector_size=100,
     window=5,
-    min_count=2,
+    min_count=5,
     workers=4,
     sg=1,
     seed=SEED,
-    epochs=5,
+    epochs=10,
 )
 
 for term in ("movie", "boring", "masterpiece"):
@@ -400,37 +450,42 @@ for word, idx in tokenizer.word_index.items():
         embedding_matrix[idx] = w2v_model.wv[word]"""
     ),
     nbf.v4.new_code_cell(
-        """# 6.4 Architettura Conv1D + BiLSTM
+        """# 6.4 Architettura Conv1D + MaxPooling1D + BiLSTM + GlobalMaxPooling1D regolarizzata
 dl_model = Sequential([
-    Embedding(input_dim=vocab_size, output_dim=EMBEDDING_DIM, weights=[embedding_matrix], input_length=MAX_LEN, trainable=True),
+    Embedding(input_dim=vocab_size, output_dim=EMBEDDING_DIM, weights=[embedding_matrix], input_length=MAX_LEN, trainable=False),
+    SpatialDropout1D(0.25),
     Conv1D(filters=128, kernel_size=5, activation="relu"),
-    Bidirectional(LSTM(64, return_sequences=False)),
-    Dropout(0.5),
+    MaxPooling1D(pool_size=2),
+    Bidirectional(LSTM(64, dropout=0.2, return_sequences=True)),
+    GlobalMaxPooling1D(),
+    Dropout(0.4),
     Dense(32, activation="relu"),
     Dropout(0.3),
     Dense(1, activation="sigmoid"),
 ])
-dl_model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
+dl_model.compile(optimizer=Adam(learning_rate=1e-3), loss="binary_crossentropy", metrics=["accuracy"])
 dl_model.summary()
 
-early_stop = EarlyStopping(monitor="val_loss", patience=2, restore_best_weights=True, verbose=1)
+reduce_lr = ReduceLROnPlateau(monitor="val_loss", factor=0.5, patience=2, min_lr=1e-5, verbose=1)
+early_stop = EarlyStopping(monitor="val_loss", patience=3, restore_best_weights=True, verbose=1)
 history = dl_model.fit(
     X_train_seq, y_train,
     validation_split=0.15,
     batch_size=128,
-    epochs=10,
-    callbacks=[early_stop],
+    epochs=12,
+    callbacks=[reduce_lr, early_stop],
     verbose=1,
 )"""
     ),
     nbf.v4.new_code_cell(
         """# 6.5 Curve di Apprendimento e Valutazione sul Test Set
 hist_df = pd.DataFrame(history.history)
-epochs_range = range(1, len(hist_df) + 1)
+epochs_range = list(range(1, len(hist_df) + 1))
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 axes[0].plot(epochs_range, hist_df["loss"], "o-", label="Training Loss", linewidth=2)
 axes[0].plot(epochs_range, hist_df["val_loss"], "s--", label="Validation Loss", linewidth=2)
+axes[0].set_xticks(epochs_range)
 axes[0].set_title("Curve di Apprendimento — Loss")
 axes[0].set_xlabel("Epoca")
 axes[0].set_ylabel("Binary Cross-Entropy Loss")
@@ -438,6 +493,7 @@ axes[0].legend()
 
 axes[1].plot(epochs_range, hist_df["accuracy"], "o-", label="Training Accuracy", linewidth=2)
 axes[1].plot(epochs_range, hist_df["val_accuracy"], "s--", label="Validation Accuracy", linewidth=2)
+axes[1].set_xticks(epochs_range)
 axes[1].set_title("Curve di Apprendimento — Accuracy")
 axes[1].set_xlabel("Epoca")
 axes[1].set_ylabel("Accuracy")
@@ -462,35 +518,38 @@ save_and_show("09_confusion_matrix_w2v_bilstm.png")"""
     nbf.v4.new_markdown_cell("## Step 7: Confronto Finale dei Modelli e Error Analysis"),
     nbf.v4.new_code_cell(
         """comparison_df = pd.DataFrame([
-    {"Modello": "FastText (Supervised, wordNgrams=2)", "Accuracy": round(float(ft_acc), 4), "Precision": round(float(ft_prec), 4), "Recall": round(float(ft_rec), 4), "F1-Score": round(float(ft_f1), 4)},
+    {"Modello": "TextBlob (Lessicale)", "Accuracy": round(float(tb_acc), 4), "Precision": round(float(tb_prec), 4), "Recall": round(float(tb_rec), 4), "F1-Score": round(float(tb_f1), 4)},
+    {"Modello": "TF-IDF + Logistic Regression", "Accuracy": round(float(lr_acc), 4), "Precision": round(float(lr_prec), 4), "Recall": round(float(lr_rec), 4), "F1-Score": round(float(lr_f1), 4)},
+    {"Modello": "FastText (wordNgrams=2, subword 3-6)", "Accuracy": round(float(ft_acc), 4), "Precision": round(float(ft_prec), 4), "Recall": round(float(ft_rec), 4), "F1-Score": round(float(ft_f1), 4)},
     {"Modello": "Word2Vec + Conv1D-BiLSTM", "Accuracy": round(float(dl_acc), 4), "Precision": round(float(dl_prec), 4), "Recall": round(float(dl_rec), 4), "F1-Score": round(float(dl_f1), 4)},
 ])
 display(comparison_df)
 
 melted = comparison_df.melt(id_vars="Modello", var_name="Metrica", value_name="Valore")
-fig, ax = plt.subplots(figsize=(10, 5.5))
-sns.barplot(data=melted, x="Metrica", y="Valore", hue="Modello", palette=["#3498db", "#2ecc71"], ax=ax)
-ax.set_ylim(0.75, 1.0)
-ax.set_title("Confronto Performance sul Test Set: FastText vs Word2Vec + Conv1D-BiLSTM")
+fig, ax = plt.subplots(figsize=(11.5, 6.2))
+sns.barplot(data=melted, x="Metrica", y="Valore", hue="Modello", palette=["#95a5a6", "#f39c12", "#3498db", "#2ecc71"], ax=ax)
+ax.set_ylim(0.50, 1.04)
+ax.set_title("Confronto Performance sul Test Set: Lessicale vs Classico vs Embedding vs Deep Learning", pad=42)
 ax.set_ylabel("Punteggio")
 ax.set_xlabel("Metrica")
 for c in ax.containers:
-    ax.bar_label(c, fmt="%.4f", padding=3, fontsize=9, fontweight="bold")
-ax.legend(title="Modello", loc="lower right")
+    ax.bar_label(c, fmt="%.4f", padding=3, fontsize=8.5, fontweight="bold")
+ax.legend(title="Modello", loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True)
 save_and_show("10_models_comparison.png")
 
-# Error Analysis sul modello migliore
-if dl_f1 >= ft_f1:
-    best_name, best_preds, best_probs = "Word2Vec + Conv1D-BiLSTM", dl_preds, dl_probs
-else:
-    best_name, best_preds, best_probs = "FastText (Supervised, wordNgrams=2)", ft_preds, ft_probs
+# Error Analysis sul modello migliore tra FastText e Conv1D-BiLSTM
+candidates = [
+    ("FastText (wordNgrams=2, subword 3-6)", ft_f1, ft_preds, ft_probs),
+    ("Word2Vec + Conv1D-BiLSTM", dl_f1, dl_preds, dl_probs),
+]
+best_name, _, best_preds, best_probs = max(candidates, key=lambda x: x[1])
 
 mis_idx = np.where(best_preds != y_test)[0]
 top_err_idx = mis_idx[np.argsort(-np.abs(best_probs[mis_idx] - y_test[mis_idx]))[:5]]
 
 print(f"Top 5 errori del modello migliore ({best_name}):\\n")
 for rank, idx in enumerate(top_err_idx, start=1):
-    print(f"Errore #{rank} | Reale: {'positive' if y_test[idx]==1 else 'negative'} | Predetta: {'positive' if best_preds[idx]==1 else 'negative'} | P(pos)={best_probs[idx]:.4f}")
+    print(f"Errore #{rank} | Reale: {'positive' if y_test[idx]==1 else 'negative'} | Predetta: {'positive' if best_preds[idx]==1 else 'negative'} | P(pos)={np.clip(best_probs[idx], 0.0, 1.0):.4f}")
     print("Originale:", raw_test[idx][:400], "...")
     print("Pulito   :", X_test[idx][:300], "...\\n")"""
     ),

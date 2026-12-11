@@ -1,0 +1,15 @@
+dl_model = Sequential([
+    Embedding(input_dim=vocab_size, output_dim=100,
+              weights=[embedding_matrix], input_length=250, trainable=False),
+    SpatialDropout1D(0.25),
+    Conv1D(filters=128, kernel_size=5, activation="relu"),
+    MaxPooling1D(pool_size=2),
+    Bidirectional(LSTM(64, dropout=0.2, return_sequences=True)),
+    GlobalMaxPooling1D(),
+    Dropout(0.4),
+    Dense(32, activation="relu"),
+    Dropout(0.3),
+    Dense(1, activation="sigmoid"),
+])
+dl_model.compile(optimizer=Adam(learning_rate=1e-3),
+                 loss="binary_crossentropy", metrics=["accuracy"])
